@@ -223,9 +223,33 @@ const days = {
 ["11:20","抵達高雄","行程結束。"]
 ],note:"回程航班時間依使用者提供資料；出發前請再確認報到截止及行李規定。"}
 };
+const mapTerms = {
+ "Buchi":"Sumibi Yakiniku Buchi Kumoji Naha Okinawa",
+ "波上宮":"Naminoue Shrine Naha Okinawa",
+ "牧志公設市場":"Makishi Public Market Naha Okinawa",
+ "壺屋通":"Tsuboya Yachimun Street Naha Okinawa",
+ "ぶくぶく":"Uchina Chaya Bukubuku Naha Okinawa",
+ "達磨寺":"Sairaiin Daruma Temple Shuri Naha Okinawa",
+ "首里城":"Shurijo Castle Okinawa",
+ "金城町石疊道":"Kinjo Stone Paved Road Naha Okinawa",
+ "PARCO CITY":"SAN-A PARCO CITY Okinawa",
+ "Palette Kumoji":"Palette Kumoji Naha Okinawa",
+ "美麗海水族館":"Okinawa Churaumi Aquarium",
+ "古宇利島海灘":"Kouri Beach Okinawa",
+ "御果子御殿":"Okashi Goten Onna Okinawa",
+ "萬座毛":"Cape Manzamo Okinawa",
+ "美國村":"American Village Chatan Okinawa",
+ "國際通":"Kokusai Dori Naha Okinawa",
+ "唐吉訶德":"Don Quijote Kokusai Dori Naha Okinawa",
+ "那霸機場":"Naha Airport Okinawa"
+};
+function mapHref(label){
+ const key=Object.keys(mapTerms).find(function(k){return label.indexOf(k)>-1});
+ return key ? "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapTerms[key]) : "";
+}
 function renderDay(n){
  const d=days[n]; const root=document.getElementById("day-content");
- root.innerHTML='<div class="card"><div class="view-title"><div><h2>'+d.title+'</h2><p>'+d.desc+'</p></div><span class="pill">DAY 0'+n+'</span></div><div class="timeline">'+d.items.map(function(x){return '<div class="time-item"><div class="time">'+x[0]+'</div><div class="rail"><i class="dot"></i></div><div class="time-copy"><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>'}).join("")+'</div><div class="day-footer">'+d.note+'</div></div>';
+ root.innerHTML='<div class="card"><div class="view-title"><div><h2>'+d.title+'</h2><p>'+d.desc+'</p></div><span class="pill">DAY 0'+n+'</span></div><div class="timeline">'+d.items.map(function(x){return '<div class="time-item"><div class="time">'+x[0]+'</div><div class="rail"><i class="dot"></i></div><div class="time-copy"><b>'+x[1]+'</b><small>'+x[2]+'</small>'+(mapHref(x[1])?'<a class="map-link" target="_blank" rel="noopener" href="'+mapHref(x[1])+'">開啟地圖 ↗</a>':'')+'</div></div>'}).join("")+'</div><div class="day-footer">'+d.note+'</div></div>';
  document.querySelectorAll("[data-day]").forEach(function(b){b.classList.toggle("active",Number(b.dataset.day)===n)});
 }
 function openTab(tab){
