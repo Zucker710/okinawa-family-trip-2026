@@ -150,3 +150,11 @@ PARCO CITY 必逛：
 - 完成發布設定後，預定網址為： https://zucker710.github.io/okinawa-family-trip-2026/
 - 發布方式：Repository → Settings → Pages → Source 選 `Deploy from a branch` → Branch 選 `main`、Folder 選 `/docs` → Save。
 - 網站是公開頁面；請勿放入訂單 QR Code、護照資料、訂位代碼或付款憑證。
+
+### 網站更新方式
+
+- 網站網址固定不變：`https://zucker710.github.io/okinawa-family-trip-2026/`。
+- 更新行程頁面時，修改 `docs/index.html` 並提交到 `main`；GitHub Pages 重新部署後，同一網址會顯示新內容。
+- `docs/sw.js` 採 network-first：有網路時先向 GitHub Pages 取得最新內容；無網路時才使用快取備援。
+- 網站右上角有「↻ 更新」按鈕，可手動檢查 Service Worker 更新並重新載入。
+- 若是既有 iPhone 主畫面 App 第一次套用這次快取更新，建議連網後完全關閉 App，再重新開啟一次。往後一般只需重新開啟或按「更新」。
