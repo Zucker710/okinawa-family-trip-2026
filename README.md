@@ -190,3 +190,12 @@ PARCO CITY 必逛：
 - 從首里杜館出發，包含正殿內部與有料區參觀約需 90–120 分鐘。現有 Day 2 約 115 分鐘安排較緊，需依預約與現場排隊調整。
 - [首里城官方門票與正殿預約](https://oki-park.jp/shurijo/ticket_guide/)；[JAPAN ODE 參觀攻略](https://thejapanode.com/zh-tw/guides/shuri-castle-guide)。
 
+
+
+## 追加必吃：古宇利島 KOURI SHRIMP（2026-11-30）
+
+- 12/17 Day 3 新增使用者指定必吃：KOURI SHRIMP 古宇利島蒜香蝦蝦飯。
+- 使用者已完成 iOS 跨區並安裝官方 App；官方 mobile order 當日日本時間 **11:00** 起開放，選餐、選取餐時間、付款後，依指定時間到店舖 **2F** 取餐。此流程可免現場櫃檯排隊點餐，但仍需前往取餐。
+- 官方說明：[Mobile Order](https://lovesokinawa.co.jp/archives/374.html)；[KOURI SHRIMP 官網](https://lovesokinawa.co.jp/)。
+- 原中北部巴士行程僅列古宇利島海灘停留約 20 分鐘，未確認是否在店舖附近下車。**出發前必須向供應商確認停靠點、步行往返時間及是否能在取餐後準時回集合點。**
+- 12/17 當日 11:00 立刻開 App 下單，選擇配合實際抵達時間的取餐時段；巴士延誤時不要自行離隊，先依導遊指示處理。
