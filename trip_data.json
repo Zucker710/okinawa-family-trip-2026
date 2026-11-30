@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "沖繩四天三夜家庭旅行",
+    "trip_start": "2026-12-15",
+    "trip_end": "2026-12-18",
+    "traveler_count": 4,
+    "timezone": "Asia/Tokyo",
+    "last_updated": "2026-11-29",
+    "language": "zh-TW",
+    "privacy": "private_repository_recommended",
+    "status_legend": {
+      "confirmed_by_user": "使用者明確提供或確認",
+      "listing_information": "使用者貼上的商品頁／行程說明",
+      "previous_research": "先前查詢資訊，出發前需再次核對",
+      "estimate": "估算值，不是保證或已付款金額",
+      "pending": "尚未完成或尚未提供證明"
+    }
+  },
+  "travelers": {
+    "count": 4,
+    "rental_car": false,
+    "transport_modes": ["walking", "Yui Rail", "local_bus", "Uber_or_taxi", "tour_bus"]
+  },
+  "flights": {
+    "airline": "Tigerair Taiwan",
+    "outbound": {
+      "date": "2026-12-15",
+      "from": "KHH",
+      "to": "OKA",
+      "departure_local": "17:30",
+      "arrival_local": "19:55",
+      "flight_number": null,
+      "booking_code": null,
+      "status": "schedule_provided_by_user"
+    },
+    "return": {
+      "date": "2026-12-18",
+      "from": "OKA",
+      "to": "KHH",
+      "departure_local": "10:30",
+      "arrival_local": "11:20",
+      "flight_number": null,
+      "booking_code": null,
+      "status": "schedule_provided_by_user"
+    }
+  },
+  "hotel": {
+    "name": "THE NEST NAHA",
+    "name_zh": "那霸巢飯店",
+    "address": "1-6-1 Nishi, Naha, Okinawa, Japan",
+    "check_in": "2026-12-15",
+    "check_out": "2026-12-18",
+    "nights": 3,
+    "nearby": {
+      "Asahibashi_Station_walk_minutes_estimate": "4-7",
+      "Naha_Bus_Terminal": "walking_distance"
+    },
+    "booking_reference": null,
+    "status": "hotel_selected_in_trip_plan; booking_reference_not_stored"
+  },
+  "days": [
+    {
+      "date": "2026-12-15",
+      "weekday": "Tuesday",
+      "day": 1,
+      "theme": "抵達那霸／國際通",
+      "schedule": [
+        {"time": "17:30", "activity": "KHH 高雄小港起飛", "status": "confirmed_by_user"},
+        {"time": "19:55", "activity": "抵達 OKA 那霸機場", "status": "confirmed_by_user"},
+        {"time": "after_arrival", "activity": "入境、領行李、前往 THE NEST NAHA 入住", "status": "planned"},
+        {"time": "evening", "activity": "Buchi 燒肉或國際通附近晚餐", "status": "pending_reservation"},
+        {"time": "flexible", "activity": "唐吉訶德／國際通散步", "status": "optional"}
+      ],
+      "notes": [
+        "Buchi 曾被列為晚餐候選，但班機 19:55 才抵達，需考慮入境、交通及入住時間；訂位及最後點餐時間待確認。",
+        "Animate 與 0%NAHA 不列為當晚必去，視營業時間及體力調整。"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "weekday": "Wednesday",
+      "day": 2,
+      "theme": "那霸文化散策／首里／PARCO CITY",
+      "schedule_estimate": [
+        {"time": "07:30-08:15", "activity": "早餐；店家待最後確認"},
+        {"time": "08:30-09:15", "activity": "波上宮"},
+        {"time": "09:50-11:20", "activity": "牧志公設市場"},
+        {"time": "11:20-12:30", "activity": "壺屋通／壺屋やちむん通り"},
+        {"time": "12:30-13:15", "activity": "うちなー茶屋 ぶくぶく；營業時間待確認"},
+        {"time": "13:50-14:15", "activity": "首里達磨寺／西来院"},
+        {"time": "14:15-16:10", "activity": "首里城；正殿參觀預約尚未完成"},
+        {"time": "16:10-16:50", "activity": "金城町石疊道"},
+        {"time": "17:30 onward", "activity": "PARCO CITY 購物"},
+        {"time": "19:00", "activity": "吉伊卡哇餐廳 4 人 BOX 沙發座", "status": "booked_and_paid_by_user"}
+      ],
+      "parco_shopping": [
+        {"name": "吉伊卡哇餐廳", "floor": "1F", "status": "booked", "booking_time": "19:00", "voucher_face_value": {"amount": 6000, "currency": "JPY"}, "seat": "4-person BOX sofa", "paid_amount": {"amount": 1380, "currency": "TWD"}},
+        {"name": "niko and...", "floor": "2F", "status": "planned"},
+        {"name": "Shisa Okinawa／風獅爺商品", "floor": "3F", "status": "planned"}
+      ],
+      "transport_notes": [
+        "首里至 PARCO CITY 可比較 391 路線巴士與 Uber。",
+        "使用者先前曾於 Uber App 看見約 JPY 2,300-2,999／車的報價，僅為當時估價，須以搭乘當下 App 為準。"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "weekday": "Thursday",
+      "day": 3,
+      "theme": "沖繩中北部巴士一日遊／國際通晚餐",
+      "tour": {
+        "title": "沖繩中北部巴士一日遊：美麗海水族館＋古宇利島＋萬座毛＋美國村",
+        "product_id": "54136374",
+        "status": "not_purchased",
+        "price_per_person_from": {"amount": 1719, "currency": "TWD"},
+        "estimated_group_price": {"amount": 6876, "currency": "TWD", "based_on": "4 x displayed starting price; not a confirmed checkout price"},
+        "preferred_meeting_point": "Palette Kumoji／久茂地百貨，沖繩縣廳前對面、日本租車前",
+        "meeting_time": "08:35",
+        "departure_time": "08:45",
+        "estimated_return": {"time": "19:25", "place": "沖繩縣廳前／Palette Kumoji 對面", "status": "listing_information_and_user_calculation"},
+        "alternative_meeting_points": [
+          {"place": "Omoromachi DFS T 廣場／青山洋服對面", "meeting_time": "09:05", "departure_time": "09:15"},
+          {"place": "美國村／北谷觀光協會前", "meeting_time": "09:45", "departure_time": "09:55"}
+        ],
+        "tour_stops": [
+          {"place": "沖繩美麗海水族館", "stay_minutes": 150, "admission_included": true, "notes": "海豚表演參考 11:30／13:00；午餐自理，商品說明約 10 分鐘"},
+          {"place": "古宇利島海灘", "stay_minutes": 20, "admission_included": true, "notes": "免費；下車到海灘拍照。想吃蝦蝦飯，但可能僅有時間外帶"},
+          {"place": "御果子御殿（恩納店）", "stay_minutes": 20, "notes": "快速購買紅芋點心與伴手禮"},
+          {"place": "萬座毛", "stay_minutes": 20, "admission_included": false, "admission_per_person": {"amount": 100, "currency": "JPY"}},
+          {"place": "美國村", "stay_minutes": 50, "admission_included": true, "notes": "自由活動時間短，以拍照、少量購物及簡單用餐為主"}
+        ],
+        "listing_notes": [
+          "商品提醒需提前 10 分鐘抵達集合點，遲到不支持退改。",
+          "當日交通可能造成時間及停留調整；實際以供應商通知為準。",
+          "商品起價不是確認結帳金額；購買前確認日期、四人價格、集合點及取消規則。"
+        ]
+      },
+      "evening_plan": [
+        {"time": "19:25 onward", "activity": "縣廳前解散後前往國際通晚餐"},
+        {"time": "after_dinner", "activity": "國際通／平和通散步、伴手禮、視體力逛唐吉訶德"}
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": "Friday",
+      "day": 4,
+      "theme": "那霸返台",
+      "schedule": [
+        {"time": "07:45-08:00", "activity": "飯店退房並前往那霸機場", "status": "estimate"},
+        {"time": "08:15-08:30", "activity": "目標抵達機場時間", "status": "estimate"},
+        {"time": "10:30", "activity": "OKA 那霸起飛"},
+        {"time": "11:20", "activity": "抵達 KHH 高雄"}
+      ]
+    }
+  ],
+  "expenses": [
+    {"item": "4 人台灣虎航來回機票", "amount": 22192, "currency": "TWD", "group_size": 4, "per_person": 5548, "payment_status": "payment_status_not_reconfirmed"},
+    {"item": "THE NEST NAHA 3 晚住宿", "amount": 433.64, "currency": "USD", "group_size": 4, "per_person": 108.41, "payment_status": "payment_status_not_reconfirmed"},
+    {"item": "吉伊卡哇餐廳餐券／BOX 座位預約", "amount": 1380, "currency": "TWD", "voucher_face_value": 6000, "voucher_currency": "JPY", "booking_time": "2026-12-16 19:00", "payment_status": "paid_and_booked_by_user"},
+    {"item": "Day 3 中北部巴士一日遊", "amount": 1719, "currency": "TWD", "basis": "per person starting price", "group_estimate": 6876, "group_currency": "TWD", "payment_status": "not_purchased"},
+    {"item": "萬座毛入場費", "amount": 100, "currency": "JPY", "basis": "per person", "group_estimate": 400, "group_currency": "JPY", "payment_status": "pay_on_site_if_tour_taken"}
+  ],
+  "transport": {
+    "principles": [
+      "不租車。",
+      "短程比較步行、Yui Rail、路線巴士與 Uber。",
+      "四人共乘 Uber 時以 App 當下總價除以四比較；確認乘客與行李空間。",
+      "第三天若購買團體巴士一日遊，景點間接駁由團體行程處理。"
+    ],
+    "known_reference_quotes": [
+      {"route": "那霸機場－旭橋站 Yui Rail", "price_per_person_one_way": 290, "currency": "JPY", "status": "previous_research_recheck_current_fare"},
+      {"route": "首里周邊－PARCO CITY Uber", "vehicle_price_min": 2300, "vehicle_price_max": 2999, "currency": "JPY", "status": "user_saw_app_quote_previously; not a fixed fare"},
+      {"route": "THE NEST NAHA－Palette Kumoji", "duration_estimate_minutes": 4, "status": "user_estimate; fare_not_recorded"}
+    ],
+    "transport_total": null,
+    "transport_total_note": "尚未建立可靠的總額；依實際車資與搭乘紀錄更新。"
+  },
+  "bookings": [
+    {"item": "吉伊卡哇餐廳 BOX 沙發座", "date": "2026-12-16", "time": "19:00", "status": "purchased_and_reserved", "voucher": {"amount": 6000, "currency": "JPY"}, "paid": {"amount": 1380, "currency": "TWD"}, "seats": 4},
+    {"item": "首里城正殿參觀時段", "date": "2026-12-16", "status": "not_reserved"},
+    {"item": "中北部巴士一日遊", "date": "2026-12-17", "product_id": "54136374", "status": "not_purchased"},
+    {"item": "Buchi 久茂地店晚餐", "date": "2026-12-15", "status": "reservation_not_confirmed"}
+  ],
+  "to_do": [
+    {"priority": "high", "task": "購買第三天中北部巴士一日遊；確認四人結帳金額、集合地點、取消條款", "status": "pending"},
+    {"priority": "high", "task": "確認首里城正殿參觀規則並預約指定時段", "status": "pending"},
+    {"priority": "high", "task": "確認 12/15 Buchi 晚餐是否訂位及最後點餐時間；必要時找替代餐廳", "status": "pending"},
+    {"priority": "medium", "task": "確認 12/16 早餐地點及ぶくぶく茶屋營業時間", "status": "pending"},
+    {"priority": "medium", "task": "核對 12/16 各段交通、391 巴士班次或 Uber 即時報價", "status": "pending"},
+    {"priority": "medium", "task": "查看第三天古宇利島蝦蝦飯是否可快速外帶；準備水族館快速午餐", "status": "pending"},
+    {"priority": "medium", "task": "確認虎航回程報到、托運規則及機場抵達時間", "status": "pending"},
+    {"priority": "low", "task": "依旅程實際支出補齊交通費與四人分帳", "status": "pending"}
+  ],
+  "files": {
+    "main_spreadsheet": "assets/Okinawa_Trip_Planner_Mobile.xlsx",
+    "presentation": "assets/Okinawa_Family_Trip_Presentation.pptx",
+    "day3_tour_screenshot": "assets/day3_bus_tour_listing.png"
+  }
+}

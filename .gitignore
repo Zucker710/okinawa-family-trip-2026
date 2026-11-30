@@ -1,0 +1,13 @@
+# OS / Office temporary files
+.DS_Store
+Thumbs.db
+~$*.xlsx
+~$*.pptx
+*.tmp
+*.bak
+
+# Secrets / local-only config
+.env
+.env.*
+!.env.example
+secrets/
