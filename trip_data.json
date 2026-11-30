@@ -231,7 +231,7 @@
             "place": "古宇利島海灘",
             "stay_minutes": 20,
             "admission_included": true,
-            "notes": "免費；下車到海灘拍照。想吃蝦蝦飯，但可能僅有時間外帶"
+            "notes": "停留約 20 分鐘；本次必吃 KOURI SHRIMP 蒜香蝦蝦飯。12/17 當日 11:00 起用官方 App 下單並選擇取餐時間，至店舖 2F 指定位置取餐。App 可免現場櫃檯排隊點餐，但仍須配合巴士停靠位置、步行時間及現場取餐通知；需事先向一日遊供應商確認是否可在店附近下車／步行往返。"
           },
           {
             "place": "御果子御殿（恩納店）",
@@ -258,7 +258,34 @@
           "商品提醒需提前 10 分鐘抵達集合點，遲到不支持退改。",
           "當日交通可能造成時間及停留調整；實際以供應商通知為準。",
           "商品起價不是確認結帳金額；購買前確認日期、四人價格、集合點及取消規則。"
-        ]
+        ],
+        "kouri_shrimp": {
+          "priority": "must_eat",
+          "name": "KOURI SHRIMP（古宇利島蝦蝦飯）",
+          "address": "314 Kouri, Nakijin, Kunigami District, Okinawa 905-0406, Japan",
+          "phone": "+81-980-56-1242",
+          "official_website": "https://lovesokinawa.co.jp/",
+          "official_mobile_order_info": "https://lovesokinawa.co.jp/archives/374.html",
+          "pickup_date": "2026-12-17",
+          "order_window_opens_local": "11:00",
+          "order_method": "KOURI SHRIMP 官方 App mobile order",
+          "pickup_process": [
+            "當日 11:00 起開放 App 下單",
+            "選擇餐點與取餐時間",
+            "App 內付款",
+            "依指定時間到店舖 2F 取餐",
+            "完成後依導遊指示返回巴士集合點"
+          ],
+          "planned_stop": "古宇利島海灘，原行程停留約 20 分鐘",
+          "status": "app_installed_order_not_yet_placed",
+          "critical_notes": [
+            "App 當日 11:00 才開始接受 mobile order；不能提前幾天完成 12/17 訂單。",
+            "手機 App 可免現場櫃檯排隊點餐，但不是免除取餐流程；須按指定時間到店舖 2F 取餐，若到時間仍未收到通知可詢問店員。",
+            "目前一日遊商品僅列古宇利島海灘停留約 20 分鐘，未明確承諾停靠 KOURI SHRIMP 店門口。必須先向供應商確認步行往返是否可行，避免錯過集合。",
+            "若巴士停靠點離店較遠或實際停留不足，優先請導遊確認可否協助；不要自行離隊或延誤全車。"
+          ],
+          "source": "https://lovesokinawa.co.jp/archives/374.html"
+        }
       },
       "evening_plan": [
         {
@@ -453,6 +480,16 @@
       "priority": "medium",
       "task": "確認 Day 2 牧志市場與 Day 3 美國村美食優先順序，並出發前核對營業時間",
       "status": "pending"
+    },
+    {
+      "priority": "high",
+      "task": "向 12/17 中北部一日遊供應商確認古宇利島海灘停留 20 分鐘期間，是否能步行往返 KOURI SHRIMP 取餐（店舖 2F）",
+      "status": "pending"
+    },
+    {
+      "priority": "high",
+      "task": "12/17 日本時間 11:00 起使用 KOURI SHRIMP 官方 App 下單，選擇配合巴士抵達時間的取餐時段並完成付款",
+      "status": "pending"
     }
   ],
   "files": {
@@ -521,6 +558,21 @@
             "fit": "本次較難排入",
             "notes": "12/16 是週三公休日；12/15 晚抵達、12/17 約 19:25 才回那霸，均不適合目前時間表。出發前可查看官方 Instagram 是否臨時調整。",
             "source": "https://tabelog.com/okinawa/A4701/A470101/47032253/"
+          }
+        ]
+      },
+      {
+        "area": "古宇利島・Day 3 必吃",
+        "date": "2026-12-17",
+        "restaurants": [
+          {
+            "name": "KOURI SHRIMP（古宇利島蝦蝦飯）",
+            "category": "蒜香蝦蝦飯／必吃",
+            "address": "314 Kouri, Nakijin, Kunigami District, Okinawa 905-0406, Japan",
+            "hours": "官方店家資訊及近期店家資料列 11:00–16:00；出發前再確認公告",
+            "fit": "Day 3 必吃，但需先確認巴士停靠動線",
+            "notes": "已安裝官方 App。12/17 當日 11:00 起開放 mobile order，選擇取餐時間並預付，到店舖 2F 取餐。App 可免現場櫃檯排隊點餐，但仍需留取餐及步行緩衝。原團遊古宇利島海灘僅停留約 20 分鐘，請先向供應商確認巴士停靠點與店舖往返時間。",
+            "source": "https://lovesokinawa.co.jp/archives/374.html"
           }
         ]
       },
@@ -634,6 +686,7 @@
       }
     ],
     "trip_fit_summary": [
+      "使用者指定必吃：12/17 古宇利島 KOURI SHRIMP 蝦蝦飯；官方 App 當日 11:00 起可 mobile order，請選取餐時間並至店舖 2F 取餐。需先向一日遊供應商確認古宇利島海灘 20 分鐘停留是否足以往返店舖。",
       "最容易安排：12/16 牧志市場的ポーたま、12/17 美國村 Depot Island 內選 1–2 間、12/18 那霸機場採買。",
       "本次較難安排：とんかつ小やじ（12/16 週三公休且其餘時段與現行行程衝突）。",
       "需另外交通或先確認巴士：浜屋そば、Blue Entrance Kitchen、本部町 Hanasaki Marche 的 Potama。"
