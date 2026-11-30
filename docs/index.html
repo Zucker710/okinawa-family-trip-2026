@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 <main class="main">
   <div class="topline">
     <div><div class="eyebrow">OKINAWA · JAPAN · DEC 2026</div><h1 id="page-heading">旅程首頁</h1></div>
-    <div class="top-actions"><span class="pill">● 4 位旅人</span><span class="pill hide-mobile">✦ 行程隨身版</span></div>
+    <div class="top-actions"><button class="button-link outline" id="refresh-app" type="button" aria-label="檢查並重新整理最新行程">↻ 更新</button><span class="pill">● 4 位旅人</span><span class="pill hide-mobile">✦ 行程隨身版</span></div>
   </div>
 
   <section class="view active" id="view-home">
@@ -293,7 +293,9 @@ document.getElementById("task-list").addEventListener("change",function(e){
 renderDay(1); loadTasks();
 const first=(window.location.hash||"").replace("#","");
 if(["home","itinerary","bookings","budget","checklist"].includes(first))openTab(first);
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").then(function(reg){return reg.update()}).catch(function(){})})}
+const refreshButton=document.getElementById("refresh-app");
+if(refreshButton){refreshButton.addEventListener("click",async function(){refreshButton.disabled=true;refreshButton.textContent="更新中…";try{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update()}catch(e){}window.location.reload()})}
 </script>
 </body>
 </html>
