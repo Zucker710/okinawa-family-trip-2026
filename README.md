@@ -141,3 +141,12 @@ PARCO CITY 必逛：
 ## 隱私提醒
 
 此 Repository 建議設為 **Private（私人）**。旅行日期、住宿飯店及集合點會暴露行程與所在資訊。不要上傳護照、身分證、信用卡、訂位代碼、訂單 QR Code、登入憑證或任何 API Token。若要與同行家人分享，先確認 Repository 權限及分享對象。
+
+
+## 手機版旅行網站
+
+- 網站原始檔位於 `docs/`，包含響應式首頁、每日行程、景點 Google Maps 入口、預約票券、旅費摘要、出發清單與 PWA 主畫面設定。
+- GitHub Pages 發布來源：`main` 分支的 `/docs` 資料夾。
+- 完成發布設定後，預定網址為： https://zucker710.github.io/okinawa-family-trip-2026/
+- 發布方式：Repository → Settings → Pages → Source 選 `Deploy from a branch` → Branch 選 `main`、Folder 選 `/docs` → Save。
+- 網站是公開頁面；請勿放入訂單 QR Code、護照資料、訂位代碼或付款憑證。
