@@ -7,3 +7,11 @@
 - 更新 12/17 中北部巴士一日遊：商品 ID 54136374，尚未購買，起價 TWD 1,719／人；首選 Palette Kumoji 08:35 集合、08:45 出發，預計 19:25 縣廳前解散。
 - 加入最新手機／電腦雲端適用版 Excel 與家庭旅行簡報。
 - 明確區分主行程與已被取代的舊版 117／Airport Shuttle 備案。
+
+
+## 2026-11-30
+- 新增 `docs/index.html` 手機／電腦響應式旅行網站。
+- 新增 PWA manifest、service worker、SVG app icon 與 `.nojekyll`，支援加入手機主畫面及基本離線快取。
+- 加入五個導覽區：旅程首頁、每日行程、預約與票券、旅費一覽、出發準備。
+- 加入景點 Google Maps 快速入口、美食清單與可在本機裝置勾選的待辦。
+- GitHub Pages 尚待手動設定為 `main` 分支 `/docs` 資料夾。
