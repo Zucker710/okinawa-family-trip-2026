@@ -16,11 +16,11 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f7f6;color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .app{min-height:100vh;display:flex}.sidebar{width:250px;background:#fff;border-right:1px solid var(--line);padding:28px 18px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}.brand{display:flex;gap:12px;align-items:center;padding:2px 10px 28px}.brand-mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#0c7182,#67b9ac);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 18px #0c718230}.brand b{display:block;font-size:15px;letter-spacing:.04em}.brand small{color:var(--muted);font-size:11px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#60777d;text-align:left;padding:13px 14px;border-radius:14px;display:flex;align-items:center;gap:12px;font-weight:650}.nav button.active,.nav button:hover{background:#eaf5f2;color:var(--sea)}.nav .ico{width:22px;text-align:center;font-size:18px}.side-note{margin-top:auto;background:var(--sand);padding:16px;border-radius:18px;color:#6c695e;font-size:12px;line-height:1.7}.main{margin-left:250px;width:calc(100% - 250px);max-width:1500px;padding:28px clamp(20px,4vw,58px) 60px}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--sea);font-weight:800}.topline h1{font-size:clamp(22px,3vw,30px);margin:5px 0 0;letter-spacing:-.04em}.top-actions{display:flex;gap:8px}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:99px;background:#e8f4f1;color:var(--sea);font-weight:700;font-size:12px;padding:8px 12px;border:1px solid #d5eae5}.pill.warn{background:#fff3e6;color:#98662a;border-color:#f2dfc2}.hero{position:relative;overflow:hidden;border-radius:30px;padding:clamp(24px,4vw,42px);background:linear-gradient(116deg,#0b5264 0%,#0d7886 52%,#72b9ae 100%);color:#fff;box-shadow:0 18px 42px rgba(13,93,104,.2);min-height:230px}.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff30;border-radius:50%;right:-90px;top:-185px;box-shadow:0 0 0 38px #ffffff0c,0 0 0 78px #ffffff0a}.hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff0b;right:20%;bottom:-160px}.hero-content{position:relative;z-index:1;max-width:650px}.hero-kicker{font-size:11px;letter-spacing:.2em;color:#c5e7df;font-weight:800}.hero h2{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.06em;margin:12px 0 12px}.hero p{color:#d4ede8;font-size:14px;margin:0;line-height:1.8}.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.hero-meta span{font-size:12px;border:1px solid #ffffff3b;background:#ffffff12;border-radius:99px;padding:8px 11px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.03em}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-12{grid-column:span 12}.metric-label{font-size:12px;color:var(--muted);font-weight:650}.metric-value{font-size:23px;font-weight:850;letter-spacing:-.04em;margin-top:8px}.metric-sub{font-size:12px;color:var(--muted);margin-top:5px}.flight-route{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}.airport strong{font-size:26px;display:block;letter-spacing:-.04em}.airport small{font-size:11px;color:var(--muted)}.flight-arrow{flex:1;text-align:center;color:#91aaa9;font-size:19px}.flight-time{font-size:13px;font-weight:750}.card-title{font-size:15px;font-weight:800;margin:0 0 13px}.mini-list{display:grid;gap:11px}.mini-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13px}.mini-row span:first-child{color:var(--muted)}.status{white-space:nowrap;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800}.status.done{background:#e5f5ec;color:#27764b}.status.pending{background:#fff1df;color:#9a6426}.status.info{background:#e8f3f8;color:#2f7080}.day-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.day-btn{border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 12px;text-align:left;color:var(--ink);transition:.18s}.day-btn strong{display:block;font-size:14px}.day-btn small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.day-btn.active{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 8px 20px #0c718230}.day-btn.active small{color:#d4eee8}.timeline{display:grid;gap:0}.time-item{display:grid;grid-template-columns:78px 18px 1fr;gap:10px;position:relative;padding-bottom:19px}.time-item:last-child{padding-bottom:0}.time{font-size:12px;color:var(--sea);font-weight:850;padding-top:2px}.rail{position:relative;display:flex;justify-content:center}.rail:before{content:"";position:absolute;top:9px;bottom:-20px;width:1px;background:#d8e8e4}.time-item:last-child .rail:before{display:none}.dot{position:relative;z-index:1;width:9px;height:9px;border-radius:50%;background:#70b5a8;border:2px solid #e2f2ee;margin-top:4px}.time-copy b{font-size:13px;display:block}.time-copy small{font-size:11px;line-height:1.6;color:var(--muted);display:block;margin-top:4px}.day-detail{margin-top:12px}.day-detail .card{box-shadow:none}.day-footer{font-size:11px;color:var(--muted);background:#f7faf9;border-radius:13px;padding:12px;margin-top:14px;line-height:1.6}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.03em}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}.span-12{grid-column:span 12}.metric-label{font-size:12px;color:var(--muted);font-weight:650}.metric-value{font-size:23px;font-weight:850;letter-spacing:-.04em;margin-top:8px}.metric-sub{font-size:12px;color:var(--muted);margin-top:5px}.flight-route{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}.airport strong{font-size:26px;display:block;letter-spacing:-.04em}.airport small{font-size:11px;color:var(--muted)}.flight-arrow{flex:1;text-align:center;color:#91aaa9;font-size:19px}.flight-time{font-size:13px;font-weight:750}.card-title{font-size:15px;font-weight:800;margin:0 0 13px}.mini-list{display:grid;gap:11px}.mini-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13px}.mini-row span:first-child{color:var(--muted)}.status{white-space:nowrap;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800}.status.done{background:#e5f5ec;color:#27764b}.status.pending{background:#fff1df;color:#9a6426}.status.info{background:#e8f3f8;color:#2f7080}.day-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.day-btn{border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 12px;text-align:left;color:var(--ink);transition:.18s}.day-btn strong{display:block;font-size:14px}.day-btn small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.day-btn.active{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 8px 20px #0c718230}.day-btn.active small{color:#d4eee8}.timeline{display:grid;gap:0}.time-item{display:grid;grid-template-columns:78px 18px 1fr;gap:10px;position:relative;padding-bottom:19px}.time-item:last-child{padding-bottom:0}.time{font-size:12px;color:var(--sea);font-weight:850;padding-top:2px}.rail{position:relative;display:flex;justify-content:center}.rail:before{content:"";position:absolute;top:9px;bottom:-20px;width:1px;background:#d8e8e4}.time-item:last-child .rail:before{display:none}.dot{position:relative;z-index:1;width:9px;height:9px;border-radius:50%;background:#70b5a8;border:2px solid #e2f2ee;margin-top:4px}.time-copy b{font-size:13px;display:block}.time-copy small{font-size:11px;line-height:1.6;color:var(--muted);display:block;margin-top:4px}.day-detail{margin-top:12px}.day-detail .card{box-shadow:none}.day-footer{font-size:11px;color:var(--muted);background:#f7faf9;border-radius:13px;padding:12px;margin-top:14px;line-height:1.6}
 .feature-row{display:flex;align-items:flex-start;gap:12px}.feature-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:15px;background:#e8f4f1;color:var(--sea);font-size:19px}.feature-row b{display:block;font-size:13px}.feature-row small{display:block;font-size:11px;color:var(--muted);line-height:1.65;margin-top:4px}.divider{height:1px;background:var(--line);margin:14px 0}.button-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--sea);color:white;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:800;border:0}.button-link.light{background:#e9f4f1;color:var(--sea)}.button-link.outline{background:transparent;border:1px solid var(--line);color:var(--sea)}.button-link:active{transform:translateY(1px)}
 .view{display:none}.view.active{display:block}.view-title{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 17px}.view-title h2{font-size:24px;letter-spacing:-.04em;margin:0}.view-title p{font-size:12px;color:var(--muted);margin:5px 0 0}.day-select{display:flex;gap:7px;flex-wrap:wrap}.day-select button{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px;font-weight:750}.day-select button.active{background:var(--sea);border-color:var(--sea);color:white}.booking-card{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}.booking-card h3{font-size:15px;margin:0 0 5px}.booking-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.booking-price{font-weight:850;font-size:18px;text-align:right}.booking-price small{display:block;font-size:10px;color:var(--muted);font-weight:600}.money{font-size:27px;font-weight:900;letter-spacing:-.05em}.money small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0}.budget-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.budget-row:last-child{border:0}.budget-row span:first-child{color:var(--muted)}.checklist{display:grid;gap:8px}.check{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff}.check input{width:18px;height:18px;accent-color:var(--sea);margin:1px 0 0;flex:0 0 auto}.check b{font-size:12px;display:block}.check small{font-size:10px;display:block;color:var(--muted);margin-top:4px;line-height:1.55}.check.checked{opacity:.55}.check.checked b{text-decoration:line-through}.check-group{font-size:12px;font-weight:850;color:var(--sea);margin:17px 0 9px}.note{border-radius:15px;background:#fff7eb;color:#84633a;padding:14px;font-size:12px;line-height:1.75}.good-note{background:#eaf5f1;color:#366e64}.map-link{font-size:11px;color:var(--sea);font-weight:800;border-bottom:1px dashed #9cc9be}.tag-row{display:flex;gap:7px;flex-wrap:wrap}.tag{padding:6px 9px;background:#f0f6f4;border-radius:9px;color:#527078;font-size:10px;font-weight:700}.footer{margin-top:30px;text-align:center;font-size:10px;line-height:1.7;color:#8aa0a2}.mobile-nav{display:none}
-@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:24px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}}
-@media(max-width:680px){body{background:#f4f8f7}.sidebar{display:none}.main{margin:0;width:100%;padding:18px 15px calc(92px + env(safe-area-inset-bottom))}.topline{margin-bottom:16px}.topline h1{font-size:22px}.top-actions .pill{font-size:10px;padding:7px 9px}.hero{border-radius:25px;min-height:220px;padding:25px 22px}.hero h2{font-size:38px}.hero p{font-size:12px}.hero-meta{gap:6px}.hero-meta span{font-size:10px;padding:7px 9px}.section-head{margin:23px 0 12px}.section-head h2{font-size:17px}.grid{gap:10px}.card{padding:16px;border-radius:19px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.day-strip{gap:7px}.day-btn{padding:11px 9px;border-radius:14px}.day-btn strong{font-size:12px}.day-btn small{font-size:9px}.flight-route{margin:12px 0}.airport strong{font-size:24px}.time-item{grid-template-columns:62px 16px 1fr;gap:8px;padding-bottom:17px}.time{font-size:11px}.time-copy b{font-size:12px}.time-copy small{font-size:10px}.view-title h2{font-size:22px}.booking-card{grid-template-columns:1fr auto}.booking-price{font-size:16px}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(18px);border:1px solid #dceae6;border-radius:20px;padding:7px 5px;box-shadow:0 10px 36px #12343b20;z-index:20}.mobile-nav button{border:0;background:transparent;color:#7c9295;font-size:9px;font-weight:750;padding:5px 2px;border-radius:13px;display:grid;gap:3px;justify-items:center}.mobile-nav button span:first-child{font-size:18px}.mobile-nav button.active{background:#e6f3ef;color:var(--sea)}.topline .pill.hide-mobile{display:none}.footer{margin-top:20px}}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:24px}.span-8,.span-7,.span-6,.span-5,.span-4,.span-3{grid-column:span 12}}
+@media(max-width:680px){body{background:#f4f8f7}.sidebar{display:none}.main{margin:0;width:100%;padding:18px 15px calc(92px + env(safe-area-inset-bottom))}.topline{margin-bottom:16px}.topline h1{font-size:22px}.top-actions .pill{font-size:10px;padding:7px 9px}.hero{border-radius:25px;min-height:220px;padding:25px 22px}.hero h2{font-size:38px}.hero p{font-size:12px}.hero-meta{gap:6px}.hero-meta span{font-size:10px;padding:7px 9px}.section-head{margin:23px 0 12px}.section-head h2{font-size:17px}.grid{gap:10px}.card{padding:16px;border-radius:19px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.day-strip{gap:7px}.day-btn{padding:11px 9px;border-radius:14px}.day-btn strong{font-size:12px}.day-btn small{font-size:9px}.flight-route{margin:12px 0}.airport strong{font-size:24px}.time-item{grid-template-columns:62px 16px 1fr;gap:8px;padding-bottom:17px}.time{font-size:11px}.time-copy b{font-size:12px}.time-copy small{font-size:10px}.view-title h2{font-size:22px}.booking-card{grid-template-columns:1fr auto}.booking-price{font-size:16px}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(18px);border:1px solid #dceae6;border-radius:20px;padding:7px 5px;box-shadow:0 10px 36px #12343b20;z-index:20}.mobile-nav button{border:0;background:transparent;color:#7c9295;font-size:9px;font-weight:750;padding:5px 2px;border-radius:13px;display:grid;gap:3px;justify-items:center}.mobile-nav button span:first-child{font-size:18px}.mobile-nav button.active{background:#e6f3ef;color:var(--sea)}.topline .pill.hide-mobile{display:none}.footer{margin-top:20px}}
 </style>
 </head>
 <body>
@@ -33,6 +33,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
     <button data-tab="bookings"><span class="ico">▣</span>預約與票券</button>
     <button data-tab="budget"><span class="ico">＄</span>旅費一覽</button>
     <button data-tab="checklist"><span class="ico">✓</span>出發準備</button>
+    <button data-tab="weather"><span class="ico">☀</span>天氣＆須知</button>
   </nav>
   <div class="side-note">沖繩四天三夜<br><b>12.15 — 12.18</b><br>四人同行・不自駕旅行<br><br>把行程放進口袋，慢慢享受海島日常。</div>
 </aside>
@@ -99,9 +100,87 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
       <div class="card span-4"><div class="feature-row"><div class="feature-icon">🍜</div><div><b>牧志市場／國際通</b><small>逛市場吃小吃；Day 3 回那霸後再安排晚餐。</small></div></div></div>
       <div class="card span-4"><div class="feature-row"><div class="feature-icon">🍽️</div><div><b>吉伊卡哇餐廳</b><small>Day 2 19:00 已預約四人 BOX 沙發座。</small></div></div></div>
     </div>
+  
+    <div class="card" style="margin-top:14px">
+      <div class="feature-row"><div class="feature-icon">🌦️</div><div style="flex:1"><b>旅行期間天氣速覽｜12/15–12/18</b><small>那霸 12 月典型日間約 20–22°C、早晚約 16–17°C；海風與短暫降雨都要留意。建議帶薄毛衣／防風外套與摺疊傘。</small></div><button class="button-link light" data-tab="weather">查看天氣＆行前須知 →</button></div>
+    </div>
+</section>
+
+  
+  <section class="view" id="view-weather">
+    <div class="view-title"><div><h2>天氣＆行前須知</h2><p>12/15–12/18 那霸天氣參考，以及出發前最容易漏掉的小事。</p></div></div>
+    <div class="note" style="margin-bottom:14px">天氣提醒：目前距離出發仍有約兩週，尚不能把逐日天氣當成定案。下方每日數字是歷史趨勢型網站提供的參考估值，並非即時預報；建議 12/8 起再查一次，出發前 2–3 天確認最後版本。</div>
+    <div class="grid">
+      <div class="card span-12">
+        <div class="card-title">🌡️ 那霸 12 月氣候基準</div>
+        <div class="grid">
+          <div class="card span-4" style="box-shadow:none;background:#f7faf9"><div class="metric-label">月平均氣溫</div><div class="metric-value">19.0°C</div><div class="metric-sub">日本氣象廳 1991–2020 平年值</div></div>
+          <div class="card span-4" style="box-shadow:none;background:#f7faf9"><div class="metric-label">日最高均溫</div><div class="metric-value">21.5°C</div><div class="metric-sub">白天通常舒適，陰雨時偏涼</div></div>
+          <div class="card span-4" style="box-shadow:none;background:#f7faf9"><div class="metric-label">日最低均溫</div><div class="metric-value">16.8°C</div><div class="metric-sub">早晚與海邊建議加外套</div></div>
+        </div>
+        <div class="mini-row" style="margin-top:14px"><span>12 月月降水量平年值</span><b>約 110 mm</b></div>
+        <div class="mini-row" style="margin-top:8px"><span>季節風向參考</span><b>北北東風為主</b></div>
+        <div class="note good-note" style="margin-top:12px">體感提醒：那霸市區與海邊可能有風，Day 3 古宇利島、萬座毛、美國村等海岸景點戶外停留時，防風外套會比單穿薄長袖實用。</div>
+      </div>
+      <div class="card span-12">
+        <div class="card-title">📅 旅程每日天氣參考｜那霸</div>
+        <div class="grid">
+          <div class="card span-3" style="box-shadow:none;background:#f7faf9"><div class="metric-label">12/15（二）</div><div class="metric-value">18° / 16°</div><div class="metric-sub">局部可能有雨</div></div>
+          <div class="card span-3" style="box-shadow:none;background:#f7faf9"><div class="metric-label">12/16（三）</div><div class="metric-value">19° / 16°</div><div class="metric-sub">陰天參考</div></div>
+          <div class="card span-3" style="box-shadow:none;background:#f7faf9"><div class="metric-label">12/17（四）</div><div class="metric-value">20° / 17°</div><div class="metric-sub">多雲參考</div></div>
+          <div class="card span-3" style="box-shadow:none;background:#f7faf9"><div class="metric-label">12/18（五）</div><div class="metric-value">20° / 17°</div><div class="metric-sub">局部可能有雨</div></div>
+        </div>
+        <div class="metric-sub" style="margin-top:12px">資料說明：以上每日溫度與天氣文字為 EaseWeather 的 2026 年 12 月歷史趨勢估算；網站註明並非即時預報模型，因此只作打包衣物的初步參考，不代表當天實際天氣。</div>
+      </div>
+      <div class="card span-6">
+        <div class="card-title">🧥 穿搭與行李建議</div>
+        <div class="mini-list">
+          <div class="feature-row"><div class="feature-icon">🧶</div><div><b>洋蔥式穿搭</b><small>短袖或薄長袖打底，加薄毛衣／針織衫；外層帶輕便防風外套。</small></div></div>
+          <div class="feature-row"><div class="feature-icon">🌧️</div><div><b>雨具與鞋子</b><small>摺疊傘或輕便雨衣；選擇好走、防滑、遇到小雨也不怕的鞋。</small></div></div>
+          <div class="feature-row"><div class="feature-icon">🌬️</div><div><b>海邊加強防風</b><small>古宇利島、萬座毛等海岸景點停留時，外套先放在隨身包，不要只穿單薄上衣。</small></div></div>
+        </div>
+      </div>
+      <div class="card span-6">
+        <div class="card-title">🛂 入境與重要文件</div>
+        <div class="mini-list">
+          <div class="feature-row"><div class="feature-icon">📘</div><div><b>護照與訂位資料</b><small>確認護照效期，並備妥電子機票、住宿與活動預約資料。原文章建議護照效期 6 個月以上；實際要求仍請以日本官方及航空公司最新規定為準。</small></div></div>
+          <div class="feature-row"><div class="feature-icon">🖥️</div><div><b>Visit Japan Web</b><small>原文章建議出發前先完成 Visit Japan Web 資料登錄；請以官方網站最新流程為準，並保留必要資料的離線截圖。</small></div></div>
+        </div>
+      </div>
+      <div class="card span-6">
+        <div class="card-title">💴 換匯與付款</div>
+        <div class="mini-list">
+          <div class="feature-row"><div class="feature-icon">💳</div><div><b>信用卡／電子支付</b><small>文章提到大型商場可使用信用卡及部分電子支付；實際仍依店家為準，出發前確認海外交易與回饋設定。</small></div></div>
+          <div class="feature-row"><div class="feature-icon">💴</div><div><b>保留日圓現金</b><small>市場、小店、交通或臨時狀況仍可能需要現金；不建議把所有預算都放在單一支付方式。</small></div></div>
+        </div>
+      </div>
+      <div class="card span-6">
+        <div class="card-title">📶 網路、充電與常備藥</div>
+        <div class="mini-list">
+          <div class="feature-row"><div class="feature-icon">📱</div><div><b>eSIM 或實體 SIM</b><small>eSIM 免換卡，先確認手機支援；實體 SIM 價格可能較親民，記得妥善收好台灣 SIM 卡。</small></div></div>
+          <div class="feature-row"><div class="feature-icon">🔋</div><div><b>行動電源</b><small>地圖、翻譯與拍照都會耗電；行動電源請依航空公司規定隨身攜帶。</small></div></div>
+          <div class="feature-row"><div class="feature-icon">💊</div><div><b>個人常備藥</b><small>依自身需求備妥腸胃藥、止痛／退燒藥、感冒藥、暈車藥、外傷藥膏與防蚊用品；處方藥請保留原包裝並確認入境規定。</small></div></div>
+        </div>
+      </div>
+      <div class="card span-12">
+        <div class="card-title">🚶 本次旅程交通提醒｜四人同行、不自駕</div>
+        <div class="feature-row"><div class="feature-icon">🚌</div><div><b>本次以大眾運輸與團體巴士為主</b><small>步行、Yui Rail、路線巴士、Uber／計程車，以及 12/17 中北部一日遊巴士。原文章中的租車文件、右駕與 NOC 保險段落，本次不是必要準備項目。</small></div></div>
+        <div class="divider"></div>
+        <div class="feature-row"><div class="feature-icon">🚗</div><div><b>只有臨時改成租車才需要注意</b><small>原文章提醒需攜帶台灣駕照正本、日本官方日文譯本（不是國際駕照），並留意日本右駕、左轉小彎／右轉大彎及租車保險；本次行程不需特別準備這些文件。</small></div></div>
+      </div>
+      <div class="card span-12">
+        <div class="card-title">🔎 資料來源與最後確認</div>
+        <div class="mini-list">
+          <div class="mini-row"><span>日本氣象廳｜那霸 1991–2020 氣候平年值</span><a class="map-link" href="https://www.data.jma.go.jp/stats/en/normal/normal.html" target="_blank" rel="noopener">查看來源 ↗</a></div>
+          <div class="mini-row"><span>EaseWeather｜2026 年 12 月歷史趨勢參考</span><a class="map-link" href="https://www.easeweather.com/asia/japan/okinawa/naha-shi/naha/december" target="_blank" rel="noopener">查看來源 ↗</a></div>
+          <div class="mini-row"><span>艾斯的美食視界｜沖繩行前準備（2026/04/20）</span><a class="map-link" href="https://blueice.tw/okinawa/" target="_blank" rel="noopener">閱讀原文 ↗</a></div>
+        </div>
+        <div class="note" style="margin-top:12px">出發前 2–3 天再確認氣象廳／可靠天氣服務的逐日預報；並再次核對入境、航空公司行李、店家付款及活動預約規定。</div>
+      </div>
+    </div>
   </section>
 
-  <section class="view" id="view-itinerary">
+<section class="view" id="view-itinerary">
     <div class="view-title"><div><h2>每日行程</h2><p>點選日期，查看當天動線與交通提醒。</p></div></div>
     <div class="day-select" id="day-select">
       <button class="active" data-day="1">12/15 · Day 1</button><button data-day="2">12/16 · Day 2</button><button data-day="3">12/17 · Day 3</button><button data-day="4">12/18 · Day 4</button>
@@ -192,6 +271,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
   <button data-tab="bookings"><span>▣</span>預約</button>
   <button data-tab="budget"><span>＄</span>旅費</button>
   <button data-tab="checklist"><span>✓</span>待辦</button>
+  <button data-tab="weather"><span>☀</span>天氣</button>
 </nav>
 <script>
 const days = {
@@ -266,7 +346,7 @@ function renderDay(n){
 function openTab(tab){
  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+tab)});
  document.querySelectorAll("[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab===tab)});
- const names={home:"旅程首頁",itinerary:"每日行程",bookings:"預約與票券",budget:"旅費一覽",checklist:"出發準備"};
+ const names={home:"旅程首頁",itinerary:"每日行程",bookings:"預約與票券",budget:"旅費一覽",checklist:"出發準備",weather:"天氣＆行前須知"};
  document.getElementById("page-heading").textContent=names[tab]||"旅程首頁";
  window.location.hash=tab;
  window.scrollTo({top:0,behavior:"smooth"});
@@ -292,7 +372,7 @@ document.getElementById("task-list").addEventListener("change",function(e){
 });
 renderDay(1); loadTasks();
 const first=(window.location.hash||"").replace("#","");
-if(["home","itinerary","bookings","budget","checklist"].includes(first))openTab(first);
+if(["home","itinerary","bookings","budget","checklist","weather"].includes(first))openTab(first);
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").then(function(reg){return reg.update()}).catch(function(){})})}
 const refreshButton=document.getElementById("refresh-app");
 if(refreshButton){refreshButton.addEventListener("click",async function(){refreshButton.disabled=true;refreshButton.textContent="更新中…";try{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update()}catch(e){}window.location.reload()})}
