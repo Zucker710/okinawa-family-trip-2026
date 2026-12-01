@@ -897,17 +897,17 @@
     "project_files": [
       {
         "label": "沖繩旅行行程 Excel",
-        "path": "../assets/Okinawa_Trip_Planner_Mobile.xlsx",
+        "path": "./assets/Okinawa_Trip_Planner_Mobile.xlsx",
         "description": "原始旅程工作表與費用資料"
       },
       {
         "label": "沖繩家庭旅行簡報",
-        "path": "../assets/Okinawa_Family_Trip_Presentation.pptx",
+        "path": "./assets/Okinawa_Family_Trip_Presentation.pptx",
         "description": "供同行旅人查看的行前簡報"
       },
       {
         "label": "Day 3 巴士一日遊商品截圖",
-        "path": "../assets/day3_bus_tour_listing.png",
+        "path": "./assets/day3_bus_tour_listing.png",
         "description": "第三天巴士產品與停靠資訊參考"
       }
     ]
