@@ -91,10 +91,20 @@ jobs:
 
             if (size.width <= 820) {
               const mobileNav = await page.locator(".mobile-bottom").evaluate(el => getComputedStyle(el).display !== "none");
-              check(mobileNav, size.name + ": mobile bottom navigation is hidden");
+              const mobileItems = await page.locator(".mobile-bottom button").count();
+              check(mobileNav && mobileItems === 5, size.name + ": five-item mobile bottom navigation is not available");
             } else {
               const sidebar = await page.locator(".sidebar").evaluate(el => getComputedStyle(el).display !== "none");
               check(sidebar, size.name + ": desktop navigation is missing");
+            }
+
+            async function navTo(key) {
+              if (size.width <= 820 && ["bookings", "budget", "preparation"].includes(key)) {
+                await page.locator("[data-open-more]").click();
+                await page.locator("#more-sheet [data-nav='" + key + "']").click();
+              } else {
+                await page.locator("[data-nav='" + key + "']:visible").first().click();
+              }
             }
 
             // The home day shortcut must open the corresponding itinerary.
@@ -107,27 +117,27 @@ jobs:
             const day2 = await page.locator("#itinerary-detail").innerText();
             check(day2.includes("首里城"), size.name + ": Day 2 Shurijo information is missing");
 
-            await page.locator("[data-nav='transport']").first().click();
+            await navTo("transport");
             check(await page.locator("#page-transport .route-card").count() === 3, size.name + ": transport route cards should be 3");
 
-            await page.locator("[data-nav='food']").first().click();
+            await navTo("food");
             await page.locator("[data-food-filter='american']").click();
             const americanCount = await page.locator(".food-card[data-bucket='american']:not([hidden])").count();
             check(americanCount === 4, size.name + ": American Village filter should show 4 stores");
 
-            await page.locator("[data-nav='bookings']").first().click();
+            await navTo("bookings");
             const bookingsText = await page.locator("#page-bookings").innerText();
             check(bookingsText.includes("吉伊卡哇餐廳") && bookingsText.includes("首里城"), size.name + ": booking items are missing");
 
-            await page.locator("[data-nav='budget']").first().click();
+            await navTo("budget");
             check(await page.locator("#page-budget .currency-heading").count() === 3, size.name + ": TWD / JPY / USD sections are incomplete");
 
-            await page.locator("[data-nav='preparation']").first().click();
+            await navTo("preparation");
             const taskInputs = page.locator("#page-preparation input[data-task]");
             check(await taskInputs.count() === 11, size.name + ": expected 11 checklist items");
             await taskInputs.first().check();
             await page.reload({ waitUntil: "domcontentloaded" });
-            await page.locator("[data-nav='preparation']").first().click();
+            await navTo("preparation");
             const firstTaskRetained = await page.locator("#page-preparation input[data-task]").first().isChecked();
             check(firstTaskRetained, size.name + ": checklist state did not persist after reload");
 
