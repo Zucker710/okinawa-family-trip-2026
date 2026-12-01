@@ -37,6 +37,11 @@
   }
   function statusLabel(status){
     const map={
+      planned:"行程規劃",
+      optional:"彈性安排",
+      schedule_provided_by_user:"使用者提供的航班時間",
+      listing_information:"商品頁資訊",
+      pending_reservation:"訂位待確認",
       purchased_and_reserved:"已購買／已預約",
       paid_and_booked_by_user:"已付款／已預約",
       not_reserved:"尚未預約",
