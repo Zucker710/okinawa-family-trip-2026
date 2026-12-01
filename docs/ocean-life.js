@@ -211,7 +211,16 @@
     // Current particles rise and fall along the tide instead of forming a uniform grid.
     for (const p of state.waveDots) {
       const x = (p.x + now * 0.009 * (1 + p.phase * 0.025) + state.scroll * 0.04) % (w + 1);
-      const y = base + p.offset + Math.sin(x * 0.012 + now * 0.0005 + p.phase) * 9;
+      let y = base + p.offset + Math.sin(x * 0.012 + now * 0.0005 + p.phase) * 9;
+      if (state.pointer.active) {
+        const dx = x - state.pointer.x, dy = y - state.pointer.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 72 && distance > 0) {
+          const push = (1 - distance / 72) * 5;
+          x += dx / distance * push;
+          y += dy / distance * push;
+        }
+      }
       const shimmer = 0.09 + (Math.sin(now * 0.001 + p.phase) + 1) * 0.055;
       ctx.beginPath();
       ctx.arc(x, y, p.r, 0, 6.283);
@@ -315,7 +324,7 @@
 
   // The homepage gets a richer particle illustration: a spotted whale shark,
   // a second turtle silhouette, foam, coral, and a word formed from particles.
-  let heroCanvas = null, heroCtx = null, heroHost = null, heroFrame = 0;
+  let heroCanvas = null, heroCtx = null, heroHost = null, heroFrame = 0, heroResizeObserver = null;
   let heroWidth = 0, heroHeight = 0, heroDpr = 1, heroLast = 0;
   let heroWhale = [], heroTurtle = [], heroBubbles = [], heroCoral = [], heroWord = [], heroRipples = [];
   let heroPointer = { x: -1000, y: -1000, active: false };
@@ -601,7 +610,7 @@
       heroRun();
     }, { threshold: 0.04 });
     intersection.observe(host);
-    if ("ResizeObserver" in window) new ResizeObserver(heroResize).observe(host);
+    if ("ResizeObserver" in window) { heroResizeObserver = new ResizeObserver(heroResize); heroResizeObserver.observe(host); }
     else window.addEventListener("resize", heroResize, { passive: true });
     reduced.addEventListener?.("change", heroRun);
     document.addEventListener("visibilitychange", heroRun);
