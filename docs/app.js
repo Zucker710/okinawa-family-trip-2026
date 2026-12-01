@@ -31,7 +31,9 @@
   function fmtDate(date,weekday){
     const p=String(date||"").split("-");
     if(p.length!==3)return date||"";
-    return Number(p[1])+"/"+Number(p[2])+(weekday?"（"+weekday+"）":"");
+    const weekMap={Tuesday:"二",Wednesday:"三",Thursday:"四",Friday:"五",Saturday:"六",Sunday:"日",Monday:"一"};
+    const day=weekMap[weekday]||weekday;
+    return Number(p[1])+"/"+Number(p[2])+(day?"（"+day+"）":"");
   }
   function statusLabel(status){
     const map={
@@ -65,11 +67,11 @@
     return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin||"")+"&destination="+encodeURIComponent(destination||"");
   }
   function dateCountdown(){
-    const start=new Date("2026-12-15T00:00:00+09:00");
-    const end=new Date("2026-12-19T00:00:00+09:00");
+    const start=new Date(2026,11,15);
+    const end=new Date(2026,11,19);
     const now=new Date();
     const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-    const target=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+    const target=new Date(2026,11,15);
     const diff=Math.ceil((target-today)/86400000);
     if(now>=start&&now<end){
       const day=Math.floor((today-target)/86400000)+1;
@@ -94,7 +96,7 @@
     const d=state.data;
     const countdown=dateCountdown();
     const pending=d.to_do.filter(x=>x.status!=="done");
-    const urgent=pending.filter(x=>x.priority==="high").slice(0,3);
+    const urgent=pending.filter(x=>x.priority==="high").slice(0,4);
     const tripDays=d.days||[];
     const out=d.flights.outbound, ret=d.flights.return;
     const hotel=d.hotel;
@@ -102,7 +104,7 @@
     const dayCards=tripDays.map(day=>{
       const schedules=day.schedule||day.schedule_estimate||[];
       const label=day.theme||"";
-      return '<article class="day-preview"><button type="button" data-go-day="'+day.day+'">'+
+      return '<article class="day-preview"><button type="button" data-day="'+day.day+'">'+
         '<span class="day-no">DAY 0'+day.day+'</span><div class="day-date">'+esc(fmtDate(day.date))+'</div>'+
         '<b>'+esc(label)+'</b><p>'+esc(schedules.length?schedules.length+" 個行程節點":"巴士一日遊・多站停留")+'</p>'+
         '<span class="text-link" style="margin-top:12px">查看行程 ↗</span></button></article>';
@@ -146,7 +148,7 @@
 
   function getAgenda(day){
     if(day.day===1){
-      return day.schedule.map(x=>({time:x.time,title:x.activity,description:x.status==="pending_reservation"?"訂位及最後點餐時間待確認。":x.status==="optional"?"視營業時間與體力彈性安排。":"",status:x.status,location:x.activity.includes("KHH")?"高雄小港機場":x.activity.includes("OKA")?"那霸機場":x.activity.includes("THE NEST")?"THE NEST NAHA":x.activity.includes("Buchi")?"那霸久茂地": "那霸市區",type:x.activity.includes("前往")?"transport":"visit"}));
+      return day.schedule.map(x=>({time:({after_arrival:"抵達後",evening:"晚間",flexible:"彈性安排"}[x.time]||x.time),title:x.activity,description:x.status==="pending_reservation"?"訂位及最後點餐時間待確認。":x.status==="optional"?"視營業時間與體力彈性安排。":"",status:x.status,location:x.activity.includes("KHH")?"高雄小港機場":x.activity.includes("OKA")?"那霸機場":x.activity.includes("THE NEST")?"THE NEST NAHA":x.activity.includes("Buchi")?"那霸久茂地": "那霸市區",type:x.activity.includes("前往")?"transport":"visit"}));
     }
     if(day.day===2){
       return day.schedule_estimate.map(x=>({
@@ -224,8 +226,9 @@
         (route.fare.min?money(route.fare.min,route.fare.currency)+"–"+money(route.fare.max,route.fare.currency):money(route.fare.amount,route.fare.currency))+
         (route.fare.basis?" · "+route.fare.basis:""):"未記錄";
       const share=route.per_person_share?'<div><span>四人均分參考</span><b>'+money(route.per_person_share.min,route.per_person_share.currency)+'–'+money(route.per_person_share.max,route.per_person_share.currency)+'／人</b></div>':"";
+      const groupFare=route.group_fare?'<div><span>四人合計</span><b>'+money(route.group_fare.amount,route.group_fare.currency)+'</b></div>':"";
       return '<article class="route-card"><div class="card-kicker">'+esc(route.mode)+'</div><div class="route-pair"><div class="route-point"><small>FROM</small><b>'+esc(route.origin)+'</b></div><div class="route-arrow">→</div><div class="route-point"><small>TO</small><b>'+esc(route.destination)+'</b></div></div>'+
-        '<div class="route-meta"><div><span>預估時間</span><b>'+esc(route.time||"未記錄")+'</b></div><div><span>費用參考</span><b>'+esc(fare)+'</b></div><div><span>同行人數</span><b>'+esc(route.people||4)+' 人</b></div>'+share+'</div>'+
+        '<div class="route-meta"><div><span>預估時間</span><b>'+esc(route.time||"未記錄")+'</b></div><div><span>費用參考</span><b>'+esc(fare)+'</b></div><div><span>同行人數</span><b>'+esc(route.people||4)+' 人</b></div>'+groupFare+share+'</div>'+
         '<p>'+esc(route.status||"")+'</p><p>'+esc(route.note||"")+'</p><p><b>備選方式：</b>'+esc(route.alternative||"原始資料未提供")+'</p>'+
         '<a class="text-link" target="_blank" rel="noopener" href="'+directions(route.origin,route.destination)+'">Google Maps 路線 ↗</a></article>';
     }).join("");
@@ -299,7 +302,8 @@
     const list=data.bookings.map(b=>{
       const kind=statusClass(b.status);
       let date=fmtDate(b.date);
-      const paid=b.paid?money(b.paid.amount,b.paid.currency):"付款狀態未確認";
+      const expenseMatch=state.data.expenses.find(e=>e.item.includes("吉伊卡哇餐廳")&&b.item.includes("吉伊卡哇"));
+      const paid=b.paid?money(b.paid.amount,b.paid.currency):expenseMatch?money(expenseMatch.amount,expenseMatch.currency):"付款狀態未確認";
       const seats=b.seats?b.seats+" 人":(b.item.includes("巴士")?"4 人同行，尚未確認結帳":"未記錄");
       const time=b.time||b.booking_time||"尚未記錄";
       let place=b.item.includes("吉伊")?"PARCO CITY 1F":b.item.includes("首里城")?"首里城":b.item.includes("Buchi")?"那霸久茂地":"中北部一日遊";
@@ -421,12 +425,16 @@
   function openMore(){
     $("#more-backdrop").classList.add("open");
     $("#more-sheet").classList.add("open");
+    const trigger=$("[data-open-more]");
+    if(trigger)trigger.setAttribute("aria-expanded","true");
     $("#more-backdrop").setAttribute("aria-hidden","false");
     $("#more-sheet").setAttribute("aria-hidden","false");
   }
   function closeMore(){
     $("#more-backdrop").classList.remove("open");
     $("#more-sheet").classList.remove("open");
+    const trigger=$("[data-open-more]");
+    if(trigger)trigger.setAttribute("aria-expanded","false");
     $("#more-backdrop").setAttribute("aria-hidden","true");
     $("#more-sheet").setAttribute("aria-hidden","true");
   }
@@ -467,7 +475,6 @@
         const id=e.target.dataset.task;
         state.checks[id]=e.target.checked;
         e.target.closest(".task-item").classList.toggle("done",e.target.checked);
-        const label=e.target.closest(".task-item").querySelector(".task-item .pill");
         saveChecks();
         const task=state.data.to_do.find(t=>t.id===id);
         if(task)showToast(e.target.checked?"已完成："+task.task:"已取消完成狀態");
