@@ -49,3 +49,15 @@
 - 提升全站字級、文字對比、按鈕與手機底部導覽的可讀性。
 - 修正首頁日期捷徑：點選 Day 1–4 後會直接開啟每日行程。
 - 設計原則參考 Taste Skill，維持原生輕量實作與離線友善方向。
+
+## 2026-12-01｜OKINAWA TRAVEL JOURNAL 完整重建
+
+- 建立 redesign/okinawa-travel-journal 獨立分支，未修改 main，未更新公開 Pages。
+- 重建網站為七大入口：HOME、ITINERARY、TRANSPORT、FOOD、BOOKINGS、BUDGET、PREPARATION；手機採 Home／行程／交通／美食／更多底部導覽。
+- 新增 docs/app.css Design System：Paper / Ink / Coral / Ocean Teal、Noto Serif TC、Noto Sans TC、Cormorant Garamond 與響應式型式。
+- 新增輕量 Canvas 2D Ink Dot Sea 封面動畫、靜態背景備援與 prefers-reduced-motion 支援；不使用 WebGL，避免旅途中手機 GPU 負擔。
+- 新增 docs/app.js，以原生 JavaScript 載入結構化 JSON，渲染七大頁面、日期切換、地區篩選、預約與旅費狀態、可持續儲存的待辦。
+- 新增 docs/trip-data.json 瀏覽器資料副本，並擴充主要 trip_data.json：交通路線參考、天氣、行李／入境／付款／網路／藥品、免稅與緊急聯絡資訊的缺漏標示。
+- 保留四日行程、13 間美食、航班、住宿、預約狀態、原幣別支出、11 項待辦及來源連結；未提供資料不補猜。
+- 升級 PWA Service Worker 快取，包含頁面 CSS、JavaScript 與資料 JSON。
+- README 與專案結構文件改為說明新架構、資料同步與本機預覽方式。
