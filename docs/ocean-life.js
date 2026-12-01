@@ -312,6 +312,309 @@
     if (!state.frame) state.frame = requestAnimationFrame(tick);
   }
 
+
+  // The homepage gets a richer particle illustration: a spotted whale shark,
+  // a second turtle silhouette, foam, coral, and a word formed from particles.
+  let heroCanvas = null, heroCtx = null, heroHost = null, heroFrame = 0;
+  let heroWidth = 0, heroHeight = 0, heroDpr = 1, heroLast = 0;
+  let heroWhale = [], heroTurtle = [], heroBubbles = [], heroCoral = [], heroWord = [], heroRipples = [];
+  let heroPointer = { x: -1000, y: -1000, active: false };
+  let heroInView = false;
+
+  function heroHash(x, y, seed) {
+    const n = Math.sin(x * 127.1 + y * 311.7 + seed * 91.13) * 43758.5453;
+    return n - Math.floor(n);
+  }
+
+  function heroTriangle(px, py, ax, ay, bx, by, cx, cy) {
+    const d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+    if (!d) return false;
+    const a = ((by - cy) * (px - cx) + (cx - bx) * (py - cy)) / d;
+    const b = ((cy - ay) * (px - cx) + (ax - cx) * (py - cy)) / d;
+    const c = 1 - a - b;
+    return a >= 0 && b >= 0 && c >= 0;
+  }
+
+  function heroMakeAnimal(kind) {
+    const pts = [];
+    const step = smallScreen() ? 0.052 : 0.034;
+    for (let y = -0.66; y <= 0.67; y += step) {
+      for (let x = -1.16; x <= 1.18; x += step) {
+        let inside = false, texture = 0, tail = false, fin = false;
+        if (kind === "whale") {
+          const body = (x * x) / 0.83 + (y * y) / 0.105 <= 1;
+          const tailA = heroTriangle(x, y, 0.66, 0, 1.08, -0.30, 0.93, -0.02);
+          const tailB = heroTriangle(x, y, 0.66, 0, 1.08, 0.30, 0.93, 0.02);
+          const dorsal = heroTriangle(x, y, -0.04, -0.19, 0.12, -0.19, 0.06, -0.49);
+          const pectoralA = heroTriangle(x, y, -0.08, 0.15, 0.39, 0.24, 0.30, 0.54);
+          const pectoralB = heroTriangle(x, y, -0.08, -0.15, 0.39, -0.24, 0.30, -0.54);
+          inside = body || tailA || tailB || dorsal || pectoralA || pectoralB;
+          tail = tailA || tailB;
+          fin = dorsal || pectoralA || pectoralB;
+          const spot = Math.sin(x * 42 + y * 19) * Math.cos(y * 46 - x * 11);
+          const back = Math.max(0, 1 - Math.abs(y) / 0.36);
+          texture = body ? 0.18 + (spot > 0.04 ? 0.66 : 0.12) * back : fin ? 0.32 : 0.12;
+          if (body && (Math.abs(x - 0.37) < 0.035 || Math.abs(x - 0.44) < 0.035 || Math.abs(x - 0.51) < 0.035)) texture += 0.18;
+        } else {
+          const shell = (x * x) / 0.34 + (y * y) / 0.28 <= 1;
+          const head = ((x + 0.58) * (x + 0.58)) / 0.035 + (y * y) / 0.03 <= 1;
+          const frontA = heroTriangle(x, y, -0.22, -0.16, -0.68, -0.59, 0.02, -0.32);
+          const frontB = heroTriangle(x, y, -0.22, 0.16, -0.68, 0.59, 0.02, 0.32);
+          const rearA = heroTriangle(x, y, 0.19, -0.15, 0.72, -0.48, 0.43, -0.04);
+          const rearB = heroTriangle(x, y, 0.19, 0.15, 0.72, 0.48, 0.43, 0.04);
+          inside = shell || head || frontA || frontB || rearA || rearB;
+          tail = head;
+          fin = frontA || frontB || rearA || rearB;
+          const scute = Math.sin(x * 24) * Math.cos(y * 22);
+          texture = shell ? 0.24 + (scute > 0.05 ? 0.56 : 0.1) : fin ? 0.30 : 0.18;
+        }
+        if (!inside) continue;
+        const seed = heroHash(Math.round(x / step), Math.round(y / step), kind === "whale" ? 3 : 9);
+        const density = Math.max(0.2, Math.min(0.96, 0.25 + texture * 0.82 + (Math.abs(y) < 0.1 ? 0.06 : 0)));
+        if (seed < density) {
+          pts.push({
+            x, y, texture, tail, fin,
+            r: 0.48 + heroHash(x * 17, y * 21, 6) * (smallScreen() ? 0.78 : 1.12),
+            phase: heroHash(x * 13, y * 9, 7) * 6.28
+          });
+        }
+      }
+    }
+    return pts;
+  }
+
+  function heroMakeWord(label) {
+    const off = document.createElement("canvas");
+    const octx = off.getContext("2d", { willReadFrequently: true });
+    if (!octx) return [];
+    off.width = 240; off.height = 42;
+    octx.clearRect(0, 0, off.width, off.height);
+    octx.fillStyle = "#000";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.font = '600 28px "Cormorant Garamond",Georgia,serif';
+    octx.fillText(label, 120, 21);
+    const pixels = octx.getImageData(0, 0, off.width, off.height).data;
+    const pts = [];
+    for (let y = 2; y < off.height; y += 3) {
+      for (let x = 2; x < off.width; x += 3) {
+        if (pixels[(y * off.width + x) * 4 + 3] > 90) pts.push({ x: x - 120, y: y - 21, phase: Math.random() * 6.28 });
+      }
+    }
+    return pts;
+  }
+
+  function heroMakeCoral(x0, y0, direction, seed) {
+    const out = [];
+    const jobs = [{ x: 0, y: 0, a: -1.45 * direction, n: 14, d: 3 }, { x: 0, y: 0, a: -0.48 * direction, n: 12, d: 2 }];
+    while (jobs.length) {
+      const b = jobs.pop();
+      let x = b.x, y = b.y;
+      for (let i = 0; i < b.n; i++) {
+        x += Math.cos(b.a) * 3.3;
+        y += Math.sin(b.a) * 3.3;
+        if (heroHash(i, b.d, seed) > 0.2) out.push({ x: x0 + x, y: y0 + y, r: 0.65 + heroHash(i, seed, b.d) * 1.1, phase: heroHash(i, b.d, seed + 4) * 6.28 });
+        if (b.d > 0 && i === Math.floor(b.n * 0.48)) {
+          jobs.push({ x, y, a: b.a - direction * 0.72, n: Math.max(5, Math.round(b.n * 0.58)), d: b.d - 1 });
+          jobs.push({ x, y, a: b.a + direction * 0.65, n: Math.max(5, Math.round(b.n * 0.52)), d: b.d - 1 });
+        }
+      }
+    }
+    return out;
+  }
+
+  function heroResize() {
+    if (!heroCanvas || !heroHost) return;
+    const rect = heroHost.getBoundingClientRect();
+    heroWidth = Math.max(1, rect.width); heroHeight = Math.max(1, rect.height);
+    heroDpr = Math.min(window.devicePixelRatio || 1, smallScreen() ? 1.12 : 1.35);
+    heroCanvas.width = Math.round(heroWidth * heroDpr);
+    heroCanvas.height = Math.round(heroHeight * heroDpr);
+    heroCanvas.style.width = heroWidth + "px";
+    heroCanvas.style.height = heroHeight + "px";
+    heroCtx.setTransform(heroDpr, 0, 0, heroDpr, 0, 0);
+    heroWhale = heroMakeAnimal("whale");
+    heroTurtle = heroMakeAnimal("turtle");
+    heroBubbles = Array.from({ length: smallScreen() ? 18 : 30 }, () => ({
+      x: Math.random() * heroWidth, y: Math.random() * heroHeight,
+      r: 0.7 + Math.random() * 1.8, speed: 0.15 + Math.random() * 0.35,
+      drift: Math.random() * 0.5 - 0.25, phase: Math.random() * 6.28
+    }));
+    heroCoral = [
+      ...heroMakeCoral(12, heroHeight - 8, 1, 3),
+      ...heroMakeCoral(heroWidth - 10, heroHeight + 2, -1, 8)
+    ];
+    heroWord = heroMakeWord("OKINAWA");
+    heroDraw(0, true);
+  }
+
+  function heroDrawCreature(points, x0, y0, scale, now, alpha, turtle) {
+    heroCtx.save();
+    heroCtx.translate(x0, y0);
+    heroCtx.globalAlpha = alpha;
+    for (const p of points) {
+      const tailWag = p.tail ? Math.sin(now * 0.004 + p.phase) * (turtle ? 0.025 : 0.075) : 0;
+      const finMove = p.fin ? Math.sin(now * 0.0018 + p.phase) * 0.012 : 0;
+      let x = (p.x + tailWag + finMove) * scale;
+      let y = (p.y + Math.sin(now * 0.0014 + p.phase) * 0.008) * scale;
+      if (heroPointer.active) {
+        const dx = x0 + x - heroPointer.x, dy = y0 + y - heroPointer.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 48 && dist > 0) {
+          const force = (1 - dist / 48) * 4.2;
+          x += dx / dist * force;
+          y += dy / dist * force;
+        }
+      }
+      heroCtx.beginPath();
+      heroCtx.arc(x, y, p.r, 0, 6.283);
+      const color = p.texture > 0.64 ? "20,37,58" : p.texture > 0.35 ? "44,118,134" : "86,103,119";
+      heroCtx.fillStyle = "rgba(" + color + "," + (0.48 + p.texture * 0.42) + ")";
+      heroCtx.fill();
+    }
+    heroCtx.restore();
+  }
+
+  function heroDraw(now, staticFrame) {
+    if (!heroCtx) return;
+    heroCtx.clearRect(0, 0, heroWidth, heroHeight);
+    const t = staticFrame ? 0 : now;
+    const scale = Math.min(heroWidth * 0.43, heroHeight * 0.62);
+    const cx = heroWidth * 0.55 + Math.sin(t * 0.00032) * heroWidth * 0.045;
+    const cy = heroHeight * 0.43 + Math.sin(t * 0.00055) * 5;
+
+    // Background current layers and tiny particles of foam.
+    for (let layer = 0; layer < 4; layer++) {
+      heroCtx.beginPath();
+      const y0 = heroHeight * (0.63 + layer * 0.085);
+      for (let x = 0; x <= heroWidth + 3; x += 4) {
+        const y = y0 + Math.sin(x * 0.016 + t * 0.00042 + layer) * (3 + layer * 1.4)
+          + Math.sin(x * 0.032 - t * 0.0002) * 1.5;
+        if (x === 0) heroCtx.moveTo(x, y); else heroCtx.lineTo(x, y);
+      }
+      heroCtx.strokeStyle = layer % 2 ? "rgba(44,118,134,.22)" : "rgba(20,37,58,.15)";
+      heroCtx.lineWidth = layer === 0 ? 1.1 : 0.75;
+      heroCtx.stroke();
+    }
+
+    for (const b of heroBubbles) {
+      if (!staticFrame) {
+        b.y -= b.speed;
+        b.x += Math.sin(t * 0.0008 + b.phase) * b.drift;
+        if (b.y < -5) { b.y = heroHeight + 5; b.x = Math.random() * heroWidth; }
+      }
+      heroCtx.beginPath();
+      heroCtx.arc(b.x, b.y, b.r, 0, 6.283);
+      heroCtx.strokeStyle = "rgba(44,118,134,.22)";
+      heroCtx.lineWidth = 0.75;
+      heroCtx.stroke();
+    }
+
+    for (const p of heroCoral) {
+      heroCtx.beginPath();
+      heroCtx.arc(p.x, p.y + Math.sin(t * 0.001 + p.phase) * 1, p.r, 0, 6.283);
+      heroCtx.fillStyle = "rgba(44,118,134,.28)";
+      heroCtx.fill();
+    }
+
+    // A whale shark with non-uniform density: mottled back, darker gill bands and tapered tail.
+    heroDrawCreature(heroWhale, cx, cy, scale, t, 0.92, false);
+
+    // A sea turtle drifts through the lower-left foreground with a scute-patterned shell.
+    const turtleScale = scale * 0.39;
+    heroDrawCreature(
+      heroTurtle,
+      heroWidth * 0.20 + Math.sin(t * 0.00024) * 5,
+      heroHeight * 0.69 + Math.sin(t * 0.00042) * 3,
+      turtleScale, t, 0.58, true
+    );
+
+    // The word itself is made of tiny particles, like a quiet chapter title under the animal.
+    const wordAlpha = 0.38 + Math.sin(t * 0.0012) * 0.07;
+    for (const p of heroWord) {
+      const x = heroWidth * 0.56 + p.x * Math.min(0.76, heroWidth / 315) + Math.sin(t * 0.001 + p.phase) * 0.55;
+      const y = heroHeight * 0.88 + p.y * 0.56;
+      heroCtx.beginPath();
+      heroCtx.arc(x, y, 0.75, 0, 6.283);
+      heroCtx.fillStyle = "rgba(20,37,58," + wordAlpha + ")";
+      heroCtx.fill();
+    }
+
+    for (const r of heroRipples) {
+      r.radius += staticFrame ? 0 : 1.3;
+      r.life -= staticFrame ? 0 : 0.018;
+      heroCtx.beginPath();
+      heroCtx.arc(r.x, r.y, r.radius, 0, 6.283);
+      heroCtx.strokeStyle = "rgba(44,118,134," + Math.max(0, r.life) * 0.34 + ")";
+      heroCtx.lineWidth = 1;
+      heroCtx.stroke();
+    }
+    heroRipples = heroRipples.filter(r => r.life > 0);
+  }
+
+  function heroTick(now) {
+    if (document.hidden || !heroInView || !$("#page-home")?.classList.contains("active") || reduced.matches) {
+      heroFrame = 0;
+      return;
+    }
+    if (now - heroLast > 32) {
+      heroLast = now;
+      heroDraw(now, false);
+    }
+    heroFrame = requestAnimationFrame(heroTick);
+  }
+
+  function heroRun() {
+    if (reduced.matches || document.hidden || !heroInView || !$("#page-home")?.classList.contains("active")) {
+      if (heroFrame) cancelAnimationFrame(heroFrame);
+      heroFrame = 0;
+      heroDraw(0, true);
+      return;
+    }
+    if (!heroFrame) heroFrame = requestAnimationFrame(heroTick);
+  }
+
+  function mountHero() {
+    const host = document.querySelector("#page-home .hero-visual");
+    if (!host || host.dataset.lifeMounted === "true") return;
+    host.dataset.lifeMounted = "true";
+    heroHost = host;
+    heroCanvas = document.createElement("canvas");
+    heroCanvas.id = "hero-life-canvas";
+    heroCanvas.setAttribute("aria-hidden", "true");
+    host.appendChild(heroCanvas);
+    heroCtx = heroCanvas.getContext("2d", { alpha: true });
+    if (!heroCtx) return;
+    heroResize();
+    heroCanvas.addEventListener("pointermove", event => {
+      const rect = heroCanvas.getBoundingClientRect();
+      heroPointer = { x: event.clientX - rect.left, y: event.clientY - rect.top, active: true };
+    }, { passive: true });
+    heroCanvas.addEventListener("pointerleave", () => { heroPointer.active = false; }, { passive: true });
+    heroCanvas.addEventListener("pointerdown", event => {
+      const rect = heroCanvas.getBoundingClientRect();
+      heroRipples.push({ x: event.clientX - rect.left, y: event.clientY - rect.top, radius: 2, life: 1 });
+      if (heroRipples.length > 5) heroRipples.shift();
+    }, { passive: true });
+    const intersection = new IntersectionObserver(entries => {
+      heroInView = entries.some(entry => entry.isIntersecting);
+      heroRun();
+    }, { threshold: 0.04 });
+    intersection.observe(host);
+    if ("ResizeObserver" in window) new ResizeObserver(heroResize).observe(host);
+    else window.addEventListener("resize", heroResize, { passive: true });
+    reduced.addEventListener?.("change", heroRun);
+    document.addEventListener("visibilitychange", heroRun);
+    const pageObserver = new MutationObserver(heroRun);
+    pageObserver.observe($("#page-home"), { attributes: true, attributeFilter: ["class"] });
+    heroRun();
+  }
+
+  const homeObserver = new MutationObserver(mountHero);
+  const homeRoot = $("#page-home");
+  if (homeRoot) homeObserver.observe(homeRoot, { childList: true, subtree: true });
+  mountHero();
+
   window.addEventListener("scroll", () => {
     const current = window.scrollY || 0;
     state.scrollVelocity = current - state.lastScroll;
