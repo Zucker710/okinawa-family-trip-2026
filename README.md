@@ -244,3 +244,11 @@ python3 -m http.server 8000
 - PWA Cache 升級為 okinawa-travel-journal-v3，離線快取加入 CSS、JavaScript 與旅行 JSON。
 - 本次提交僅位於 redesign/okinawa-travel-journal，尚未合併或部署至 main。
 
+## Browser QA（2026-12-01）
+
+- GitHub Actions：https://github.com/Zucker710/okinawa-family-trip-2026/actions/runs/46624647295
+- 測試環境：Playwright + Chromium。
+- 視窗尺寸：390 × 844、430 × 932、768 × 1024、1440 × 900。
+- 通過項目：無水平溢出、桌面／手機導覽、More 面板顯示與關閉、四日行程切換、Day 3 KOURI SHRIMP、交通路線卡、美食地區篩選、預約狀態、TWD／JPY／USD 分開顯示、11 項待辦勾選與重新整理後保存、reduced-motion。
+- 截圖：workflow artifact okinawa-journal-qa，包含四種視窗的 HOME／PREPARATION 截圖及 reduced-motion 截圖。
+- 這次僅在 redesign/okinawa-travel-journal 分支測試，未部署至 GitHub Pages 的 main。
