@@ -116,7 +116,10 @@ jobs:
                 const opened = await page.locator("#more-sheet").evaluate(el => el.classList.contains("open"));
                 check(opened, size.name + ": More sheet failed to open for " + key);
                 await page.locator("#more-sheet [data-nav='" + key + "']").click();
-                await page.waitForTimeout(280);
+                await page.waitForFunction(() => {
+                  const el = document.querySelector("#more-sheet");
+                  return !el.classList.contains("open") && getComputedStyle(el).visibility === "hidden";
+                }, null, { timeout: 1500 });
                 const closed = await page.locator("#more-sheet").evaluate(el => !el.classList.contains("open") && getComputedStyle(el).visibility === "hidden");
                 check(closed, size.name + ": More sheet did not close after navigating to " + key);
               } else {
