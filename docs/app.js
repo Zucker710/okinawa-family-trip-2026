@@ -161,7 +161,12 @@
         description:x.activity.includes("首里城")? "正殿內部需預約指定時段；成人有料區 JPY 1,000。整體參觀約 90–120 分鐘。":x.activity.includes("吉伊卡哇")?"四人 BOX 沙發座已預約；餐券面額 JPY 6,000。":x.activity.includes("早餐")||x.activity.includes("ぶくぶく")?"營業資訊待最後確認。":"",
         location:x.activity.includes("波上宮")?"波上宮":x.activity.includes("牧志")?"牧志公設市場":x.activity.includes("壺屋")?"壺屋通":x.activity.includes("首里")?"首里城／西来院":x.activity.includes("PARCO")?"SAN-A PARCO CITY":x.activity.includes("吉伊")?"PARCO CITY 1F":"那霸市區",
         type:x.time==="19:00"?"reservation":x.activity.includes("交通")?"transport":"visit",
-        important:x.time==="19:00"||x.activity.includes("首里城")
+        important:x.time==="19:00"||x.activity.includes("首里城"),
+        details:x.activity.includes("PARCO CITY")
+          ?"購物樓層：1F 吉伊卡哇餐廳（19:00 四人 BOX 座已預約）；2F niko and...；3F Shisa Okinawa／沖繩風獅爺商品。"
+          :x.activity.includes("首里城")
+            ?"正殿於 2026/11/23 起開放一般參觀。成人有料區 JPY 1,000；高中生 JPY 760；小／中學生 JPY 370；未滿 6 歲免費。正殿內部每 30 分鐘一梯，指定時段預約不另收費，但須購買有料區門票。"
+            :""
       }));
     }
     if(day.day===3){
@@ -284,7 +289,7 @@
         '<p>'+esc(detail.length>105?detail.slice(0,102)+"…":detail)+'</p>'+
         '<div class="food-actions"><a class="text-link" href="'+map+'" target="_blank" rel="noopener">Google Maps ↗</a>'+(shop.source?'<a class="text-link" href="'+esc(shop.source)+'" target="_blank" rel="noopener">店家／參考來源 ↗</a>':"")+'</div>'+
         '<details><summary>展開店址、營業資訊與行程備註</summary><div class="food-detail-body">'+
-        '<p><b>地址：</b>'+esc(address)+'</p><p><b>營業時間：</b>'+esc(hours)+'</p><p><b>價格：</b>'+esc(price)+'</p>'+
+        '<p><b>地址：</b>'+esc(address)+'</p><p><b>營業時間：</b>'+esc(hours)+'</p><p><b>價格：</b>'+esc(price)+'</p>'+(kouri?'<p><b>電話：</b>'+esc(state.data.days[2].tour.kouri_shrimp.phone)+'</p>':"")+
         '<p><b>行程適配：</b>'+esc(shop.fit||"未標記")+'</p><p><b>補充：</b>'+esc(detail)+'</p>'+
         '<div class="food-actions"><a class="text-link" href="'+map+'" target="_blank" rel="noopener">開啟地圖 ↗</a>'+(shop.source?'<a class="text-link" href="'+esc(shop.source)+'" target="_blank" rel="noopener">原始資料 ↗</a>':"")+'</div>'+
         '</div></details></article>';
@@ -320,15 +325,29 @@
         '<div class="booking-kv"><div><span>地點</span><b>'+esc(place)+'</b></div><div><span>付款紀錄</span><b>'+esc(paid)+'</b></div><div><span>狀態來源</span><b>原始專案資料</b></div></div></div>'+
         pill(statusLabel(b.status),kind)+'</article>';
     }).join("");
-    const kouri=data.days[2].tour.kouri_shrimp;
+    const tour=data.days[2].tour;
+    const kouri=tour.kouri_shrimp;
+    const altMeetings=tour.alternative_meeting_points.map(p=>'<div class="expense-row"><div><b>'+esc(p.place)+'</b><small>集合 '+esc(p.meeting_time)+' · 出發 '+esc(p.departure_time)+'</small></div><div class="expense-amount">備選</div></div>').join("");
+    const altReturn=tour.alternative_return_point?'<div class="expense-row"><div><b>'+esc(tour.alternative_return_point.place)+'</b><small>'+esc(tour.alternative_return_point.status)+'</small></div><div class="expense-amount">'+esc(tour.alternative_return_point.time)+'</div></div>':"";
+    const tourNotes=tour.listing_notes.map(n=>'<p>• '+esc(n)+'</p>').join("");
     $("#page-bookings").innerHTML=
       pageHeader("RESERVATIONS & TICKETS","預約資訊","已完成、尚未完成及仍需確認的預約集中於此。未取得憑證的項目不標示為已付款。")+
       '<div class="section-head"><div><div class="eyebrow">BOOKING STATUS</div><h2>預約與票券</h2><p>'+data.bookings.filter(b=>["purchased_and_reserved","paid_and_booked_by_user"].includes(b.status)).length+' 項已完成；其餘項目需確認。</p></div></div>'+
       '<div class="status-list">'+list+'</div>'+
+      '<details class="accordion"><summary>第三天巴士一日遊｜集合與備選地點</summary><div class="accordion-body">'+
+        '<p><b>商品：</b>'+esc(tour.title)+' · ID '+esc(tour.product_id)+'</p>'+
+        '<p><b>首選集合：</b>'+esc(tour.preferred_meeting_point)+'；'+esc(tour.meeting_time)+' 集合，'+esc(tour.departure_time)+' 出發。</p>'+
+        '<p><b>計畫解散：</b>'+esc(tour.estimated_return.time)+' · '+esc(tour.estimated_return.place)+'。</p>'+
+        '<div class="task-group-title">備選集合點</div>'+altMeetings+
+        '<div class="task-group-title">備選解散點</div>'+altReturn+
+        '<div class="task-group-title">商品頁注意事項</div>'+tourNotes+
+      '</div></details>'+
       '<div class="section-head"><div><div class="eyebrow">SPECIAL PICKUP</div><h2>KOURI SHRIMP 官方 App 取餐</h2></div>'+pill("12/17 · 當日 11:00 起","accent")+'</div>'+
       '<section class="card"><div class="card-title">'+esc(kouri.name)+' · Mobile Order</div>'+
         '<p class="small">'+esc(kouri.status==="app_installed_order_not_yet_placed"?"官方 App 已安裝，尚未下單。":statusLabel(kouri.status))+'</p>'+
         '<div class="booking-kv"><div><span>下單開放</span><b>日本時間 11:00</b></div><div><span>取餐位置</span><b>店舖 2F</b></div><div><span>原行程停留</span><b>約 20 分鐘</b></div></div>'+
+        '<p class="small"><b>地址：</b>'+esc(kouri.address)+'<br><b>電話：</b>'+esc(kouri.phone)+'</p>'+
+        '<details class="accordion"><summary>App 下單與取餐步驟</summary><div class="accordion-body">'+kouri.pickup_process.map((step,i)=>'<p>'+(i+1)+'. '+esc(step)+'</p>').join("")+'</div></details>'+
         '<div class="inline-note warning" style="margin-top:13px">'+esc(kouri.critical_notes[2])+'</div>'+
         '<div class="food-actions"><a class="text-link" target="_blank" rel="noopener" href="'+esc(kouri.official_mobile_order_info)+'">官方 App 點餐說明 ↗</a><a class="text-link" target="_blank" rel="noopener" href="'+esc(kouri.official_website)+'">官方網站 ↗</a></div></section>';
   }
@@ -432,6 +451,7 @@
       categories.slice(1).map((cat,i)=>'<details class="accordion"><summary>'+esc(cat[0])+'</summary><div class="accordion-body">'+cat[1].map(x=>'<p>• '+esc(x)+'</p>').join("")+'</div></details>').join("")+
       '<details class="accordion"><summary>免稅資訊</summary><div class="accordion-body"><p>'+esc(prep.tax_free.status)+'</p><p>'+esc(prep.tax_free.note)+'</p></div></details>'+
       '<details class="accordion"><summary>緊急聯絡資訊</summary><div class="accordion-body"><p>'+esc(prep.emergency_contacts.status)+'</p><p>'+esc(prep.emergency_contacts.note)+'</p></div></details>'+
+      '<details class="accordion"><summary>旅行相關檔案</summary><div class="accordion-body">'+(d.site_support.project_files||[]).map(f=>'<p><b>'+esc(f.label)+'</b> · '+esc(f.description)+'<br><a class="text-link" href="'+esc(f.path)+'" target="_blank" rel="noopener">開啟檔案 ↗</a></p>').join("")+'</div></details>'+
       '<details class="accordion"><summary>資料來源與待確認資訊</summary><div class="accordion-body"><div class="source-list">'+sourceList+'</div><p class="micro">原始專案沒有提供的聯絡電話、免稅店清單與未確認的交通時間，均保留為待補資料。</p></div></details>';
     updateTaskProgress();
   }
