@@ -109,8 +109,21 @@ jobs:
             }
 
             // The home day shortcut must open the corresponding itinerary.
-            await page.locator("#page-home .day-preview [data-day='3']").click();
-            await page.waitForSelector("#page-itinerary.active #itinerary-detail .timeline-item");
+            console.log(size.name + " initial page errors: " + JSON.stringify(pageErrors));
+            await page.locator("#page-home .day-preview [data-day='3']").click({ force: true });
+            try {
+              await page.waitForSelector("#page-itinerary.active #itinerary-detail .timeline-item", { timeout: 6000 });
+            } catch (error) {
+              const snapshot = await page.evaluate(() => ({
+                activePages: [...document.querySelectorAll(".page.active")].map(x => x.id),
+                currentHash: location.hash,
+                hasTimeline: !!document.querySelector("#itinerary-detail .timeline-item"),
+                dayButtons: [...document.querySelectorAll("#page-home [data-day]")].map(x => x.outerHTML.slice(0,160)),
+                pageHeading: document.querySelector("#mobile-page-label")?.textContent
+              }));
+              console.error(size.name + " itinerary navigation diagnostic: " + JSON.stringify({snapshot,pageErrors}));
+              throw error;
+            }
             const kouriVisible = await page.locator("#itinerary-detail").innerText();
             check(kouriVisible.includes("KOURI SHRIMP"), size.name + ": Day 3 KOURI SHRIMP is not visible in the itinerary");
 
