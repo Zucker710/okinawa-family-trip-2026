@@ -215,7 +215,7 @@
       '<div class="timeline-shell"><div class="timeline-heading"><div><div class="eyebrow">DAY 0'+day.day+' · '+esc(dateLabel)+'</div><h2>'+esc(day.theme)+'</h2><p>依原始行程資料整理；時間未提供的停靠點保留「其後」，不自行推定。</p></div>'+pill(day.day===3?"團體巴士行程":day.day===2?"含已預約晚餐":"行程規劃","ocean")+'</div>'+
       '<div class="timeline-legend"><span class="legend-dot"><i></i>一般活動</span><span class="legend-dot"><i class="red"></i>重要預約／優先事項</span><span class="legend-dot"><i class="square"></i>交通移動</span></div>'+
       '<div class="rule"></div><div class="timeline-list">'+timeline+'</div>'+notesHtml+'</div>';
-    $$$(".day-switch,.itinerary-overview button").forEach(b=>b.classList.toggle("active",Number(b.dataset.day)===state.day));
+    $$(".day-switch,.itinerary-overview button").forEach(b=>b.classList.toggle("active",Number(b.dataset.day)===state.day));
   }
 
   function renderItinerary(){
@@ -303,8 +303,8 @@
     applyFoodFilter();
   }
   function applyFoodFilter(){
-    $$$(".food-card").forEach(card=>card.hidden=state.foodFilter!=="all"&&card.dataset.bucket!==state.foodFilter);
-    $$$("[data-food-filter]").forEach(b=>b.classList.toggle("active",b.dataset.foodFilter===state.foodFilter));
+    $$(".food-card").forEach(card=>card.hidden=state.foodFilter!=="all"&&card.dataset.bucket!==state.foodFilter);
+    $$("[data-food-filter]").forEach(b=>b.classList.toggle("active",b.dataset.foodFilter===state.foodFilter));
   }
 
   function renderBookings(){
