@@ -186,7 +186,7 @@
         });
       });
       list.push({time:"約 "+tour.estimated_return.time,title:"縣廳前解散",location:tour.estimated_return.place,description:"依路況可能變動；解散後步行至國際通用餐。",type:"transport"});
-      tour.evening_plan.forEach(e=>list.push({time:e.time,title:e.activity,location:"那霸市區",description:"",type:"visit"}));
+      day.evening_plan.forEach(e=>list.push({time:e.time,title:e.activity,location:"那霸市區",description:"",type:"visit"}));
       return list;
     }
     return day.schedule.map(x=>({time:x.time,title:x.activity,location:x.activity.includes("機場")||x.activity.includes("OKA")?"那霸機場":x.activity.includes("KHH")?"高雄小港機場":"THE NEST NAHA／那霸",description:x.status==="estimate"?"行程估算，請依當日交通及航空公司規定調整。":"",type:x.activity.includes("前往")?"transport":"visit"}));
