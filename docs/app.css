@@ -123,7 +123,7 @@ img,svg{max-width:100%}
 .text-link{display:inline-flex;align-items:center;gap:6px;color:var(--ocean);font-size:13px;font-weight:750;border-bottom:1px solid rgba(44,118,134,.35);padding-bottom:2px}
 .text-link:hover{color:var(--coral);border-color:var(--coral)}
 .hero{
-  position:relative;isolation:isolate;overflow:hidden;min-height:325px;
+  position:relative;z-index:9;isolation:isolate;overflow:hidden;min-height:325px;
   display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:22px;
   padding:clamp(24px,4vw,50px);border:1px solid rgba(20,37,58,.18);
   border-radius:22px;background:linear-gradient(120deg,#e7e9e1 0%,#edf0e9 52%,#e1e9e5 100%);
