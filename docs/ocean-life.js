@@ -553,7 +553,7 @@
   }
 
   function heroTick(now) {
-    if (document.hidden || !heroInView || !$("#page-home")?.classList.contains("active") || reduced.matches) {
+    if (document.hidden || !heroInView || !document.querySelector("#page-home")?.classList.contains("active") || reduced.matches) {
       heroFrame = 0;
       return;
     }
@@ -565,7 +565,7 @@
   }
 
   function heroRun() {
-    if (reduced.matches || document.hidden || !heroInView || !$("#page-home")?.classList.contains("active")) {
+    if (reduced.matches || document.hidden || !heroInView || !document.querySelector("#page-home")?.classList.contains("active")) {
       if (heroFrame) cancelAnimationFrame(heroFrame);
       heroFrame = 0;
       heroDraw(0, true);
@@ -606,12 +606,12 @@
     reduced.addEventListener?.("change", heroRun);
     document.addEventListener("visibilitychange", heroRun);
     const pageObserver = new MutationObserver(heroRun);
-    pageObserver.observe($("#page-home"), { attributes: true, attributeFilter: ["class"] });
+    pageObserver.observe(document.querySelector("#page-home"), { attributes: true, attributeFilter: ["class"] });
     heroRun();
   }
 
   const homeObserver = new MutationObserver(mountHero);
-  const homeRoot = $("#page-home");
+  const homeRoot = document.querySelector("#page-home");
   if (homeRoot) homeObserver.observe(homeRoot, { childList: true, subtree: true });
   mountHero();
 
