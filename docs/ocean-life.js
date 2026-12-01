@@ -14,7 +14,7 @@
     width: 0, height: 0, dpr: 1, frame: 0, last: 0, time: 0,
     scroll: 0, scrollTarget: 0, scrollVelocity: 0, lastScroll: 0,
     pointer: { x: -1000, y: -1000, active: false },
-    ripples: [], bubbles: [], foam: [], waveDots: [], branches: [],
+    ripples: [], bubbles: [], foam: [], waveDots: [], shoal: [], branches: [],
     animal: [], page: "home", textPoints: [], textUntil: 0
   };
 
@@ -133,6 +133,26 @@
       x: rand(8, w - 8), y: rand(0, h), r: rand(0.7, 2.2),
       speed: rand(0.12, 0.44), drift: rand(-0.18, 0.18), phase: rand(0, 6.28)
     }));
+
+    // Small fish travel in loose, changing schools rather than a rigid grid.
+    const fishCount = smallScreen() ? 4 : 8;
+    state.shoal = Array.from({ length: fishCount }, (_, index) => {
+      const points = [];
+      for (let x = -1; x <= 0.82; x += 0.30) {
+        for (let y = -0.58; y <= 0.59; y += 0.29) {
+          if ((x * x) / 1.05 + (y * y) / 0.42 <= 1) {
+            points.push({ x, y, r: 0.55 + hash(x * 11, y * 13, index + 5) * 0.65, phase: hash(x * 3, y * 7, index + 2) * 6.28 });
+          }
+        }
+      }
+      points.push({ x: 1.02, y: -0.44, r: 0.72 }, { x: 1.02, y: 0.44, r: 0.72 });
+      return {
+        x: rand(-w * 0.1, w * 1.1), y: h - (smallScreen() ? 220 : 165) + rand(-42, 42),
+        size: rand(smallScreen() ? 3.0 : 3.5, smallScreen() ? 4.2 : 5.1),
+        speed: rand(0.045, 0.12), direction: index % 2 ? -1 : 1,
+        phase: rand(0, 6.28), points
+      };
+    });
     const dotCount = smallScreen() ? 82 : 150;
     state.waveDots = Array.from({ length: dotCount }, (_, i) => ({
       x: (i / dotCount) * w, offset: rand(-20, 20), phase: rand(0, 6.28), r: rand(0.45, 1.35)
@@ -238,6 +258,20 @@
       ctx.arc(x, y, p.r, 0, 6.283);
       ctx.fillStyle = "rgba(251,251,248," + (0.30 + crest * 0.24) + ")";
       ctx.fill();
+    }
+
+    // Tiny particle fish drift across the page in loose schools.
+    for (const fish of state.shoal) {
+      const travel = now * fish.speed * fish.direction + state.scroll * 0.018 * fish.direction;
+      const x0 = ((fish.x + travel) % (w + 80) + (w + 80)) % (w + 80) - 40;
+      const y0 = fish.y + Math.sin(now * 0.0011 + fish.phase) * 8;
+      for (const p of fish.points) {
+        const tailMotion = p.x > 0.95 ? Math.sin(now * 0.004 + fish.phase) * 0.2 : 0;
+        ctx.beginPath();
+        ctx.arc(x0 + (p.x + tailMotion) * fish.size, y0 + (p.y + Math.sin(now * 0.0015 + p.phase) * 0.025) * fish.size, p.r, 0, 6.283);
+        ctx.fillStyle = p.x < -0.7 ? "rgba(20,37,58,.42)" : "rgba(44,118,134,.44)";
+        ctx.fill();
+      }
     }
 
     // A handful of air bubbles with varied drift.
