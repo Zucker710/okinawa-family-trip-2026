@@ -328,6 +328,15 @@
         '<div class="food-actions"><a class="text-link" target="_blank" rel="noopener" href="'+esc(kouri.official_mobile_order_info)+'">官方 App 點餐說明 ↗</a><a class="text-link" target="_blank" rel="noopener" href="'+esc(kouri.official_website)+'">官方網站 ↗</a></div></section>';
   }
 
+  function expenseCategory(item){
+    if(item.includes("機票"))return "機票";
+    if(item.includes("住宿"))return "住宿";
+    if(item.includes("餐廳")||item.includes("餐券"))return "餐飲";
+    if(item.includes("巴士")||item.includes("交通"))return "交通";
+    if(item.includes("萬座毛")||item.includes("首里城")||item.includes("門票"))return "門票";
+    return "其他";
+  }
+
   function paymentText(status){
     const map={
       paid_and_booked_by_user:"已付款／已預約",
@@ -351,7 +360,7 @@
           if(e.basis)basis=e.basis;
           let group=e.group_estimate? "四人估算 "+money(e.group_estimate,e.group_currency):"";
           let voucher=e.voucher_face_value?"餐券面額 "+money(e.voucher_face_value,e.voucher_currency):"";
-          return '<div class="expense-row"><div><b>'+esc(e.item)+'</b><small>'+esc(paymentText(e.payment_status))+(basis?" · "+esc(basis):"")+(group?" · "+esc(group):"")+(voucher?" · "+esc(voucher):"")+'</small></div><div class="expense-amount">'+esc(amount)+'</div></div>';
+          return '<div class="expense-row"><div><span class="pill" style="margin-bottom:5px">'+esc(expenseCategory(e.item))+'</span><b>'+esc(e.item)+'</b><small>'+esc(paymentText(e.payment_status))+(basis?" · "+esc(basis):"")+(group?" · "+esc(group):"")+(voucher?" · "+esc(voucher):"")+'</small></div><div class="expense-amount">'+esc(amount)+'</div></div>';
         }).join("")+'</section>';
     }).join("");
     const transport=state.data.transport.known_reference_quotes;
