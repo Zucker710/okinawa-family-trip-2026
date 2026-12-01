@@ -230,7 +230,7 @@
 
     // Current particles rise and fall along the tide instead of forming a uniform grid.
     for (const p of state.waveDots) {
-      const x = (p.x + now * 0.009 * (1 + p.phase * 0.025) + state.scroll * 0.04) % (w + 1);
+      let x = (p.x + now * 0.009 * (1 + p.phase * 0.025) + state.scroll * 0.04) % (w + 1);
       let y = base + p.offset + Math.sin(x * 0.012 + now * 0.0005 + p.phase) * 9;
       if (state.pointer.active) {
         const dx = x - state.pointer.x, dy = y - state.pointer.y;
