@@ -143,22 +143,52 @@ PARCO CITY 必逛：
 此 Repository 建議設為 **Private（私人）**。旅行日期、住宿飯店及集合點會暴露行程與所在資訊。不要上傳護照、身分證、信用卡、訂位代碼、訂單 QR Code、登入憑證或任何 API Token。若要與同行家人分享，先確認 Repository 權限及分享對象。
 
 
-## 手機版旅行網站
+## OKINAWA TRAVEL JOURNAL｜手機版旅行手冊
 
-- 網站原始檔位於 `docs/`，包含響應式首頁、每日行程、景點 Google Maps 入口、預約票券、旅費摘要、出發清單與 PWA 主畫面設定。
-- GitHub Pages 發布來源：`main` 分支的 `/docs` 資料夾。
-- 完成發布設定後，預定網址為： https://zucker710.github.io/okinawa-family-trip-2026/
-- 發布方式：Repository → Settings → Pages → Source 選 `Deploy from a branch` → Branch 選 `main`、Folder 選 `/docs` → Save。
-- 網站是公開頁面；請勿放入訂單 QR Code、護照資料、訂位代碼或付款憑證。
+此專案的手機網站已重建為 **OKINAWA TRAVEL JOURNAL｜沖繩四日・海島旅行手冊**，設計方向為 Editorial × Practical。它是旅行期間的快速查詢介面，不取代原始 Excel、訂位憑證或供應商通知。
 
-### 網站更新方式
+- GitHub Pages 正式發布來源仍為 main 分支的 /docs 資料夾。
+- 正式網站網址：https://zucker710.github.io/okinawa-family-trip-2026/
+- 本次重建先放在獨立分支：redesign/okinawa-travel-journal；**尚未合併到 main，也未更新公開部署版本**。
+- 網站為靜態 HTML/CSS/JavaScript，無需前端 Framework 或建置工具。
+- 手機主要導覽：首頁、行程、交通、美食、更多；更多收納預約、旅費、行前準備。
+- 桌面版提供七個完整導覽入口。
 
-- 網站網址固定不變：`https://zucker710.github.io/okinawa-family-trip-2026/`。
-- 更新行程頁面時，修改 `docs/index.html` 並提交到 `main`；GitHub Pages 重新部署後，同一網址會顯示新內容。
-- `docs/sw.js` 採 network-first：有網路時先向 GitHub Pages 取得最新內容；無網路時才使用快取備援。
-- 網站右上角有「↻ 更新」按鈕，可手動檢查 Service Worker 更新並重新載入。
-- 若是既有 iPhone 主畫面 App 第一次套用這次快取更新，建議連網後完全關閉 App，再重新開啟一次。往後一般只需重新開啟或按「更新」。
+### 網站架構與資料來源
 
+- docs/index.html：語意化頁面外殼與導覽結構。
+- docs/app.css：Design System、Editorial 版面、響應式與手機底部導覽。
+- docs/app.js：首頁、四日行程時間軸、交通、美食、預約、旅費與行前準備的互動及渲染。
+- trip_data.json：旅行資料的主要來源（canonical data）。
+- docs/trip-data.json：提供 GitHub Pages 同源讀取及離線快取的瀏覽器資料副本；更新資料時請同步。
+- docs/sw.js：PWA Service Worker，預快取 HTML、CSS、JavaScript、資料 JSON、manifest 與 icon，連網時 network-first，離線時回退快取。
+- docs/manifest.webmanifest、docs/icon.svg：加入手機主畫面及 App 圖示。
+
+### 本機預覽
+
+在專案資料夾開啟終端機，執行：
+
+~~~bash
+cd docs
+python3 -m http.server 8000
+~~~
+
+再以瀏覽器開啟 http://localhost:8000/。請透過 HTTP 預覽，不要直接以 file:// 開啟，因為網站需要 fetch("./trip-data.json")。
+
+### 資料更新原則
+
+1. 先修改根目錄 trip_data.json。
+2. 將更新後的 JSON 同步到 docs/trip-data.json。
+3. 若有新的 UI 呈現需求，再修改 docs/app.js 與 docs/app.css。
+4. 若改了快取內容或 Service Worker 行為，更新 docs/sw.js 的 CACHE_NAME。
+5. 檢查 JSON 語法、頁面互動與不同裝置寬度，再考慮合併到 main。
+
+### 旅行資料判讀
+
+- 已確認、商品頁資訊、先前研究與估算值需維持不同標示。
+- 原始資料沒有提供的餐廳價格、交通時間、免稅店名單、緊急聯絡電話，不可自行補猜。
+- 勾選清單沿用 okinawa-trip-checks localStorage key；勾選只保存在目前裝置／瀏覽器，不會自動同步同行者的其他手機。
+- 網站公開部署時，不放訂位代碼、QR Code、護照、付款憑證或個資。
 
 ## 美食地圖（更新：2026-11-30）
 
@@ -200,11 +230,17 @@ PARCO CITY 必逛：
 - 原中北部巴士行程僅列古宇利島海灘停留約 20 分鐘，未確認是否在店舖附近下車。**出發前必須向供應商確認停靠點、步行往返時間及是否能在取餐後準時回集合點。**
 - 12/17 當日 11:00 立刻開 App 下單，選擇配合實際抵達時間的取餐時段；巴士延誤時不要自行離隊，先依導遊指示處理。
 
-## 網站介面更新（2026-12-01）
+## 完整重建版本（2026-12-01）
 
-- 首頁改為旅行摘要：航班、住宿、當前優先事項與美食重點先呈現。
-- 美食地圖保留 13 間店家，預設以簡短摘要顯示；地址、營業時間、交通限制與來源連結可逐店展開。
-- 天氣與行前須知改以「氣候／逐日趨勢／行前分類」分層呈現，減少首屏資訊量。
-- 預約資訊與待辦清單以狀態及優先順序為主，次要說明收進原生展開區塊。
-- 全站調整文字階層、對比與手機版觸控導覽，提升閱讀尺寸與可操作性。
-- 設計參考：[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)。本頁維持原生 HTML/CSS/JavaScript 與既有 PWA 結構，未加入額外前端框架或遠端字型依賴。
+- 依 Editorial × Practical 重新建立七大功能入口，ITINERARY 作為核心時間軸。
+- 視覺採 Paper / Ink / Ocean Teal / Coral 配色，搭配 Noto Serif TC、Noto Sans TC 與 Cormorant Garamond；字體 CDN 載入失敗時使用系統字體備援。
+- 以輕量 Canvas 2D 墨點海洋呈現封面氣氛，不使用 WebGL Shader，避免把 GPU 動畫成本放到旅途中使用的手機；尊重 prefers-reduced-motion，canvas 不承載文字或必要資訊。
+- 旅行資料與畫面渲染分離，新增 docs/trip-data.json 瀏覽器副本與 docs/app.js 功能渲染。
+- 四日行程保留原始時間；商品資料沒有提供具體抵達時間時顯示「其後」，不推測時間。
+- 交通保留三筆原始參考路線與歷史報價；未知票價與時間清楚標示未記錄。
+- 美食地圖保留 13 間店家，依那霸、古宇利島、美國村、機場及其他地區篩選。
+- 預約保留已完成、尚未完成及待確認狀態；旅費依 TWD、JPY、USD 分開呈現，不做匯率換算。
+- 行前準備保留天氣趨勢、入境、付款、網路、常備藥、行李及來源；未提供的免稅資訊與緊急聯絡電話明確標記待補。
+- PWA Cache 升級為 okinawa-travel-journal-v3，離線快取加入 CSS、JavaScript 與旅行 JSON。
+- 本次提交僅位於 redesign/okinawa-travel-journal，尚未合併或部署至 main。
+
