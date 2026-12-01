@@ -1,9 +1,10 @@
-const CACHE_NAME = "okinawa-travel-journal-v3";
+const CACHE_NAME = "okinawa-travel-journal-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./app.css",
   "./app.js",
+  "./ocean-life.js",
   "./trip-data.json",
   "./manifest.webmanifest",
   "./icon.svg"
