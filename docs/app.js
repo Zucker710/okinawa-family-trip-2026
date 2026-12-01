@@ -130,11 +130,11 @@
       '<div class="section-head"><div><div class="eyebrow">FLIGHT & STAY</div><h2>旅程基本資料</h2><p>出發、抵達與住宿一頁掌握。</p></div></div>'+
       '<div class="grid">'+
         '<section class="card span-7"><div class="card-title">✈ 航班資訊 · '+esc(d.flights.airline)+'</div>'+
-          '<div class="small">去程 · '+esc(fmtDate(out.date))+'</div>'+
-          '<div class="flight-row"><div><div class="airport-code">KHH</div><div class="airport-name">高雄小港</div></div><div class="flight-middle"><span>17:30 → 19:55</span><div class="flight-line"></div><small class="micro">OUTBOUND</small></div><div style="text-align:right"><div class="airport-code">OKA</div><div class="airport-name">那霸機場</div></div></div>'+
-          '<div class="rule"></div><div class="small">回程 · '+esc(fmtDate(ret.date))+'</div>'+
-          '<div class="flight-row"><div><div class="airport-code">OKA</div><div class="airport-name">那霸機場</div></div><div class="flight-middle"><span>10:30 → 11:20</span><div class="flight-line"></div><small class="micro">RETURN</small></div><div style="text-align:right"><div class="airport-code">KHH</div><div class="airport-name">高雄小港</div></div></div>'+
-          '<div class="small">航班號與訂位代碼未存入此專案；起降時間以使用者提供的行程資料為準。</div></section>'+
+          '<div class="small">去程 · '+esc(fmtDate(out.date))+' · '+esc(out.flight_number||"航班號未提供")+'</div>'+
+          '<div class="flight-row"><div><div class="airport-code">'+esc(out.from)+'</div><div class="airport-name">高雄小港</div></div><div class="flight-middle"><span>'+esc(out.departure_local)+' → '+esc(out.arrival_local)+'</span><div class="flight-line"></div><small class="micro">'+esc(out.aircraft||"機型未提供")+' · '+esc(out.cabin_class||"艙等未提供")+'</small></div><div style="text-align:right"><div class="airport-code">'+esc(out.to)+'</div><div class="airport-name">那霸機場</div></div></div>'+
+          '<div class="rule"></div><div class="small">回程 · '+esc(fmtDate(ret.date))+' · '+esc(ret.flight_number||"航班號未提供")+'</div>'+
+          '<div class="flight-row"><div><div class="airport-code">'+esc(ret.from)+'</div><div class="airport-name">那霸機場</div></div><div class="flight-middle"><span>'+esc(ret.departure_local)+' → '+esc(ret.arrival_local)+'</span><div class="flight-line"></div><small class="micro">'+esc(ret.aircraft||"機型未提供")+' · '+esc(ret.cabin_class||"艙等未提供")+'</small></div><div style="text-align:right"><div class="airport-code">'+esc(ret.to)+'</div><div class="airport-name">高雄小港</div></div></div>'+
+          '<div class="small">航班號、機型與艙等依使用者提供；訂位代碼未存入此專案。</div></section>'+
         '<section class="card span-5"><div class="card-kicker">ACCOMMODATION · 3 NIGHTS</div><div class="hotel-name">'+esc(hotel.name)+'</div><p class="small">'+esc(hotel.name_zh)+' · '+esc(fmtDate(hotel.check_in))+' 入住至 '+esc(fmtDate(hotel.check_out))+' 退房。</p><p class="small">'+esc(hotel.address)+'</p><a class="text-link" href="'+mapSearch(hotel.address||hotel.name)+'" target="_blank" rel="noopener">飯店位置 ↗</a>'+
           '<div class="booking-kv"><div><span>最近車站</span><b>旭橋站</b></div><div><span>步行估計</span><b>4–7 分鐘</b></div><div><span>同行人數</span><b>4 人</b></div></div>'+
           '<p class="micro" style="margin-top:11px">訂房憑證與訂房編號未存於此網站。</p></section>'+
@@ -155,7 +155,14 @@
 
   function getAgenda(day){
     if(day.day===1){
-      return day.schedule.map(x=>({time:({after_arrival:"抵達後",evening:"晚間",flexible:"彈性安排"}[x.time]||x.time),title:x.activity,description:x.status==="pending_reservation"?"訂位及最後點餐時間待確認。":x.status==="optional"?"視營業時間與體力彈性安排。":"",status:x.status,location:x.activity.includes("KHH")?"高雄小港機場":x.activity.includes("OKA")?"那霸機場":x.activity.includes("THE NEST")?"THE NEST NAHA":x.activity.includes("Buchi")?"那霸久茂地": "那霸市區",type:x.activity.includes("前往")?"transport":"visit"}));
+      return day.schedule.map(x=>({
+        time:({after_arrival:"抵達後",evening:"晚間",flexible:"彈性安排"}[x.time]||x.time),
+        title:x.activity.includes("KHH")?x.activity+" · "+state.data.flights.outbound.flight_number:x.activity,
+        description:x.activity.includes("KHH")?state.data.flights.airline+" · "+state.data.flights.outbound.aircraft+" · "+state.data.flights.outbound.cabin_class:x.status==="pending_reservation"?"訂位及最後點餐時間待確認。":x.status==="optional"?"視營業時間與體力彈性安排。":"",
+        status:x.status,
+        location:x.activity.includes("KHH")?"高雄小港機場":x.activity.includes("OKA")?"那霸機場":x.activity.includes("THE NEST")?"THE NEST NAHA":x.activity.includes("Buchi")?"那霸久茂地": "那霸市區",
+        type:x.activity.includes("前往")?"transport":"visit"
+      }));
     }
     if(day.day===2){
       return day.schedule_estimate.map(x=>({
@@ -191,7 +198,13 @@
       day.evening_plan.forEach(e=>list.push({time:e.time,title:e.activity,location:"那霸市區",description:"",type:"visit"}));
       return list;
     }
-    return day.schedule.map(x=>({time:x.time,title:x.activity,location:x.activity.includes("機場")||x.activity.includes("OKA")?"那霸機場":x.activity.includes("KHH")?"高雄小港機場":"THE NEST NAHA／那霸",description:x.status==="estimate"?"行程估算，請依當日交通及航空公司規定調整。":"",type:x.activity.includes("前往")?"transport":"visit"}));
+    return day.schedule.map(x=>({
+      time:x.time,
+      title:x.activity.includes("OKA")?x.activity+" · "+state.data.flights.return.flight_number:x.activity,
+      location:x.activity.includes("機場")||x.activity.includes("OKA")?"那霸機場":x.activity.includes("KHH")?"高雄小港機場":"THE NEST NAHA／那霸",
+      description:x.activity.includes("OKA")?state.data.flights.airline+" · "+state.data.flights.return.aircraft+" · "+state.data.flights.return.cabin_class:x.status==="estimate"?"行程估算，請依當日交通及航空公司規定調整。":"",
+      type:x.activity.includes("前往")?"transport":"visit"
+    }));
   }
 
   function renderDay(){
