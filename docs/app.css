@@ -436,3 +436,12 @@ img,svg{max-width:100%}
   .day-preview p{font-size:13px}
   .route-point b,.booking-kv b{font-size:14px}
 }
+
+
+/* Final contrast and touch-target pass */
+:root{--text-3:#5F6D7A}
+.filter-button{min-height:44px}
+@media(max-width:560px){
+  .micro{font-size:13px}
+  .source-row{font-size:14px}
+}
