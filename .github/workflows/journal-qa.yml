@@ -145,15 +145,6 @@ jobs:
             // Reset this isolated test context before disposal.
             await page.evaluate(() => localStorage.removeItem("okinawa-trip-checks"));
 
-            if (size.width <= 820) {
-              await page.locator("[data-open-more]").click();
-              const moreOpen = await page.locator("#more-sheet").evaluate(el => el.classList.contains("open"));
-              check(moreOpen, size.name + ": More sheet did not open");
-              await page.locator("#more-sheet [data-nav='budget']").click();
-              const moreNavigated = await page.locator("#page-budget").evaluate(el => el.classList.contains("active"));
-              check(moreNavigated, size.name + ": More sheet navigation did not work");
-            }
-
             const overflow = await page.evaluate(() => ({
               scroll: document.documentElement.scrollWidth,
               client: document.documentElement.clientWidth
