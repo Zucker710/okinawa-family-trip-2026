@@ -61,3 +61,13 @@
 - 保留四日行程、13 間美食、航班、住宿、預約狀態、原幣別支出、11 項待辦及來源連結；未提供資料不補猜。
 - 升級 PWA Service Worker 快取，包含頁面 CSS、JavaScript 與資料 JSON。
 - README 與專案結構文件改為說明新架構、資料同步與本機預覽方式。
+
+## 2026-12-01｜最終互動驗收
+
+- 修正第三天晚間行程的資料路徑，使用原始 day.evening_plan 層級。
+- 修正多元素選取器，讓日期切換、美食篩選與導覽能正確更新。
+- 將手機 More 面板設為預設隱藏，桌面完全不顯示；增加切頁後面板關閉的瀏覽器斷言。
+- GitHub Actions Playwright／Chromium 驗收通過：390×844、430×932、768×1024、1440×900。
+- 驗證無水平溢出、七個入口、四日行程、美食篩選、預約、幣別、待辦儲存、More 面板與 reduced-motion。
+- 產生 HOME／PREPARATION 與 reduced-motion 截圖，保存為 workflow artifact。
+- 未合併至 main，未變更 GitHub Pages 公開部署。
