@@ -427,3 +427,12 @@ img,svg{max-width:100%}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .page{animation:none}
 }
+
+/* Mobile reading scale: content copy stays readable while metadata remains secondary. */
+@media(max-width:560px){
+  .small,.section-head p,.timeline-copy p,.food-card>p,.food-detail-body,
+  .route-card p,.status-row p,.task-item small,.expense-row small,
+  .accordion-body,.source-row{font-size:14px}
+  .day-preview p{font-size:13px}
+  .route-point b,.booking-kv b{font-size:14px}
+}
