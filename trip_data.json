@@ -285,6 +285,11 @@
             "若巴士停靠點離店較遠或實際停留不足，優先請導遊確認可否協助；不要自行離隊或延誤全車。"
           ],
           "source": "https://lovesokinawa.co.jp/archives/374.html"
+        },
+        "alternative_return_point": {
+          "time": "19:05",
+          "place": "Omoromachi Station Pedestrian Deck",
+          "status": "商品頁曾列出的另一個解散點；目前仍以 19:25 縣廳前作為行程基準"
         }
       },
       "evening_plan": [
@@ -439,57 +444,68 @@
     {
       "priority": "high",
       "task": "購買第三天中北部巴士一日遊；確認四人結帳金額、集合地點、取消條款",
-      "status": "pending"
+      "status": "pending",
+      "id": "tour"
     },
     {
       "priority": "high",
       "task": "查詢並預約 12/16 首里城正殿內部指定時段；成人有料區 JPY 1,000，需核對剩餘名額與到站緩衝時間",
-      "status": "pending"
+      "status": "pending",
+      "id": "shuri"
     },
     {
       "priority": "high",
       "task": "確認 12/15 Buchi 晚餐是否訂位及最後點餐時間；必要時找替代餐廳",
-      "status": "pending"
+      "status": "pending",
+      "id": "buchi"
     },
     {
       "priority": "medium",
       "task": "確認 12/16 早餐地點及ぶくぶく茶屋營業時間",
-      "status": "pending"
+      "status": "pending",
+      "id": "breakfast"
     },
     {
       "priority": "medium",
       "task": "核對 12/16 各段交通、391 巴士班次或 Uber 即時報價",
-      "status": "pending"
+      "status": "pending",
+      "id": "transport"
     },
     {
       "priority": "medium",
       "task": "查看第三天古宇利島蝦蝦飯是否可快速外帶；準備水族館快速午餐",
-      "status": "pending"
+      "status": "pending",
+      "id": "food"
     },
     {
       "priority": "medium",
       "task": "確認虎航回程報到、托運規則及機場抵達時間",
-      "status": "pending"
+      "status": "pending",
+      "id": "flight"
     },
     {
       "priority": "low",
       "task": "依旅程實際支出補齊交通費與四人分帳",
-      "status": "pending"
+      "status": "pending",
+      "id": "cash"
     },
     {
       "priority": "medium",
       "task": "確認 Day 2 牧志市場與 Day 3 美國村美食優先順序，並出發前核對營業時間",
-      "status": "pending"
+      "status": "pending",
+      "id": "foodlist"
     },
     {
       "priority": "high",
       "task": "向 12/17 中北部一日遊供應商確認古宇利島海灘停留 20 分鐘期間，是否能步行往返 KOURI SHRIMP 取餐（店舖 2F）",
-      "status": "pending"
+      "status": "pending",
+      "id": "kouriSupplier"
     },
     {
       "priority": "high",
       "task": "12/17 日本時間 11:00 起使用 KOURI SHRIMP 官方 App 下單，選擇配合巴士抵達時間的取餐時段並完成付款",
-      "status": "pending"
+      "status": "pending",
+      "id": "kouriOrder"
     }
   ],
   "files": {
@@ -690,6 +706,210 @@
       "最容易安排：12/16 牧志市場的ポーたま、12/17 美國村 Depot Island 內選 1–2 間、12/18 那霸機場採買。",
       "本次較難安排：とんかつ小やじ（12/16 週三公休且其餘時段與現行行程衝突）。",
       "需另外交通或先確認巴士：浜屋そば、Blue Entrance Kitchen、本部町 Hanasaki Marche 的 Potama。"
+    ]
+  },
+  "site_support": {
+    "design": {
+      "product_name": "OKINAWA TRAVEL JOURNAL",
+      "product_name_zh": "沖繩四日・海島旅行手冊",
+      "philosophy": "Editorial × Practical",
+      "palette": {
+        "paper": "#F4F4EF",
+        "secondary_paper": "#EAEBE5",
+        "card": "#FBFBF8",
+        "ink": "#14253A",
+        "secondary_text": "#566777",
+        "coral": "#D0432A",
+        "ocean_teal": "#2C7686",
+        "border": "rgba(20,37,58,0.15)"
+      },
+      "fonts": {
+        "chinese_display": "Noto Serif TC",
+        "latin_display": "Cormorant Garamond",
+        "body": "Noto Sans TC"
+      }
+    },
+    "weather": {
+      "normals": {
+        "monthly_average_c": 19,
+        "average_daily_high_c": 21.5,
+        "average_daily_low_c": 16.8,
+        "normal_monthly_precipitation_mm": 110,
+        "seasonal_wind": "北北東風為參考"
+      },
+      "daily_reference": [
+        {
+          "date": "2026-12-15",
+          "high_c": 18,
+          "low_c": 16,
+          "description": "局部可能有雨"
+        },
+        {
+          "date": "2026-12-16",
+          "high_c": 19,
+          "low_c": 16,
+          "description": "陰天參考"
+        },
+        {
+          "date": "2026-12-17",
+          "high_c": 20,
+          "low_c": 17,
+          "description": "多雲參考"
+        },
+        {
+          "date": "2026-12-18",
+          "high_c": 20,
+          "low_c": 17,
+          "description": "局部可能有雨"
+        }
+      ],
+      "disclaimer": "逐日數字為先前整理的歷史趨勢估算，不是即時預報；出發前 2–3 天請重新確認。",
+      "clothing": [
+        "短袖或薄長袖打底，加薄毛衣／針織衫；外層帶輕便防風外套。",
+        "攜帶摺疊傘或輕便雨衣，鞋子以好走、防滑為主。",
+        "古宇利島、萬座毛等海岸景點風較明顯，外套放在隨身包。"
+      ],
+      "sources": [
+        {
+          "label": "日本氣象廳｜那霸 1991–2020 氣候平年值",
+          "url": "https://www.data.jma.go.jp/stats/en/normal/normal.html"
+        },
+        {
+          "label": "EaseWeather｜2026 年 12 月歷史趨勢參考",
+          "url": "https://www.easeweather.com/asia/japan/okinawa/naha-shi/naha/december"
+        }
+      ]
+    },
+    "transport_routes": [
+      {
+        "id": "airport-hotel",
+        "origin": "那霸機場（OKA）",
+        "destination": "THE NEST NAHA／旭橋站",
+        "mode": "Yui Rail 單軌電車＋步行",
+        "time": "未記錄",
+        "people": 4,
+        "fare": {
+          "amount": 290,
+          "currency": "JPY",
+          "basis": "每人單程"
+        },
+        "group_fare": {
+          "amount": 1160,
+          "currency": "JPY",
+          "basis": "依四人 × 每人 JPY 290 計算"
+        },
+        "status": "先前整理票價，出發前重新核對",
+        "alternative": "Uber／計程車：需依當下 App 報價及行李量評估。",
+        "note": "飯店距旭橋站步行約 4–7 分鐘；四人搭乘前確認行李與車型。"
+      },
+      {
+        "id": "hotel-palette",
+        "origin": "THE NEST NAHA",
+        "destination": "Palette Kumoji／縣廳前集合點",
+        "mode": "Uber／計程車",
+        "time": "約 4 分鐘（使用者估計）",
+        "people": 4,
+        "fare": null,
+        "status": "使用者估計，非即時路況保證",
+        "alternative": "步行路線與當日叫車狀況可再比較。",
+        "note": "第三天 08:35 集合、08:45 出發；商品頁提醒提前 10 分鐘抵達。車資未記錄。"
+      },
+      {
+        "id": "shuri-parco",
+        "origin": "首里城周邊",
+        "destination": "SAN-A PARCO CITY",
+        "mode": "Uber／計程車",
+        "time": "未記錄",
+        "people": 4,
+        "fare": {
+          "min": 2300,
+          "max": 2999,
+          "currency": "JPY",
+          "basis": "每車；先前曾在 Uber App 看見的估價"
+        },
+        "per_person_share": {
+          "min": 575,
+          "max": 750,
+          "currency": "JPY",
+          "basis": "四人均分的約略估算，非實際車資"
+        },
+        "status": "歷史 App 報價，非固定車資",
+        "alternative": "391 路線巴士；班次及票價出發前再確認。",
+        "note": "搭車前確認上車點、車型、行李空間及 App 即時報價。"
+      }
+    ],
+    "preparation": {
+      "entry_and_documents": [
+        "確認護照效期及電子機票、住宿、活動預約資料。",
+        "出發前確認 Visit Japan Web 官方最新流程，並保留必要資料的離線截圖。"
+      ],
+      "payment": [
+        "確認信用卡海外交易功能與付款設定；實際支援方式依店家為準。",
+        "市場、小店及臨時狀況可能需要日圓現金，不建議只依賴單一付款方式。"
+      ],
+      "connectivity_and_power": [
+        "確認 eSIM 或實體 SIM 方案及手機支援情況。",
+        "行動電源依航空公司規定隨身攜帶。"
+      ],
+      "health_and_essentials": [
+        "依自身需求準備常用藥品；處方藥保留原包裝並確認入境規定。"
+      ],
+      "luggage": [
+        "薄長袖／針織衫與輕便防風外套。",
+        "摺疊傘或輕便雨衣。",
+        "好走、防滑的鞋。",
+        "護照、電子機票、住宿與活動預約資料。",
+        "eSIM／SIM、行動電源與日圓現金。",
+        "個人常備藥品。"
+      ],
+      "tax_free": {
+        "status": "原始專案未提供可確認的免稅店家清單或購物條件。",
+        "note": "出發前或現場請依店家標示及日本官方最新規定確認；本手冊不推定店家一定可免稅。"
+      },
+      "emergency_contacts": {
+        "status": "原始專案尚未記錄緊急聯絡電話。",
+        "note": "建議同行者出發前自行補入飯店聯絡方式、旅遊保險緊急專線及家人聯絡人；此處不臆造電話。"
+      },
+      "travel_principle": "四人同行、不租車；主要使用步行、Yui Rail、路線巴士、Uber／計程車及團體一日遊。"
+    },
+    "reference_links": [
+      {
+        "label": "首里城官方門票與預約",
+        "url": "https://oki-park.jp/shurijo/ticket_guide/"
+      },
+      {
+        "label": "JAPAN ODE｜首里城參觀攻略",
+        "url": "https://thejapanode.com/zh-tw/guides/shuri-castle-guide"
+      },
+      {
+        "label": "沖繩行前準備參考",
+        "url": "https://blueice.tw/okinawa/"
+      },
+      {
+        "label": "KOURI SHRIMP 官方網站",
+        "url": "https://lovesokinawa.co.jp/"
+      },
+      {
+        "label": "KOURI SHRIMP Mobile Order 說明",
+        "url": "https://lovesokinawa.co.jp/archives/374.html"
+      }
+    ],
+    "project_files": [
+      {
+        "label": "沖繩旅行行程 Excel",
+        "path": "./assets/Okinawa_Trip_Planner_Mobile.xlsx",
+        "description": "原始旅程工作表與費用資料"
+      },
+      {
+        "label": "沖繩家庭旅行簡報",
+        "path": "./assets/Okinawa_Family_Trip_Presentation.pptx",
+        "description": "供同行旅人查看的行前簡報"
+      },
+      {
+        "label": "Day 3 巴士一日遊商品截圖",
+        "path": "./assets/day3_bus_tour_listing.png",
+        "description": "第三天巴士產品與停靠資訊參考"
+      }
     ]
   }
 }

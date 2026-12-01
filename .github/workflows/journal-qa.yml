@@ -1,0 +1,212 @@
+name: Okinawa Travel Journal UI QA
+
+on:
+  push:
+    branches:
+      - redesign/okinawa-travel-journal
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out redesign branch
+        uses: actions/checkout@v4
+        with:
+          ref: redesign/okinawa-travel-journal
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser test runtime
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start local static server
+        run: |
+          python3 -m http.server 8000 --directory docs > /tmp/okinawa-journal-server.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8000/ >/dev/null && break
+            sleep 1
+          done
+
+      - name: Test responsive layouts and key interactions
+        run: |
+          mkdir -p qa-artifacts
+          node --input-type=module <<'NODE'
+          import { chromium } from "playwright";
+          import fs from "node:fs";
+
+          const browser = await chromium.launch({ headless: true });
+          const failures = [];
+          const sizes = [
+            { width: 390, height: 844, name: "iphone-390" },
+            { width: 430, height: 932, name: "iphone-430" },
+            { width: 768, height: 1024, name: "tablet-768" },
+            { width: 1440, height: 900, name: "desktop-1440" }
+          ];
+
+          function check(condition, message) {
+            if (!condition) failures.push(message);
+          }
+
+          for (const size of sizes) {
+            const context = await browser.newContext({
+              viewport: { width: size.width, height: size.height },
+              deviceScaleFactor: 1
+            });
+            const page = await context.newPage();
+            const pageErrors = [];
+            page.on("pageerror", error => pageErrors.push(error.message));
+            page.on("console", message => {
+              if (message.type() === "error" && !message.text().includes("fonts.googleapis.com")) {
+                pageErrors.push("console: " + message.text());
+              }
+            });
+
+            await page.goto("http://127.0.0.1:8000/", { waitUntil: "domcontentloaded" });
+            await page.waitForSelector("#page-home .hero", { timeout: 15000 });
+            await page.screenshot({ path: "qa-artifacts/" + size.name + "-home.png", fullPage: true });
+
+            const home = await page.evaluate(() => ({
+              title: document.title,
+              width: document.documentElement.scrollWidth,
+              innerWidth: window.innerWidth,
+              dayCards: document.querySelectorAll("#page-home .day-preview").length,
+              foodCards: document.querySelectorAll("#page-food .food-card").length,
+              canvas: !!document.querySelector("#ink-sea-canvas"),
+              appHeight: document.body.scrollHeight
+            }));
+            check(home.width <= home.innerWidth + 1, size.name + ": horizontal overflow on home (" + home.width + " > " + home.innerWidth + ")");
+            check(home.dayCards === 4, size.name + ": not all four day preview cards are present");
+            check(home.foodCards === 13, size.name + ": food directory count is not 13");
+            check(home.canvas, size.name + ": Ink Dot Sea canvas is missing");
+
+            if (size.width <= 820) {
+              const mobileNav = await page.locator(".mobile-bottom").evaluate(el => getComputedStyle(el).display !== "none");
+              const mobileItems = await page.locator(".mobile-bottom button").count();
+              const initialMoreClosed = await page.locator("#more-sheet").evaluate(el => !el.classList.contains("open") && getComputedStyle(el).visibility === "hidden");
+              check(mobileNav && mobileItems === 5, size.name + ": five-item mobile bottom navigation is not available");
+              check(initialMoreClosed, size.name + ": More sheet should be hidden on initial load");
+            } else {
+              const sidebar = await page.locator(".sidebar").evaluate(el => getComputedStyle(el).display !== "none");
+              const moreSheetHidden = await page.locator("#more-sheet").evaluate(el => getComputedStyle(el).display === "none");
+              check(sidebar, size.name + ": desktop navigation is missing");
+              check(moreSheetHidden, size.name + ": mobile More sheet should not render on desktop");
+            }
+
+            async function navTo(key) {
+              if (size.width <= 820 && ["bookings", "budget", "preparation"].includes(key)) {
+                const moreIsOpen = await page.locator("#more-sheet").evaluate(el => el.classList.contains("open"));
+                if (!moreIsOpen) await page.locator("[data-open-more]").click();
+                const opened = await page.locator("#more-sheet").evaluate(el => el.classList.contains("open"));
+                check(opened, size.name + ": More sheet failed to open for " + key);
+                await page.locator("#more-sheet [data-nav='" + key + "']").click();
+                await page.waitForTimeout(280);
+                const closed = await page.locator("#more-sheet").evaluate(el => !el.classList.contains("open") && getComputedStyle(el).visibility === "hidden");
+                check(closed, size.name + ": More sheet did not close after navigating to " + key);
+              } else {
+                await page.locator("[data-nav='" + key + "']:visible").first().click();
+              }
+            }
+
+            // The home day shortcut must open the corresponding itinerary.
+            console.log(size.name + " initial page errors: " + JSON.stringify(pageErrors));
+            await page.locator("#page-home .day-preview [data-day='3']").click({ force: true });
+            try {
+              await page.waitForSelector("#page-itinerary.active #itinerary-detail .timeline-item", { timeout: 6000 });
+            } catch (error) {
+              const snapshot = await page.evaluate(() => ({
+                activePages: [...document.querySelectorAll(".page.active")].map(x => x.id),
+                currentHash: location.hash,
+                hasTimeline: !!document.querySelector("#itinerary-detail .timeline-item"),
+                dayButtons: [...document.querySelectorAll("#page-home [data-day]")].map(x => x.outerHTML.slice(0,160)),
+                pageHeading: document.querySelector("#mobile-page-label")?.textContent
+              }));
+              console.error(size.name + " itinerary navigation diagnostic: " + JSON.stringify({snapshot,pageErrors}));
+              throw error;
+            }
+            const kouriVisible = await page.locator("#itinerary-detail").innerText();
+            check(kouriVisible.includes("KOURI SHRIMP"), size.name + ": Day 3 KOURI SHRIMP is not visible in the itinerary");
+
+            await page.locator(".day-switch[data-day='2']").click();
+            const day2 = await page.locator("#itinerary-detail").innerText();
+            check(day2.includes("首里城"), size.name + ": Day 2 Shurijo information is missing");
+
+            await navTo("transport");
+            check(await page.locator("#page-transport .route-card").count() === 3, size.name + ": transport route cards should be 3");
+
+            await navTo("food");
+            await page.locator("[data-food-filter='american']").click();
+            const americanCount = await page.locator(".food-card[data-bucket='american']:not([hidden])").count();
+            check(americanCount === 4, size.name + ": American Village filter should show 4 stores");
+
+            await navTo("bookings");
+            const bookingsText = await page.locator("#page-bookings").innerText();
+            check(bookingsText.includes("吉伊卡哇餐廳") && bookingsText.includes("首里城"), size.name + ": booking items are missing");
+
+            await navTo("budget");
+            check(await page.locator("#page-budget .currency-heading").count() === 3, size.name + ": TWD / JPY / USD sections are incomplete");
+
+            await navTo("preparation");
+            const taskInputs = page.locator("#page-preparation input[data-task]");
+            check(await taskInputs.count() === 11, size.name + ": expected 11 checklist items");
+            await taskInputs.first().check();
+            await page.reload({ waitUntil: "domcontentloaded" });
+            await navTo("preparation");
+            const firstTaskRetained = await page.locator("#page-preparation input[data-task]").first().isChecked();
+            check(firstTaskRetained, size.name + ": checklist state did not persist after reload");
+
+            // Reset this isolated test context before disposal.
+            await page.evaluate(() => localStorage.removeItem("okinawa-trip-checks"));
+
+            await page.waitForTimeout(280);
+            await page.screenshot({ path: "qa-artifacts/" + size.name + "-preparation.png", fullPage: true });
+            const overflow = await page.evaluate(() => ({
+              scroll: document.documentElement.scrollWidth,
+              client: document.documentElement.clientWidth
+            }));
+            check(overflow.scroll <= overflow.client + 1, size.name + ": horizontal overflow after interactions (" + overflow.scroll + " > " + overflow.client + ")");
+            if (pageErrors.length) failures.push(size.name + ": " + pageErrors.join(" | "));
+
+            await page.screenshot({ path: "qa-artifacts/" + size.name + ".png", fullPage: true });
+            await context.close();
+          }
+
+          const reduced = await browser.newContext({
+            viewport: { width: 390, height: 844 },
+            reducedMotion: "reduce"
+          });
+          const reducedPage = await reduced.newPage();
+          await reducedPage.goto("http://127.0.0.1:8000/", { waitUntil: "domcontentloaded" });
+          await reducedPage.waitForSelector("#page-home .hero");
+          const reducePreference = await reducedPage.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          const reducedMoreClosed = await reducedPage.locator("#more-sheet").evaluate(el => !el.classList.contains("open") && getComputedStyle(el).visibility === "hidden");
+          check(reducePreference, "reduced-motion preference was not respected by the browser context");
+          check(reducedMoreClosed, "More sheet should be hidden on initial load with reduced motion");
+          await reducedPage.screenshot({ path: "qa-artifacts/iphone-reduced-motion.png", fullPage: true });
+          await reduced.close();
+          await browser.close();
+
+          fs.writeFileSync("qa-artifacts/results.json", JSON.stringify({ failures }, null, 2));
+          if (failures.length) {
+            console.error(failures.join("\n"));
+            process.exit(1);
+          }
+          console.log("PASS: 390, 430, 768 and 1440 widths; navigation, itinerary, food filters, bookings, budgets, checklist persistence and reduced motion.");
+          NODE
+
+      - name: Upload responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: okinawa-journal-qa
+          path: qa-artifacts/

@@ -1,697 +1,103 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17665d">
-<meta name="description" content="沖繩四天三夜家庭旅行行程、交通、預約與旅費資訊。">
-<meta name="robots" content="noindex,nofollow">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>沖繩旅行小助手｜2026.12.15–18</title>
-<style>
-:root{--ink:#12343b;--muted:#688087;--sea:#0c7182;--sea2:#0a5364;--mint:#dff3ee;--sand:#f7f3e9;--paper:#fff;--line:#e3ecea;--coral:#e88c70;--gold:#d5a34c;--shadow:0 14px 40px rgba(20,70,78,.08);--radius:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f7f6;color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.app{min-height:100vh;display:flex}.sidebar{width:250px;background:#fff;border-right:1px solid var(--line);padding:28px 18px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}.brand{display:flex;gap:12px;align-items:center;padding:2px 10px 28px}.brand-mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#0c7182,#67b9ac);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 18px #0c718230}.brand b{display:block;font-size:15px;letter-spacing:.04em}.brand small{color:var(--muted);font-size:11px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#60777d;text-align:left;padding:13px 14px;border-radius:14px;display:flex;align-items:center;gap:12px;font-weight:650}.nav button.active,.nav button:hover{background:#eaf5f2;color:var(--sea)}.nav .ico{width:22px;text-align:center;font-size:18px}.side-note{margin-top:auto;background:var(--sand);padding:16px;border-radius:18px;color:#6c695e;font-size:12px;line-height:1.7}.main{margin-left:250px;width:calc(100% - 250px);max-width:1500px;padding:28px clamp(20px,4vw,58px) 60px}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--sea);font-weight:800}.topline h1{font-size:clamp(22px,3vw,30px);margin:5px 0 0;letter-spacing:-.04em}.top-actions{display:flex;gap:8px}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:99px;background:#e8f4f1;color:var(--sea);font-weight:700;font-size:12px;padding:8px 12px;border:1px solid #d5eae5}.pill.warn{background:#fff3e6;color:#98662a;border-color:#f2dfc2}.hero{position:relative;overflow:hidden;border-radius:30px;padding:clamp(24px,4vw,42px);background:linear-gradient(116deg,#0b5264 0%,#0d7886 52%,#72b9ae 100%);color:#fff;box-shadow:0 18px 42px rgba(13,93,104,.2);min-height:230px}.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff30;border-radius:50%;right:-90px;top:-185px;box-shadow:0 0 0 38px #ffffff0c,0 0 0 78px #ffffff0a}.hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff0b;right:20%;bottom:-160px}.hero-content{position:relative;z-index:1;max-width:650px}.hero-kicker{font-size:11px;letter-spacing:.2em;color:#c5e7df;font-weight:800}.hero h2{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.06em;margin:12px 0 12px}.hero p{color:#d4ede8;font-size:14px;margin:0;line-height:1.8}.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.hero-meta span{font-size:12px;border:1px solid #ffffff3b;background:#ffffff12;border-radius:99px;padding:8px 11px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.03em}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}.span-12{grid-column:span 12}.metric-label{font-size:12px;color:var(--muted);font-weight:650}.metric-value{font-size:23px;font-weight:850;letter-spacing:-.04em;margin-top:8px}.metric-sub{font-size:12px;color:var(--muted);margin-top:5px}.flight-route{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}.airport strong{font-size:26px;display:block;letter-spacing:-.04em}.airport small{font-size:11px;color:var(--muted)}.flight-arrow{flex:1;text-align:center;color:#91aaa9;font-size:19px}.flight-time{font-size:13px;font-weight:750}.card-title{font-size:15px;font-weight:800;margin:0 0 13px}.mini-list{display:grid;gap:11px}.mini-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13px}.mini-row span:first-child{color:var(--muted)}.status{white-space:nowrap;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800}.status.done{background:#e5f5ec;color:#27764b}.status.pending{background:#fff1df;color:#9a6426}.status.info{background:#e8f3f8;color:#2f7080}.day-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.day-btn{border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 12px;text-align:left;color:var(--ink);transition:.18s}.day-btn strong{display:block;font-size:14px}.day-btn small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.day-btn.active{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 8px 20px #0c718230}.day-btn.active small{color:#d4eee8}.timeline{display:grid;gap:0}.time-item{display:grid;grid-template-columns:78px 18px 1fr;gap:10px;position:relative;padding-bottom:19px}.time-item:last-child{padding-bottom:0}.time{font-size:12px;color:var(--sea);font-weight:850;padding-top:2px}.rail{position:relative;display:flex;justify-content:center}.rail:before{content:"";position:absolute;top:9px;bottom:-20px;width:1px;background:#d8e8e4}.time-item:last-child .rail:before{display:none}.dot{position:relative;z-index:1;width:9px;height:9px;border-radius:50%;background:#70b5a8;border:2px solid #e2f2ee;margin-top:4px}.time-copy b{font-size:13px;display:block}.time-copy small{font-size:11px;line-height:1.6;color:var(--muted);display:block;margin-top:4px}.day-detail{margin-top:12px}.day-detail .card{box-shadow:none}.day-footer{font-size:11px;color:var(--muted);background:#f7faf9;border-radius:13px;padding:12px;margin-top:14px;line-height:1.6}
-.feature-row{display:flex;align-items:flex-start;gap:12px}.feature-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:15px;background:#e8f4f1;color:var(--sea);font-size:19px}.feature-row b{display:block;font-size:13px}.feature-row small{display:block;font-size:11px;color:var(--muted);line-height:1.65;margin-top:4px}.divider{height:1px;background:var(--line);margin:14px 0}.button-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--sea);color:white;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:800;border:0}.button-link.light{background:#e9f4f1;color:var(--sea)}.button-link.outline{background:transparent;border:1px solid var(--line);color:var(--sea)}.button-link:active{transform:translateY(1px)}
-.view{display:none}.view.active{display:block}.view-title{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 17px}.view-title h2{font-size:24px;letter-spacing:-.04em;margin:0}.view-title p{font-size:12px;color:var(--muted);margin:5px 0 0}.day-select{display:flex;gap:7px;flex-wrap:wrap}.day-select button{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px;font-weight:750}.day-select button.active{background:var(--sea);border-color:var(--sea);color:white}.booking-card{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}.booking-card h3{font-size:15px;margin:0 0 5px}.booking-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.booking-price{font-weight:850;font-size:18px;text-align:right}.booking-price small{display:block;font-size:10px;color:var(--muted);font-weight:600}.money{font-size:27px;font-weight:900;letter-spacing:-.05em}.money small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0}.budget-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.budget-row:last-child{border:0}.budget-row span:first-child{color:var(--muted)}.checklist{display:grid;gap:8px}.check{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff}.check input{width:18px;height:18px;accent-color:var(--sea);margin:1px 0 0;flex:0 0 auto}.check b{font-size:12px;display:block}.check small{font-size:10px;display:block;color:var(--muted);margin-top:4px;line-height:1.55}.check.checked{opacity:.55}.check.checked b{text-decoration:line-through}.check-group{font-size:12px;font-weight:850;color:var(--sea);margin:17px 0 9px}.note{border-radius:15px;background:#fff7eb;color:#84633a;padding:14px;font-size:12px;line-height:1.75}.good-note{background:#eaf5f1;color:#366e64}.food-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}.map-link{font-size:11px;color:var(--sea);font-weight:800;border-bottom:1px dashed #9cc9be}.tag-row{display:flex;gap:7px;flex-wrap:wrap}.tag{padding:6px 9px;background:#f0f6f4;border-radius:9px;color:#527078;font-size:10px;font-weight:700}.footer{margin-top:30px;text-align:center;font-size:10px;line-height:1.7;color:#8aa0a2}.mobile-nav{display:none}
-@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:24px}.span-8,.span-7,.span-6,.span-5,.span-4,.span-3{grid-column:span 12}}
-@media(max-width:680px){body{background:#f4f8f7}.sidebar{display:none}.main{margin:0;width:100%;padding:18px 15px calc(92px + env(safe-area-inset-bottom))}.topline{margin-bottom:16px}.topline h1{font-size:22px}.top-actions .pill{font-size:10px;padding:7px 9px}.hero{border-radius:25px;min-height:220px;padding:25px 22px}.hero h2{font-size:38px}.hero p{font-size:12px}.hero-meta{gap:6px}.hero-meta span{font-size:10px;padding:7px 9px}.section-head{margin:23px 0 12px}.section-head h2{font-size:17px}.grid{gap:10px}.card{padding:16px;border-radius:19px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.day-strip{gap:7px}.day-btn{padding:11px 9px;border-radius:14px}.day-btn strong{font-size:12px}.day-btn small{font-size:9px}.flight-route{margin:12px 0}.airport strong{font-size:24px}.time-item{grid-template-columns:62px 16px 1fr;gap:8px;padding-bottom:17px}.time{font-size:11px}.time-copy b{font-size:12px}.time-copy small{font-size:10px}.view-title h2{font-size:22px}.booking-card{grid-template-columns:1fr auto}.booking-price{font-size:16px}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(18px);border:1px solid #dceae6;border-radius:20px;padding:7px 5px;box-shadow:0 10px 36px #12343b20;z-index:20}.mobile-nav button{border:0;background:transparent;color:#7c9295;font-size:9px;font-weight:750;padding:5px 2px;border-radius:13px;display:grid;gap:3px;justify-items:center}.mobile-nav button span:first-child{font-size:18px}.mobile-nav button.active{background:#e6f3ef;color:var(--sea)}.topline .pill.hide-mobile{display:none}.footer{margin-top:20px}}
-
-/* 2026 refresh: Okinawa field guide */
-:root{
-  --ink:#173b38;--muted:#526965;--sea:#17665d;--sea2:#104c46;
-  --mint:#e5f0e9;--sand:#f2eee3;--paper:#fffdf8;--line:#d9e2dc;
-  --coral:#b9634c;--gold:#a87832;--shadow:0 8px 24px rgba(21,55,49,.07);--radius:19px;
-}
-html{scroll-behavior:smooth}
-body{background:#f2f0e8;color:var(--ink);font-size:16px;line-height:1.65}
-.sidebar{background:#173b38;border-right:0;color:#f7f5ed}
-.brand b{color:#fffdf8;letter-spacing:.08em}
-.brand small{color:#b9d1c8}
-.brand-mark{background:#d9e9df;color:#17443e;box-shadow:none}
-.nav button{color:#d1e0d8;font-size:14px}
-.nav button.active,.nav button:hover{background:#e2eee6;color:#174b43}
-.side-note{background:#244a44;color:#dbe7df}
-.side-note b{color:#fffdf8}
-.main{max-width:1540px;padding-top:30px}
-.topline{margin-bottom:25px}
-.topline h1{font-size:28px;letter-spacing:-.035em;color:var(--ink)}
-.eyebrow{color:#1b6b61;font-size:12px;font-weight:850}
-.card{background:var(--paper);border-color:var(--line);border-radius:19px;box-shadow:var(--shadow);padding:21px}
-.card-title{font-size:16px;color:var(--ink);margin-bottom:15px}
-.section-head{margin:34px 0 16px;align-items:center}
-.section-head h2{font-size:21px;color:var(--ink)}
-.section-head p,.view-title p{font-size:14px;line-height:1.55;color:var(--muted)}
-.view-title{margin:12px 0 22px}
-.view-title h2{font-size:27px;letter-spacing:-.04em}
-.metric-label,.metric-sub,.mini-row,.booking-card p,.check-group{font-size:14px}
-.metric-label{color:#526965;font-weight:750}
-.metric-sub{color:#526965;line-height:1.55}
-.metric-value,.money{color:var(--ink)}
-.mini-row{line-height:1.55}
-.mini-row span:first-child{color:#526965}
-.feature-row{gap:14px}
-.feature-row b{font-size:15px;color:var(--ink)}
-.feature-row small{font-size:14px;color:#526965;line-height:1.65}
-.feature-icon{background:#e6efe7;color:#175c53}
-.time{font-size:13px}
-.time-copy b{font-size:15px;color:var(--ink)}
-.time-copy small{font-size:14px;color:#526965;line-height:1.7}
-.time-item{padding-bottom:22px}
-.day-footer{font-size:13.5px;color:#4d635e;background:#f3f5ee;line-height:1.7}
-.note{font-size:14px;line-height:1.75;color:#704d26;background:#fbf2e3}
-.note.good-note{background:#e8f1e8;color:#315c4e}
-.tag{font-size:12px;color:#345b53;background:#eaf1e9;padding:6px 10px}
-.pill{font-size:12px;color:#185a52;background:#e5efe8;border-color:#d4e2d9}
-.pill.warn{color:#80521f;background:#fbf0de;border-color:#ead9b9}
-.status{font-size:11px;padding:6px 10px}
-.status.done{background:#e4f1e7;color:#216344}
-.status.pending{background:#faefd9;color:#835315}
-.status.warn{background:#faefd9;color:#835315}
-.status.info{background:#e4eef1;color:#315f6a}
-.button-link{background:#17665d;border-radius:12px;font-size:13px;padding:11px 15px;transition:background .16s ease,transform .16s ease}
-.button-link:hover{background:#104c46;transform:translateY(-1px)}
-.button-link.light{background:#e5efe8;color:#17594f}
-.button-link.light:hover{background:#d7e8dc}
-.button-link.outline{border-color:#cbd9d0;color:#17594f}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #c27c50;outline-offset:3px}
-.day-btn{border-color:#d9e2dc;background:#fffdf8;padding:14px;border-radius:15px}
-.day-btn strong{font-size:14px}
-.day-btn small{font-size:12px;color:#526965}
-.day-btn.active{background:#17665d;border-color:#17665d}
-.day-btn.active small{color:#e2eee7}
-.hero{background:#174944;box-shadow:none;border-radius:26px;min-height:245px;padding:34px}
-.hero:before,.hero:after{display:none}
-.hero-kicker{font-size:12px;letter-spacing:.17em;color:#bfd9cb}
-.hero h2{font-size:clamp(38px,5vw,56px);letter-spacing:-.055em;line-height:1.08}
-.hero p{font-size:16px;line-height:1.8;color:#e0ebe3;max-width:620px}
-.hero-meta{gap:8px}
-.hero-meta span{font-size:13px;padding:8px 12px;border-color:#ffffff45;background:#ffffff12}
-.grid{row-gap:15px}
-.flight-route{margin:16px 0 12px}
-.airport strong{font-size:29px;color:var(--ink)}
-.airport small{font-size:12px;color:#526965}
-.flight-arrow{color:#6d9287}
-.booking-price{color:var(--ink)}
-.booking-price small{font-size:12px;color:#526965}
-.budget-row{font-size:14px;line-height:1.6}
-.check{padding:15px;border-color:#d9e2dc;border-radius:15px}
-.check b{font-size:14px;color:var(--ink)}
-.check small{font-size:13.5px;color:#526965;line-height:1.6}
-.check-group{color:#17665d;font-weight:850}
-.footer{font-size:12px;color:#5b716b;line-height:1.8}
-.mobile-nav{
-  display:none;background:#fffdf8f5;border-color:#d6e0d9;
-  box-shadow:0 8px 28px rgba(22,54,48,.16);
-}
-.mobile-nav button{font-size:11px;line-height:1.25;color:#526965;min-width:45px;min-height:54px}
-.mobile-nav button span:first-child{font-size:20px}
-.mobile-nav button.active{background:#e5efe8;color:#17594f}
-.view{scroll-margin-top:16px}
-.accordion{
-  border:1px solid var(--line);border-radius:16px;background:#fffdf8;
-  overflow:hidden;margin-top:14px;
-}
-.accordion>summary{
-  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:15px 18px;color:var(--ink);font-size:15px;font-weight:800;cursor:pointer;
-}
-.accordion>summary::-webkit-details-marker{display:none}
-.accordion>summary:after{content:"＋";font-size:18px;color:var(--sea);flex:0 0 auto}
-.accordion[open]>summary:after{content:"－"}
-.accordion-body{padding:0 18px 18px;color:#405a55;font-size:14px;line-height:1.75}
-.accordion-body p{margin:8px 0}
-.home-install{margin-top:18px}
-.home-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.home-quick-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
-.home-quick-card .quick-index{font-size:12px;font-weight:900;letter-spacing:.12em;color:#9b6842}
-.home-quick-card b{display:block;font-size:15px;margin:6px 0;color:var(--ink)}
-.home-quick-card p{font-size:14px;color:#526965;line-height:1.65;margin:0}
-.home-quick-card .status{display:inline-block;margin-top:10px}
-.home-facts{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-.home-facts span{display:inline-flex;align-items:center;border:1px solid #ffffff42;border-radius:99px;padding:7px 12px;color:#f0f5ef;font-size:13px}
-.food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.food-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0;box-shadow:var(--shadow)}
-.food-card.featured{grid-column:1/-1;background:#eaf1e8;border-color:#cbdccf}
-.food-card h3{font-size:17px;line-height:1.35;margin:3px 0 0;color:var(--ink);overflow-wrap:anywhere}
-.food-category{font-size:12px;letter-spacing:.04em;font-weight:800;color:#53736a;margin:0}
-.food-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.food-lede{font-size:14.5px;line-height:1.7;color:#405a55;margin:12px 0}
-.food-facts{display:flex;gap:8px;flex-wrap:wrap}
-.food-facts span{font-size:12px;font-weight:750;color:#526965;background:#f0f3ed;border-radius:8px;padding:5px 8px}
-.food-card.featured .food-facts span{background:#dce9df}
-.food-details{margin-top:13px;border-top:1px solid #dce5dd;padding-top:2px}
-.food-details summary{font-size:13.5px;font-weight:800;color:#17665d;padding:11px 0 5px;cursor:pointer}
-.food-details-body{font-size:13.5px;color:#526965;line-height:1.7}
-.food-details-body p{margin:7px 0}
-.food-details-body b{color:#284c44}
-.food-links{gap:14px;margin-top:10px}
-.map-link{font-size:13px;color:#17665d;border-bottom-color:#8ab4a2}
-.map-link:hover{color:#0e473f}
-.priority-card{background:#f8f5ec;border:1px solid #e5dece;border-radius:16px;padding:17px}
-.priority-card b{font-size:15px}
-.priority-card p{font-size:14px;line-height:1.65;color:#526965;margin:7px 0}
-@media(max-width:900px){
- .main{padding:22px 22px 50px}
- .home-quick-grid{grid-template-columns:1fr}
-}
-@media(max-width:680px){
- body{font-size:16px;background:#f2f0e8}
- .main{padding:16px 14px calc(112px + env(safe-area-inset-bottom))}
- .topline{align-items:flex-start;margin-bottom:18px}
- .topline h1{font-size:25px}
- .top-actions{gap:6px}
- .top-actions .button-link{font-size:12px;padding:9px 11px}
- .top-actions .pill{font-size:11px;padding:7px 9px}
- .hero{min-height:0;padding:25px 21px;border-radius:22px}
- .hero h2{font-size:39px;margin:12px 0}
- .hero p{font-size:15px;line-height:1.75}
- .hero-meta span,.home-facts span{font-size:12px}
- .section-head{margin:27px 0 13px;align-items:flex-start}
- .section-head h2{font-size:19px}
- .section-head p,.view-title p{font-size:14px}
- .view-title{margin:7px 0 18px}
- .view-title h2{font-size:24px}
- .card{padding:17px;border-radius:17px}
- .card-title{font-size:15.5px;margin-bottom:13px}
- .metric-label,.metric-sub,.mini-row,.booking-card p,.budget-row{font-size:14px}
- .metric-value,.money{font-size:25px}
- .metric-sub{line-height:1.6}
- .feature-row{gap:12px}
- .feature-row b{font-size:15px}
- .feature-row small{font-size:14px;line-height:1.65}
- .feature-icon{width:40px;height:40px;flex-basis:40px}
- .day-strip{gap:7px}
- .day-btn{padding:11px 8px}
- .day-btn strong{font-size:12.5px}
- .day-btn small{font-size:11.5px;line-height:1.35}
- .time-item{grid-template-columns:66px 15px minmax(0,1fr);gap:7px;padding-bottom:19px}
- .time{font-size:12.5px}
- .time-copy b{font-size:14.5px;line-height:1.45}
- .time-copy small{font-size:14px;line-height:1.65}
- .day-footer,.note{font-size:13.5px;line-height:1.7}
- .tag{font-size:11.5px}
- .check{padding:14px}
- .check b{font-size:14.5px}
- .check small{font-size:13.5px}
- .status{font-size:11px}
- .booking-price{font-size:16px}
- .booking-price small{font-size:11.5px}
- .food-grid{grid-template-columns:1fr;gap:11px}
- .food-card,.food-card.featured{grid-column:auto;padding:17px;border-radius:16px}
- .food-card h3{font-size:16.5px}
- .food-lede{font-size:14.5px}
- .food-details-body{font-size:14px}
- .map-link{font-size:13px}
- .home-quick-grid{grid-template-columns:1fr;gap:10px}
- .home-quick-card{padding:16px}
- .home-quick-card p{font-size:14px}
- .accordion>summary{padding:14px 15px;font-size:14.5px}
- .accordion-body{padding:0 15px 15px;font-size:14px}
- .mobile-nav{
-   display:flex;justify-content:space-between;gap:2px;overflow-x:auto;
-   left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));
-   padding:6px 5px;border-radius:17px;scrollbar-width:none;
- }
- .mobile-nav::-webkit-scrollbar{display:none}
- .mobile-nav button{flex:1 1 0;min-width:0;max-width:none;padding:5px 1px;font-size:11.5px;min-height:52px;gap:3px}
- .feature-row small{font-size:15px}
- .time-copy small{font-size:15px}
- .food-lede{font-size:15px}
- .food-details-body{font-size:14.5px}
- .check small{font-size:14.5px}
- .note,.day-footer{font-size:14px}
- .section-head p,.view-title p{font-size:15px}
- .mobile-nav button span:first-child{font-size:19px}
- .footer{font-size:11.5px}
-}
-@media(max-width:380px){
- .main{padding-left:12px;padding-right:12px}
- .day-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero h2{font-size:35px}
- .mobile-nav button{font-size:11px;min-width:0}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
-}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F4EF">
+  <meta name="description" content="OKINAWA TRAVEL JOURNAL｜沖繩四日・海島旅行手冊。四人同行的行程、交通、美食、預約、旅費與行前準備。">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app.css">
+  <title>OKINAWA TRAVEL JOURNAL｜沖繩四日・海島旅行手冊</title>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-mark">🌺</div><div><b>OKINAWA JOURNEY</b><small>FAMILY TRIP · 2026</small></div></div>
-  <nav class="nav" aria-label="主選單">
-    <button class="active" data-tab="home"><span class="ico">⌂</span>旅程首頁</button>
-    <button data-tab="itinerary"><span class="ico">◷</span>每日行程</button>
-    <button data-tab="food"><span class="ico">🍽</span>美食地圖</button>
-    <button data-tab="bookings"><span class="ico">▣</span>預約與票券</button>
-    <button data-tab="budget"><span class="ico">＄</span>旅費一覽</button>
-    <button data-tab="checklist"><span class="ico">✓</span>出發準備</button>
-    <button data-tab="weather"><span class="ico">☀</span>天氣＆須知</button>
-  </nav>
-  <div class="side-note">沖繩四天三夜<br><b>12.15 — 12.18</b><br>四人同行・不自駕旅行<br><br>把行程放進口袋，慢慢享受海島日常。</div>
-</aside>
-<main class="main">
-  <div class="topline">
-    <div><div class="eyebrow">OKINAWA · JAPAN · DEC 2026</div><h1 id="page-heading">旅程首頁</h1></div>
-    <div class="top-actions"><button class="button-link outline" id="refresh-app" type="button" aria-label="檢查並重新整理最新行程">↻ 更新</button><span class="pill">● 4 位旅人</span><span class="pill hide-mobile">✦ 行程隨身版</span></div>
-  </div>
-
-  <section class="view active" id="view-home">
-  <div class="hero">
-    <div class="hero-content">
-      <div class="hero-kicker">OKINAWA · JAPAN · DEC 2026</div>
-      <h2>沖繩四天，<br>一起慢慢玩。</h2>
-      <p>12 月的海風、琉球文化與在地美食。這裡整理全旅程最重要的資訊，細節需要時再展開查看。</p>
-      <div class="home-facts"><span>📅 12.15 – 12.18</span><span>👥 四人同行</span><span>🏨 THE NEST NAHA</span><span>🚶 不自駕</span></div>
-    </div>
-  </div>
-
-  <div class="section-head"><div><h2>四天旅程</h2><p>先看每天的主題，再進入當日詳細時間表。</p></div><span class="pill">4 DAYS · 3 NIGHTS</span></div>
-  <div class="day-strip">
-    <button class="day-btn active" data-day="1"><strong>DAY 01</strong><small>抵達那霸</small></button>
-    <button class="day-btn" data-day="2"><strong>DAY 02</strong><small>文化散策</small></button>
-    <button class="day-btn" data-day="3"><strong>DAY 03</strong><small>中北部巡遊</small></button>
-    <button class="day-btn" data-day="4"><strong>DAY 04</strong><small>返家日</small></button>
-  </div>
-
-  <div class="grid" style="margin-top:14px">
-    <div class="card span-7">
-      <div class="card-title">✈️ 航班資訊</div>
-      <div class="metric-label">去程 · 12/15（二）台灣虎航</div>
-      <div class="flight-route"><div class="airport"><strong>KHH</strong><small>高雄小港</small></div><div class="flight-arrow">━━━━ ✈ ━━━━<div class="flight-time">17:30 → 19:55</div></div><div class="airport"><strong>OKA</strong><small>那霸</small></div></div>
-      <div class="divider"></div>
-      <div class="metric-label">回程 · 12/18（五）台灣虎航</div>
-      <div class="flight-route"><div class="airport"><strong>OKA</strong><small>那霸</small></div><div class="flight-arrow">━━━━ ✈ ━━━━<div class="flight-time">10:30 → 11:20</div></div><div class="airport"><strong>KHH</strong><small>高雄小港</small></div></div>
-      <div class="tag-row"><span class="tag">時間為當地時間</span><span class="tag">航班號以電子機票為準</span></div>
-    </div>
-    <div class="card span-5">
-      <div class="card-title">🏨 住宿與交通</div>
-      <div class="feature-row"><div class="feature-icon">🏡</div><div><b>THE NEST NAHA</b><small>12/15 入住 · 12/18 退房<br>靠近旭橋站，步行約 4–7 分鐘；鄰近那霸巴士總站。</small></div></div>
-      <div class="divider"></div>
-      <div class="metric-label">主要交通</div>
-      <div class="tag-row" style="margin-top:9px"><span class="tag">步行</span><span class="tag">Yui Rail</span><span class="tag">路線巴士</span><span class="tag">Uber／計程車</span><span class="tag">團體巴士</span></div>
-    </div>
-  </div>
-
-  <div class="section-head"><div><h2>出發前先處理</h2><p>目前最重要的三件事，完成後再回來勾選。</p></div><button class="button-link light" data-tab="checklist">查看全部待辦 →</button></div>
-  <div class="home-quick-grid">
-    <div class="home-quick-card"><div class="quick-index">01 · TOUR</div><b>確認第三天一日遊</b><p>購買前核對四人總價、Palette Kumoji 集合點、解散時間與取消規則。</p><span class="status pending">尚未購買</span></div>
-    <div class="home-quick-card"><div class="quick-index">02 · SHURIJO</div><b>預約首里城正殿時段</b><p>12/16 正殿內部採指定時段預約；成人有料區門票 JPY 1,000。</p><span class="status pending">尚未預約</span></div>
-    <div class="home-quick-card"><div class="quick-index">03 · KOURI SHRIMP</div><b>確認古宇利島取餐動線</b><p>原行程停留約 20 分鐘，需先問清楚巴士停靠點與店舖 2F 往返時間。</p><span class="status warn">需先向供應商確認</span></div>
-  </div>
-
-  <div class="section-head"><div><h2>旅程美食重點</h2><p>先把最值得留意的幾項放在首頁，完整店家清單在美食地圖。</p></div><button class="button-link light" data-tab="food">開啟美食地圖 →</button></div>
-  <div class="grid">
-    <div class="card span-4"><div class="feature-row"><div class="feature-icon">🦐</div><div><b>KOURI SHRIMP 蝦蝦飯</b><small>Day 3 古宇利島重點。官方 App 當日 11:00 起開放下單，需先確認取餐動線。</small></div></div></div>
-    <div class="card span-4"><div class="feature-row"><div class="feature-icon">🥧</div><div><b>Mille Mele 蘋果派</b><small>Day 4 回程優先採買；那霸機場國際線 2F。</small></div></div></div>
-    <div class="card span-4"><div class="feature-row"><div class="feature-icon">🍙</div><div><b>牧志市場與美國村</b><small>Day 2 可安排牧志市場 Potama；Day 3 美國村約 50 分鐘，建議挑 1–2 間。</small></div></div></div>
-  </div>
-
-  <div class="card" style="margin-top:15px">
-    <div class="feature-row"><div class="feature-icon">🧥</div><div style="flex:1"><b>12 月穿搭提醒</b><small>那霸 12 月日間最高均溫約 21.5°C、最低均溫約 16.8°C。建議薄長袖、輕便外套與雨具；海岸景點特別留意風勢。</small></div><button class="button-link light" data-tab="weather">查看行前資訊 →</button></div>
-  </div>
-
-  <details class="accordion home-install">
-    <summary>如何將行程表加入手機主畫面</summary>
-    <div class="accordion-body">
-      <p><b>iPhone：</b>使用 Safari 開啟本頁，點選「分享」→「加入主畫面」。</p>
-      <p><b>Android：</b>使用 Chrome 開啟本頁，點選右上角「⋮」→「安裝應用程式」或「加入主畫面」。</p>
-      <p>第一次請先連網開啟一次；既有主畫面 App 更新時，可連網後完全關閉再重新開啟，或使用右上角「更新」。</p>
-    </div>
-  </details>
-</section>
-
-  
-  <section class="view" id="view-weather">
-  <div class="view-title"><div><h2>天氣＆行前須知</h2><p>先看穿搭結論；氣候數據、文件與生活提醒收在下方。</p></div></div>
-  <div class="grid">
-    <div class="card span-12">
-      <div class="card-title">🌡️ 那霸 12 月氣候基準</div>
-      <div class="grid">
-        <div class="card span-4" style="box-shadow:none;background:#f4f6ef"><div class="metric-label">月平均氣溫</div><div class="metric-value">19.0°C</div><div class="metric-sub">日本氣象廳 1991–2020 平年值</div></div>
-        <div class="card span-4" style="box-shadow:none;background:#f4f6ef"><div class="metric-label">日最高均溫</div><div class="metric-value">21.5°C</div><div class="metric-sub">白天舒適，陰雨時偏涼</div></div>
-        <div class="card span-4" style="box-shadow:none;background:#f4f6ef"><div class="metric-label">日最低均溫</div><div class="metric-value">16.8°C</div><div class="metric-sub">早晚與海邊建議加外套</div></div>
-      </div>
-      <div class="tag-row" style="margin-top:13px"><span class="tag">月降水量平年值約 110 mm</span><span class="tag">季節風向以北北東風為參考</span></div>
-      <div class="note good-note" style="margin-top:13px">打包結論：薄長袖／針織衫、輕便防風外套、摺疊傘與好走防滑的鞋。古宇利島、萬座毛等海岸景點風較明顯，外套放在隨身包最實用。</div>
-    </div>
-    <div class="card span-12">
-      <div class="card-title">📅 12/15–12/18 逐日趨勢參考｜那霸</div>
-      <div class="grid">
-        <div class="card span-3" style="box-shadow:none;background:#f4f6ef"><div class="metric-label">12/15（二）</div><div class="metric-value">18° / 16°</div><div class="metric-sub">局部可能有雨</div></div>
-        <div class="card span-3" style="box-shadow:none;background:#f4f6ef"><div class="metric-label">12/16（三）</div><div class="metric-value">19° / 16°</div><div class="metric-sub">陰天參考</div></div>
-        <div class="card span-3" style="box-shadow:none;background:#f4f6ef"><div class="metric-label">12/17（四）</div><div class="metric-value">20° / 17°</div><div class="metric-sub">多雲參考</div></div>
-        <div class="card span-3" style="box-shadow:none;background:#f4f6ef"><div class="metric-label">12/18（五）</div><div class="metric-value">20° / 17°</div><div class="metric-sub">局部可能有雨</div></div>
-      </div>
-      <p class="metric-sub" style="margin-top:12px">重要說明：以上每日溫度與天氣文字為 EaseWeather 的 2026 年 12 月歷史趨勢估算，並非即時預報。出發前 2–3 天請再查氣象廳或可靠天氣服務。</p>
-    </div>
-  </div>
-
-  <details class="accordion">
-    <summary>衣物、入境與重要文件</summary>
-    <div class="accordion-body">
-      <p><b>洋蔥式穿搭：</b>短袖或薄長袖打底，加薄毛衣／針織衫；外層帶輕便防風外套。</p>
-      <p><b>雨具與鞋子：</b>攜帶摺疊傘或輕便雨衣，選擇好走、防滑、遇到小雨也不怕的鞋。</p>
-      <p><b>海邊防風：</b>古宇利島、萬座毛等海岸景點停留時，外套先放在隨身包。</p>
-      <p><b>護照與訂位資料：</b>確認護照效期，備妥電子機票、住宿與活動預約資料。護照效期要求請以日本官方及航空公司最新規定為準。</p>
-      <p><b>Visit Japan Web：</b>出發前先確認官方最新流程，並保留必要資料的離線截圖。</p>
-    </div>
-  </details>
-  <details class="accordion">
-    <summary>付款、網路、充電與常備用品</summary>
-    <div class="accordion-body">
-      <p><b>信用卡／電子支付：</b>大型商場通常有較多電子支付選項，仍依店家為準；出發前確認海外交易與回饋設定。</p>
-      <p><b>日圓現金：</b>市場、小店、交通或臨時狀況仍可能需要現金，不建議把所有預算都放在單一支付方式。</p>
-      <p><b>eSIM 或實體 SIM：</b>eSIM 免換卡，先確認手機支援；實體 SIM 記得妥善收好台灣 SIM 卡。</p>
-      <p><b>行動電源：</b>地圖、翻譯與拍照都會耗電，請依航空公司規定隨身攜帶。</p>
-      <p><b>個人常備藥：</b>依自身需求準備常用藥品；處方藥請保留原包裝並確認入境規定。</p>
-    </div>
-  </details>
-  <details class="accordion">
-    <summary>本次交通方式與資料來源</summary>
-    <div class="accordion-body">
-      <p><b>本次以大眾運輸與團體巴士為主：</b>步行、Yui Rail、路線巴士、Uber／計程車，以及 12/17 中北部一日遊巴士。這次不租車，租車文件、右駕與 NOC 保險不是必要準備項目。</p>
-      <p><b>若臨時改成租車：</b>需攜帶台灣駕照正本、日本官方日文譯本（不是國際駕照），並留意日本右駕、左轉小彎／右轉大彎及租車保險。</p>
-      <div class="divider"></div>
-      <div class="mini-list">
-        <div class="mini-row"><span>日本氣象廳｜那霸 1991–2020 氣候平年值</span><a class="map-link" href="https://www.data.jma.go.jp/stats/en/normal/normal.html" target="_blank" rel="noopener">查看來源 ↗</a></div>
-        <div class="mini-row"><span>EaseWeather｜2026 年 12 月歷史趨勢參考</span><a class="map-link" href="https://www.easeweather.com/asia/japan/okinawa/naha-shi/naha/december" target="_blank" rel="noopener">查看來源 ↗</a></div>
-        <div class="mini-row"><span>艾斯的美食視界｜沖繩行前準備（2026/04/20）</span><a class="map-link" href="https://blueice.tw/okinawa/" target="_blank" rel="noopener">閱讀原文 ↗</a></div>
-      </div>
-    </div>
-  </details>
-</section>
-
-<section class="view" id="view-itinerary">
-    <div class="view-title"><div><h2>每日行程</h2><p>點選日期，查看當天動線與交通提醒。</p></div></div>
-    <div class="day-select" id="day-select">
-      <button class="active" data-day="1">12/15 · Day 1</button><button data-day="2">12/16 · Day 2</button><button data-day="3">12/17 · Day 3</button><button data-day="4">12/18 · Day 4</button>
-    </div>
-    <div id="day-content" class="day-detail"></div>
-  </section>
-
-
-  <section class="view" id="view-food">
-  <div class="view-title"><div><h2>美食地圖</h2><p>依旅程區域整理 13 間店家。先看順路程度，店址、營業時間與完整備註可再展開。</p></div><span class="pill">13 間口袋名單</span></div>
-  <div class="note good-note">安排原則：四人同行、不自駕；Day 3 美國村約 50 分鐘、Day 4 早上搭 10:30 班機。標示「可安排」不代表已預約或保證能趕上，實際營業資訊以店家公告為準。</div>
-
-  <div class="section-head"><div><h2>① 那霸・牧志市場</h2><p>Day 2 文化散策時最容易順路安排。</p></div><span class="pill">12/16 · DAY 2</span></div>
-  <div class="food-grid">
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">豬肉蛋飯糰</p><h3>ポーたま 牧志市場店</h3></div><span class="tag">Day 2 很適合</span></div>
-      <p class="food-lede">沖繩經典豬肉蛋飯糰，現點現做，可當早餐或市場散策後外帶。</p>
-      <div class="food-facts"><span>07:00–20:00</span><span>牧志公設市場旁</span></div>
-      <details class="food-details"><summary>查看地址與店家資訊</summary><div class="food-details-body"><p><b>地址：</b>那霸市松尾 2-8-35</p><p><b>營業時間：</b>每日 07:00–20:00</p><p>建議放在 09:50–11:20 牧志公設市場時段，當早餐／早午餐或逛市場後外帶；熱門時段可能排隊。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=ポーたま%20牧志市場店%20那覇市松尾2-8-35" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://porktamago.com/shop/001-mks/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">日式炸豬排</p><h3>とんかつ 小やじ</h3></div><span class="tag">本次較難排入</span></div>
-      <p class="food-lede">主打講究豬肉、麵包粉與油脂的日式炸豬排，位置就在牧志市場旁。</p>
-      <div class="food-facts"><span>參考 11:00–18:00</span><span>週三公休資訊</span></div>
-      <details class="food-details"><summary>查看地址與行程限制</summary><div class="food-details-body"><p><b>地址：</b>那霸市松尾 2-8-34</p><p><b>營業時間：</b>近期公開資訊多列 11:00–18:00，週三公休；店家資訊有差異。</p><p>12/16 是週三；12/15 晚抵達、12/17 約 19:25 才回那霸，均不適合目前時間表。出發前可查看官方 Instagram 是否臨時調整。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=とんかつ%20小やじ%20那覇市松尾2-8-34" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://tabelog.com/okinawa/A4701/A470101/47032253/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-  </div>
-
-  <div class="section-head"><div><h2>② 古宇利島・蝦蝦飯</h2><p>Day 3 必留意的美食停靠點，App 訂餐與巴士動線要先確認。</p></div><span class="pill warn">12/17 · 優先保留</span></div>
-  <div class="food-grid">
-    <article class="food-card featured">
-      <div class="food-head"><div><p class="food-category">古宇利島 · 蒜香蝦料理</p><h3>KOURI SHRIMP｜古宇利島蝦蝦飯</h3></div><span class="status pending">取餐動線待確認</span></div>
-      <p class="food-lede">Day 3 必吃重點。已安裝官方 App，可於當日 11:00 起 mobile order；選餐、選取餐時間並付款後，到店舖 2F 取餐。</p>
-      <div class="food-facts"><span>參考 11:00–16:00</span><span>官方 App 預點</span><span>古宇利島</span></div>
-      <details class="food-details"><summary>取餐流程與重要提醒</summary><div class="food-details-body"><p><b>地址：</b>沖繩縣國頭郡今歸仁村古宇利 314</p><p><b>電話：</b>+81-980-56-1242</p><p><b>App 流程：</b>12/17 日本時間 11:00 起選餐 → 選取餐時間 → App 付款 → 指定時間到店舖 2F 取餐。</p><p><b>最重要：</b>原團遊古宇利島海灘僅停留約 20 分鐘，尚未確認巴士是否停在店附近。請先向供應商確認停靠點、步行往返時間及是否能準時回集合點；不要自行離隊或延誤巴士。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=KOURI+SHRIMP+314+Kouri+Nakijin+Okinawa" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://lovesokinawa.co.jp/archives/374.html" target="_blank" rel="noopener">官方 App 點餐說明 ↗</a><a class="map-link" href="https://lovesokinawa.co.jp/" target="_blank" rel="noopener">官方網站 ↗</a></div></div></details>
-    </article>
-  </div>
-
-  <div class="section-head"><div><h2>③ 北谷・美國村／Depot Island</h2><p>四間店集中在同一商圈，約 50 分鐘自由活動建議挑 1–2 間。</p></div><span class="pill">12/17 · 約 50 分鐘</span></div>
-  <div class="food-grid">
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">塔可飯</p><h3>Taco Rice Cafe Kijimuna</h3></div><span class="tag">可安排正餐</span></div>
-      <p class="food-lede">可考慮招牌蛋包塔可飯 Omutaco；需預留排隊與用餐時間。</p>
-      <div class="food-facts"><span>11:00–22:00</span><span>Depot Island C 棟 2F</span></div>
-      <details class="food-details"><summary>查看地址與店家資訊</summary><div class="food-details-body"><p><b>地址：</b>北谷町美浜 9-1，Depot Island Building C 2F</p><p><b>營業時間：</b>參考 11:00–22:00，最後點餐約 21:30。</p><p>美國村停留約 50 分鐘，遇到排隊需留意集合時間。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Taco%20Rice%20Cafe%20Kijimuna%20Depot%20Island%20Chatan%20Okinawa" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://www.depot-island.co.jp/en/areamap/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">冰淇淋</p><h3>Blue Seal Depot Island</h3></div><span class="tag">可安排甜點</span></div>
-      <p class="food-lede">沖繩代表性冰淇淋，可留意紅芋、鹽餅乾等地方口味。</p>
-      <div class="food-facts"><span>11:00–23:00</span><span>Depot Island D 棟 2F</span></div>
-      <details class="food-details"><summary>查看地址與店家資訊</summary><div class="food-details-body"><p><b>地址：</b>北谷町美浜 9-1，Depot Island Building D 2F</p><p><b>營業時間：</b>11:00–23:00，全年營業。</p><p>與 Kijimuna 同在 Depot Island，適合正餐後作為散步甜點站。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Blue%20Seal%20Depot%20Island%20Chatan%20Okinawa" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://www.depot-island.co.jp/en/shop/blue-seal-depot-island/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">豬肉蛋飯糰</p><h3>ポーたま 北谷アメリカンビレッジ店</h3></div><span class="tag">適合外帶</span></div>
-      <p class="food-lede">現點現做，適合快速墊胃或帶著走；注意製作與排隊時間。</p>
-      <div class="food-facts"><span>07:00–20:00</span><span>Seaside Building 1F</span></div>
-      <details class="food-details"><summary>查看地址與店家資訊</summary><div class="food-details-body"><p><b>地址：</b>北谷町美浜 9-21，Depot Island Seaside Building 1F</p><p><b>營業時間：</b>每日 07:00–20:00。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=ポーたま%20北谷アメリカンビレッジ店%20Chatan%20Okinawa" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://www.depot-island.co.jp/shop/porktamago/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">熱狗堡</p><h3>BENSON'S</h3></div><span class="tag">快速輕食</span></div>
-      <p class="food-lede">以牛肉香腸熱狗堡為主，與其他 Depot Island 店家可步行串接。</p>
-      <div class="food-facts"><span>11:00–22:00</span><span>Depot Island B 棟 1F</span></div>
-      <details class="food-details"><summary>查看地址與店家資訊</summary><div class="food-details-body"><p><b>地址：</b>北谷町美浜 9-2，Depot Island B Building 1F</p><p><b>營業時間：</b>每日 11:00–22:00。</p><p>美國村自由活動時間有限，建議與其他店家合計最多挑 1–2 間。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=BENSON%27S%20Depot%20Island%20Chatan%20Okinawa" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://www.depot-island.co.jp/shop/bensons/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-  </div>
-
-  <div class="section-head"><div><h2>④ 本部町・恩納村・北谷宮城</h2><p>地理上靠近第三天路線，但團體行程沒有保證停靠。</p></div></div>
-  <div class="food-grid">
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">豬肉蛋飯糰</p><h3>ポーたま 沖縄本部町店</h3></div><span class="tag">需確認接駁</span></div>
-      <p class="food-lede">位於 Okinawa Hanasaki Marche，距美麗海水族館約 5 分鐘車程。</p>
-      <div class="food-facts"><span>07:00–20:00</span><span>本部町</span></div>
-      <details class="food-details"><summary>查看地址與交通限制</summary><div class="food-details-body"><p><b>地址：</b>本部町山川 1421-5，Okinawa Hanasaki Marche</p><p><b>營業時間：</b>每日 07:00–20:00，最後點餐 19:30。</p><p>現行團體行程未安排 Hanasaki Marche，需先確認巴士停靠或接駁；午餐時間也有限。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=ポーたま%20沖縄本部町店%20Hanasaki%20Marche" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://porktamago.com/shop/008-mtb/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">創意塔可</p><h3>Blue Entrance Kitchen 沖縄総本店</h3></div><span class="tag">目前未安排停留</span></div>
-      <p class="food-lede">位於恩納村前兼久，地理上接近御果子御殿／萬座毛區域。</p>
-      <div class="food-facts"><span>11:00–15:00</span><span>17:00–21:00</span></div>
-      <details class="food-details"><summary>查看地址與交通限制</summary><div class="food-details-body"><p><b>地址：</b>恩納村前兼久 32-1</p><p><b>營業時間：</b>參考 11:00–15:00、17:00–21:00；官網未列固定休息日。</p><p>目前團體巴士沒有此店停靠，需向供應商確認是否可下車，不可假設能自行離隊。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Blue%20Entrance%20Kitchen%20Onna%20Okinawa" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://www.blue-entrance-kitchen.com/zh/locations/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">沖繩麵</p><h3>浜屋そば</h3></div><span class="tag">需要另外繞行</span></div>
-      <p class="food-lede">北谷老字號沖繩麵店，招牌有軟骨排骨麵。</p>
-      <div class="food-facts"><span>10:00–17:30</span><span>北谷宮城海岸</span></div>
-      <details class="food-details"><summary>查看地址與交通限制</summary><div class="food-details-body"><p><b>地址：</b>北谷町宮城 2-99</p><p><b>營業時間：</b>10:00–17:30，最後點餐 17:00；公休日不固定。</p><p>不在 Depot Island 內，也不適合從美國村 50 分鐘自由活動中步行前往；需額外交通與時間。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=浜屋そば%20北谷町宮城2-99" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://www.okinawastory.jp/gourmet/600004584" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-  </div>
-
-  <div class="section-head"><div><h2>⑤ 那霸機場・返台採買</h2><p>12/18 早上先完成報到與託運，再依機場動線安排購物。</p></div><span class="pill">12/18 · DAY 4</span></div>
-  <div class="food-grid">
-    <article class="food-card featured">
-      <div class="food-head"><div><p class="food-category">蘋果派 · 伴手禮</p><h3>沖縄ミレメーレ 那覇空港店</h3></div><span class="status info">回程優先採買</span></div>
-      <p class="food-lede">蘋果派列為本次回程優先採買項目；店家位於那霸機場國際線 2F YUINICHI STREET。</p>
-      <div class="food-facts"><span>07:00–20:30</span><span>國際線 2F</span></div>
-      <details class="food-details"><summary>查看地址與採買提醒</summary><div class="food-details-body"><p><b>地址：</b>那霸機場國際線 2F YUINICHI STREET</p><p><b>營業時間：</b>每日 07:00–20:30。</p><p>建議列為機場第一批採買清單；仍須以報到、託運與安檢進度為優先。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=沖縄ミレメーレ%20那覇空港店" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://no1marco.com/access/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">鹽味商品・伴手禮</p><h3>塩屋（まーすやー）那覇空港店</h3></div><span class="tag">可順手採買</span></div>
-      <p class="food-lede">販售各地鹽品、鹽味點心與雪鹽霜淇淋。</p>
-      <div class="food-facts"><span>07:00–20:30</span><span>航廈 2F</span></div>
-      <details class="food-details"><summary>查看地址與店家資訊</summary><div class="food-details-body"><p><b>地址：</b>那霸機場航廈 2F YUINICHI STREET</p><p><b>營業時間：</b>每日 07:00–20:30。</p><p>與 Mille Mele 同在 2F，可一起採買；官方提醒店內沒有販售雪鹽ちんすこう。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=塩屋%20那覇空港店" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://www.ma-suya.net/store/okinawa_nahakuko/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-    <article class="food-card">
-      <div class="food-head"><div><p class="food-category">豬肉蛋飯糰</p><h3>ポーたま 那覇空港国際線フードコート店</h3></div><span class="tag">返台前可買</span></div>
-      <p class="food-lede">那霸機場國際線 4F North Food Court，適合辦理報到後再依動線前往。</p>
-      <div class="food-facts"><span>07:00–20:00</span><span>國際線 4F</span></div>
-      <details class="food-details"><summary>查看地址與採買提醒</summary><div class="food-details-body"><p><b>地址：</b>那霸機場國際線 4F North Food Court</p><p><b>營業時間：</b>每日 07:00–20:00。</p><p>先完成報到／託運，再視機場動線前往；記得保留安檢、出境審查與登機時間。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=ポーたま%20那覇空港国際線フードコート店" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://porktamago.com/shop/005-nfc/" target="_blank" rel="noopener">店家資訊 ↗</a></div></div></details>
-    </article>
-  </div>
-  <div class="note" style="margin-top:14px">小提醒：機場店家分布在 2F 與 4F。實際能否在安檢前後自由前往，請依當天報到櫃檯、航廈指標及出境動線安排，不要壓縮安檢與登機時間。</div>
-</section>
-
-  <section class="view" id="view-bookings">
-  <div class="view-title"><div><h2>預約與票券</h2><p>先看目前狀態，詳細規則與集合資訊需要時再展開。</p></div></div>
-  <div class="grid">
-    <div class="card span-12">
-      <div class="booking-card"><div><h3>吉伊卡哇餐廳・4 人 BOX 沙發座</h3><p>12/16（三）19:00 · PARCO CITY 1F<br>餐券面額 JPY 6,000 · BOX 沙發座位</p><span class="status done">已購買／已預約</span></div><div class="booking-price">NT$1,380<small>已支付（使用者提供）</small></div></div>
-    </div>
-    <div class="card span-6">
-      <div class="booking-card"><div><h3>首里城正殿參觀時段</h3><p>12/16（三）<br>正殿已於 2026/11/23 開放；內部需預約指定時段。</p><span class="status pending">尚未預約</span></div><div class="booking-price">¥1,000<small>成人每人</small></div></div>
-      <details class="accordion"><summary>參觀規則與時間安排</summary><div class="accordion-body"><p>成人有料區門票 JPY 1,000；高中生 JPY 760；小／中學生 JPY 370；未滿 6 歲免費。</p><p>正殿內部每 30 分鐘一梯，預約不另收費，但需購買有料區門票。從單軌首里站步行至守禮門約 15 分鐘；預約時間建議比抵達首里站晚 40–50 分鐘。整體參觀約 90–120 分鐘。</p><p>12/16 的正殿時段需查看剩餘名額。若預約不到，仍可購買有料區門票參觀開放區域。現有 Day 2 時間約 115 分鐘較緊湊，必要時縮短金城町石疊道停留。</p><div class="food-links"><a class="map-link" href="https://oki-park.jp/shurijo/ticket_guide/" target="_blank" rel="noopener">首里城官方門票與預約 ↗</a><a class="map-link" href="https://thejapanode.com/zh-tw/guides/shuri-castle-guide" target="_blank" rel="noopener">JAPAN ODE 參觀攻略 ↗</a></div></div></details>
-    </div>
-    <div class="card span-6">
-      <div class="booking-card"><div><h3>沖繩中北部巴士一日遊</h3><p>12/17（四）· 商品 ID 54136374<br>美麗海、古宇利島、御果子御殿、萬座毛、美國村。</p><span class="status pending">尚未購買</span></div><div class="booking-price">NT$1,719<small>每人起價</small></div></div>
-      <details class="accordion"><summary>集合地點、停留時間與購買前確認</summary><div class="accordion-body"><p><b>集合：</b>Palette Kumoji／縣廳前對面，08:35 集合、08:45 出發，請提早抵達。</p><p><b>解散：</b>預計 19:25 縣廳前。實際時間可能依交通狀況調整。</p><p><b>景點：</b>美麗海水族館約 2 小時 30 分（門票包含）；古宇利島海灘約 20 分；御果子御殿約 20 分；萬座毛約 20 分（門票另付 JPY 100／人）；美國村約 50 分。</p><p><b>購買前：</b>確認四人實際結帳價、集合點、解散時間與取消規則。商品起價 TWD 1,719／人，四人起價估算 TWD 6,876，尚未付款。</p></div></details>
-    </div>
-  </div>
-</section>
-
-  <section class="view" id="view-budget">
-    <div class="view-title"><div><h2>旅費一覽</h2><p>原幣別記錄，不混算；估算與已付款分開。</p></div></div>
-    <div class="grid">
-      <div class="card span-4"><div class="metric-label">機票・四人總額</div><div class="money">NT$22,192</div><div class="metric-sub">每人平均 NT$5,548 · 付款狀態待自行核對</div></div>
-      <div class="card span-4"><div class="metric-label">住宿・三晚總額</div><div class="money">US$433.64</div><div class="metric-sub">每人平均 US$108.41 · 付款狀態待自行核對</div></div>
-      <div class="card span-4"><div class="metric-label">吉伊卡哇餐廳・已支付</div><div class="money">NT$1,380</div><div class="metric-sub">餐券面額 JPY 6,000 · 已預約 BOX 座</div></div>
-      <div class="card span-12">
-        <div class="card-title">尚待支出的項目</div>
-        <div class="budget-row"><span>第三天一日遊（四人起價估算）</span><b>NT$6,876</b></div>
-        <div class="budget-row"><span>萬座毛（四人現場支付）</span><b>JPY 400</b></div>
-        <div class="budget-row"><span>首里城有料區（四人參考）</span><b>JPY 4,000</b></div>
-        <div class="budget-row"><span>餐飲、伴手禮與其他門票</span><b>依實際消費</b></div>
-      </div>
-      <div class="card span-12">
-        <div class="card-title">🚕 交通費用比較</div>
-        <div class="budget-row"><span>機場 ⇄ 旭橋站・Yui Rail</span><b>約 JPY 290／人／單程*</b></div>
-        <div class="budget-row"><span>首里周邊 ⇄ PARCO・Uber</span><b>曾見報價 JPY 2,300–2,999／車*</b></div>
-        <div class="budget-row"><span>飯店 ⇄ Palette Kumoji</span><b>Uber 約 4 分鐘（費用待 App 報價）</b></div>
-        <div class="budget-row"><span>12/17 景點間交通</span><b>若購團體行程，包含於團費</b></div>
-        <div class="note" style="margin-top:12px">* 為先前整理／當時報價，非保證現行票價或固定車資。其他市區 Uber、巴士與單軌段落尚未取得完整報價，因此不捏造交通總額；搭乘前以官方資訊及 Uber App 即時價格為準。</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="view" id="view-checklist">
-  <div class="view-title"><div><h2>出發準備</h2><p>重要事項放前面，其餘清單收起來；勾選狀態會保存在這台裝置。</p></div><span class="pill" id="task-progress">0 / 9 完成</span></div>
-  <div class="card">
-    <div class="check-group">優先處理</div>
-    <div class="checklist" id="task-list">
-      <label class="check"><input type="checkbox" data-check="tour"><span><b>購買 12/17 中北部巴士一日遊</b><small>確認四人結帳價、Palette Kumoji 集合點、19:25 解散與取消條款。</small></span></label>
-      <label class="check"><input type="checkbox" data-check="shuri"><span><b>預約／確認首里城正殿參觀時段</b><small>確認指定時段、成人門票及當日參觀規則。</small></span></label>
-      <label class="check"><input type="checkbox" data-check="food"><span><b>確認第三天午餐與 KOURI SHRIMP 取餐動線</b><small>詢問巴士停靠點、店舖 2F 往返時間；12/17 當日 11:00 起使用官方 App 下單。</small></span></label>
-
-      <details class="accordion">
-        <summary>其他 6 項確認事項</summary>
-        <div class="accordion-body checklist">
-          <label class="check"><input type="checkbox" data-check="buchi"><span><b>確認 12/15 Buchi 晚餐</b><small>確認是否訂位及最後點餐時間；太趕就改國際通其他餐廳。</small></span></label>
-          <label class="check"><input type="checkbox" data-check="breakfast"><span><b>確認 12/16 早餐與ぶくぶく茶屋營業時間</b><small>避免遇到公休或營業時間調整。</small></span></label>
-          <label class="check"><input type="checkbox" data-check="transport"><span><b>核對 12/16 交通與 391 巴士／Uber</b><small>出發前確認站牌、班次與即時車價。</small></span></label>
-          <label class="check"><input type="checkbox" data-check="flight"><span><b>確認虎航報到、托運及行李規則</b><small>航班號與行李額度以訂位資料為準。</small></span></label>
-          <label class="check"><input type="checkbox" data-check="cash"><span><b>準備日圓現金與分帳方式</b><small>保留萬座毛門票、交通、餐飲及零用金。</small></span></label>
-          <label class="check"><input type="checkbox" data-check="foodlist"><span><b>決定 Day 2／Day 3 美食優先順序</b><small>Day 2 可吃牧志市場ポーたま；Day 3 美國村只有約 50 分鐘，建議先選 1–2 間。</small></span></label>
+  <a class="skip-link" href="#page-home">跳至主要內容</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主要導覽">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">海</div>
+        <div>
+          <div class="brand-title">OKINAWA JOURNAL</div>
+          <div class="brand-sub">沖繩四日・海島旅行手冊</div>
         </div>
-      </details>
-    </div>
-    <details class="accordion">
-      <summary>出發前基本提醒</summary>
-      <div class="accordion-body">
-        <p><b>重要文件：</b>確認護照效期、電子機票、住宿與活動預約資料。</p>
-        <p><b>網路與充電：</b>確認 eSIM／漫遊、行動電源及轉接需求。</p>
-        <p><b>付款與現金：</b>交通及小店支付方式不一，預留日圓現金。</p>
-        <p><b>衣物與天氣：</b>出發前查看沖繩天氣，準備薄外套與雨具。</p>
       </div>
-    </details>
-  </div>
-</section>
+      <div class="side-label">THE JOURNAL</div>
+      <nav class="primary-nav">
+        <button class="nav-link active" type="button" data-nav="home"><span class="nav-icon" data-icon="home"></span>HOME · 旅行總覽</button>
+        <button class="nav-link" type="button" data-nav="itinerary"><span class="nav-icon" data-icon="itinerary"></span>ITINERARY · 四日行程</button>
+        <button class="nav-link" type="button" data-nav="transport"><span class="nav-icon" data-icon="transport"></span>TRANSPORT · 交通資訊</button>
+        <button class="nav-link" type="button" data-nav="food"><span class="nav-icon" data-icon="food"></span>FOOD · 美食地圖</button>
+        <button class="nav-link" type="button" data-nav="bookings"><span class="nav-icon" data-icon="bookings"></span>BOOKINGS · 預約資訊</button>
+        <button class="nav-link" type="button" data-nav="budget"><span class="nav-icon" data-icon="budget"></span>BUDGET · 旅費管理</button>
+        <button class="nav-link" type="button" data-nav="preparation"><span class="nav-icon" data-icon="preparation"></span>PREPARATION · 行前準備</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="edition">FIELD NOTES / 2026</span>
+        <b>DEC 15 — DEC 18</b><br>
+        4 DAYS · 3 NIGHTS<br>
+        4 TRAVELERS · NO RENTAL CAR
+      </div>
+    </aside>
 
-  <div class="footer">OKINAWA FAMILY TRIP · 2026.12.15–12.18<br>時間與價格可能變動；預約、車資及營業資訊以供應商最新通知為準。<br>此行程頁為公開連結，請勿放入護照、訂單 QR Code 或付款憑證。</div>
-</main>
-</div>
-<nav class="mobile-nav" aria-label="手機導覽">
-  <button class="active" data-tab="home"><span>⌂</span>首頁</button>
-  <button data-tab="itinerary"><span>◷</span>行程</button>
-  <button data-tab="food"><span>🍽</span>美食</button>
-  <button data-tab="bookings"><span>▣</span>預約</button>
-  <button data-tab="budget"><span>＄</span>旅費</button>
-  <button data-tab="checklist"><span>✓</span>待辦</button>
-  <button data-tab="weather"><span>☀</span>天氣</button>
-</nav>
-<script>
-const days = {
-1:{title:"抵達那霸・國際通夜逛",desc:"落地後先入住，晚餐與逛街依入境速度及體力彈性調整。",items:[
-["17:30","高雄小港起飛","台灣虎航 KHH → OKA。"],
-["19:55","抵達那霸機場","入境、領行李；實際離開航廈時間視人潮。"],
-["抵達後","前往 THE NEST NAHA","Yui Rail 至旭橋站後步行，或比較 Uber 車型與即時報價。"],
-["晚間","入住與晚餐","Buchi 久茂地店為候選，尚未確認訂位；若時間太趕改在國際通用餐。"],
-["彈性","國際通／唐吉訶德","視體力散步、採買；Animate 與 0%NAHA 不列為當晚必去。"]
-],note:"第一晚不安排緊湊景點。Buchi 訂位及最後點餐時間需出發前確認。"},
-2:{title:"那霸文化散策・首里・PARCO CITY",desc:"神社、市場、陶器街、首里城與晚間已預約的餐廳。",items:[
-["07:30–08:15","早餐","店家待最後確認。"],
-["08:30–09:15","波上宮","參拜、海崖景觀與御守。"],
-["09:50–11:20","牧志公設市場","逛市場、感受在地食材與小吃。"],
-["11:20–12:30","壺屋通／壺屋やちむん通り","陶器街散步與小店。"],
-["12:30–13:15","うちなー茶屋 ぶくぶく","體驗沖繩傳統ぶくぶく茶；營業時間再確認。"],
-["13:50–14:15","首里達磨寺／西来院","短暫參拜。"],
-["14:15–16:10","首里城","正殿已於 2026/11/23 開放；成人有料區 JPY 1,000。正殿內需預約 30 分鐘指定時段（無額外預約費），從首里站到守禮門約 15 分鐘；預約時段建議比抵達首里站晚 40–50 分鐘，整體參觀約 90–120 分鐘。12/16 尚待確認剩餘名額。"],
-["16:10–16:50","金城町石疊道","首里周邊散步，留意坡道與石階。"],
-["約 17:30 起","PARCO CITY","3F 風獅爺商品、2F niko and...；預留餐廳報到時間。"],
-["19:00","吉伊卡哇餐廳","四人 BOX 沙發座已預約；餐券面額 JPY 6,000。"]
-],note:"以上時間為行程規劃參考，交通及景點停留可能調整。首里城參觀建議預留 90–120 分鐘，現有安排約 115 分鐘較緊湊；若預約時段或現場排隊延誤，優先縮短金城町石疊道。首里至 PARCO 可比較 391 路線巴士與 Uber；先前 Uber 報價 JPY 2,300–2,999／車，非固定車資。"},
-3:{title:"沖繩中北部巴士一日遊",desc:"美麗海、古宇利島、御果子御殿、萬座毛與美國村。商品尚未購買。",items:[
-["08:35","Palette Kumoji 集合","縣廳前對面／日本租車前；請提早抵達。"],
-["08:45","巴士出發","前往美麗海水族館，車程約 1 小時 35 分。"],
-["約 10:20","美麗海水族館","停留約 2 小時 30 分；門票包含。海豚表演參考 11:30／13:00；午餐自理且時間緊。"],
-["其後","古宇利島海灘＋KOURI SHRIMP 蝦蝦飯","<strong>本次必吃！</strong>原停留約 20 分鐘。12/17 當日 11:00 起用官方 App mobile order，選取餐時間、預付，到店舖 2F 取餐；免現場櫃檯排隊點餐，但須先確認巴士停靠點與店舖往返時間，避免錯過集合。"],
-["其後","御果子御殿（恩納店）","停留約 20 分鐘；紅芋點心與伴手禮。"],
-["其後","萬座毛","停留約 20 分鐘；門票另付 JPY 100／人。"],
-["其後","美國村","停留約 50 分鐘；以拍照、短暫散步與快速用餐為主。"],
-["約 19:25","縣廳前解散","Palette Kumoji 對面；依交通狀況可能變動。"],
-["晚上","國際通晚餐／散步","回那霸後吃晚餐，逛國際通與平和通，視體力補買伴手禮。"]
-],note:"商品 ID 54136374；起價 TWD 1,719／人，四人按起價估算 TWD 6,876，非確認結帳價。行程停留與抵達時間可能依交通狀況調整。"},
-4:{title:"那霸返台",desc:"早上退房前往機場，預留國際線報到與托運時間。",items:[
-["07:45–08:00","退房／前往那霸機場","Yui Rail 或 Uber；依行李量與當下報價決定。"],
-["08:15–08:30","目標抵達機場","辦理報到、托運及安檢。"],
-["10:30","那霸起飛","台灣虎航 OKA → KHH。"],
-["11:20","抵達高雄","行程結束。"]
-],note:"回程航班時間依使用者提供資料；出發前請再確認報到截止及行李規定。"}
-};
-const mapTerms = {
- "Buchi":"Sumibi Yakiniku Buchi Kumoji Naha Okinawa",
- "THE NEST NAHA":"THE NEST NAHA Nishi Naha Okinawa",
- "吉伊卡哇餐廳":"Chiikawa Restaurant PARCO CITY Okinawa",
- "波上宮":"Naminoue Shrine Naha Okinawa",
- "牧志公設市場":"Makishi Public Market Naha Okinawa",
- "壺屋通":"Tsuboya Yachimun Street Naha Okinawa",
- "ぶくぶく":"Uchina Chaya Bukubuku Naha Okinawa",
- "達磨寺":"Sairaiin Daruma Temple Shuri Naha Okinawa",
- "首里城":"Shurijo Castle Okinawa",
- "金城町石疊道":"Kinjo Stone Paved Road Naha Okinawa",
- "PARCO CITY":"SAN-A PARCO CITY Okinawa",
- "Palette Kumoji":"Palette Kumoji Naha Okinawa",
- "美麗海水族館":"Okinawa Churaumi Aquarium",
- "古宇利島海灘":"Kouri Beach Okinawa",
- "御果子御殿":"Okashi Goten Onna Okinawa",
- "萬座毛":"Cape Manzamo Okinawa",
- "美國村":"American Village Chatan Okinawa",
- "國際通":"Kokusai Dori Naha Okinawa",
- "唐吉訶德":"Don Quijote Kokusai Dori Naha Okinawa",
- "那霸機場":"Naha Airport Okinawa"
-};
-function mapHref(label){
- const key=Object.keys(mapTerms).find(function(k){return label.indexOf(k)>-1});
- return key ? "https://www.google.com/maps/search/?api=1&amp;query="+encodeURIComponent(mapTerms[key]) : "";
-}
-function renderDay(n){
- const d=days[n]; const root=document.getElementById("day-content");
- root.innerHTML='<div class="card"><div class="view-title"><div><h2>'+d.title+'</h2><p>'+d.desc+'</p></div><span class="pill">DAY 0'+n+'</span></div><div class="timeline">'+d.items.map(function(x){return '<div class="time-item"><div class="time">'+x[0]+'</div><div class="rail"><i class="dot"></i></div><div class="time-copy"><b>'+x[1]+'</b><small>'+x[2]+'</small>'+(mapHref(x[1])?'<a class="map-link" target="_blank" rel="noopener" href="'+mapHref(x[1])+'">開啟地圖 ↗</a>':'')+'</div></div>'}).join("")+'</div><div class="day-footer">'+d.note+'</div></div>';
- document.querySelectorAll("[data-day]").forEach(function(b){b.classList.toggle("active",Number(b.dataset.day)===n)});
-}
-function openTab(tab){
- document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+tab)});
- document.querySelectorAll("[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab===tab)});
- const names={home:"旅程首頁",itinerary:"每日行程",food:"美食地圖",bookings:"預約與票券",budget:"旅費一覽",checklist:"出發準備",weather:"天氣＆行前須知"};
- document.getElementById("page-heading").textContent=names[tab]||"旅程首頁";
- window.location.hash=tab;
- window.scrollTo({top:0,behavior:"smooth"});
-}
-document.addEventListener("click",function(e){
- const tab=e.target.closest("[data-tab]"); if(tab){openTab(tab.dataset.tab);return}
- const day=e.target.closest("[data-day]"); if(day){renderDay(Number(day.dataset.day)); if(day.closest("#view-home"))openTab("itinerary");return}
-});
-function loadTasks(){
- let saved={}; try{saved=JSON.parse(localStorage.getItem("okinawa-trip-checks")||"{}")}catch(e){}
- document.querySelectorAll("[data-check]").forEach(function(c){c.checked=!!saved[c.dataset.check]; c.closest(".check").classList.toggle("checked",c.checked)});
- updateProgress();
-}
-function updateProgress(){
- const all=[...document.querySelectorAll("[data-check]")]; const count=all.filter(function(x){return x.checked}).length;
- document.getElementById("task-progress").textContent=count+" / "+all.length+" 完成";
-}
-document.getElementById("task-list").addEventListener("change",function(e){
- if(!e.target.matches("[data-check]"))return;
- let saved={}; try{saved=JSON.parse(localStorage.getItem("okinawa-trip-checks")||"{}")}catch(err){}
- saved[e.target.dataset.check]=e.target.checked; localStorage.setItem("okinawa-trip-checks",JSON.stringify(saved));
- e.target.closest(".check").classList.toggle("checked",e.target.checked); updateProgress();
-});
-renderDay(1); loadTasks();
-const first=(window.location.hash||"").replace("#","");
-if(["home","itinerary","food","bookings","budget","checklist","weather"].includes(first))openTab(first);
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").then(function(reg){return reg.update()}).catch(function(){})})}
-const refreshButton=document.getElementById("refresh-app");
-if(refreshButton){refreshButton.addEventListener("click",async function(){refreshButton.disabled=true;refreshButton.textContent="更新中…";try{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update()}catch(e){}window.location.reload()})}
-</script>
+    <main class="main-area" id="app-content">
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <div class="brand-mark" aria-hidden="true">海</div>
+          <div><strong>OKINAWA JOURNAL</strong><small>沖繩四日・海島旅行手冊</small></div>
+        </div>
+        <span class="mobile-page-label" id="mobile-page-label">旅行總覽</span>
+      </header>
+      <header class="topbar">
+        <div class="breadcrumb"><span>OKINAWA / 2026</span><span>·</span><strong id="desktop-page-label">HOME</strong></div>
+        <div class="topbar-right">
+          <span class="topbar-date">December 15 — 18, 2026</span>
+          <button class="outline-button" type="button" data-refresh aria-label="重新載入最新旅行資料">↻ 更新</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home" aria-label="旅行總覽">
+        <div class="loading-shell"><h1>正在整理這趟旅程…</h1><p>載入旅行資料中。</p></div>
+      </section>
+      <section class="page" id="page-itinerary" aria-label="四日行程"></section>
+      <section class="page" id="page-transport" aria-label="交通資訊"></section>
+      <section class="page" id="page-food" aria-label="美食地圖"></section>
+      <section class="page" id="page-bookings" aria-label="預約資訊"></section>
+      <section class="page" id="page-budget" aria-label="旅費管理"></section>
+      <section class="page" id="page-preparation" aria-label="行前準備"></section>
+
+      <footer class="footer">
+        <span>OKINAWA TRAVEL JOURNAL · 2026.12.15–12.18</span>
+        <span>資訊以原始旅行資料為準；未確認項目會清楚標示。</span>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom" aria-label="手機主要導覽">
+    <button type="button" class="active" data-nav="home"><span class="mobile-icon" data-icon="home"></span>首頁</button>
+    <button type="button" data-nav="itinerary"><span class="mobile-icon" data-icon="itinerary"></span>行程</button>
+    <button type="button" data-nav="transport"><span class="mobile-icon" data-icon="transport"></span>交通</button>
+    <button type="button" data-nav="food"><span class="mobile-icon" data-icon="food"></span>美食</button>
+    <button type="button" data-open-more aria-controls="more-sheet" aria-expanded="false><span class="mobile-icon" data-icon="more"></span>更多</button>
+  </nav>
+
+  <div class="more-sheet-backdrop" id="more-backdrop" data-close-more aria-hidden="true"></div>
+  <section class="more-sheet" id="more-sheet" aria-label="更多功能" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <h2>更多旅行工具</h2>
+    <div class="more-grid">
+      <button type="button" data-nav="bookings"><span data-icon="bookings"></span>預約資訊</button>
+      <button type="button" data-nav="budget"><span data-icon="budget"></span>旅費管理</button>
+      <button type="button" data-nav="preparation"><span data-icon="preparation"></span>行前準備</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
 </body>
 </html>

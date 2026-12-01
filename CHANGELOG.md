@@ -49,3 +49,25 @@
 - 提升全站字級、文字對比、按鈕與手機底部導覽的可讀性。
 - 修正首頁日期捷徑：點選 Day 1–4 後會直接開啟每日行程。
 - 設計原則參考 Taste Skill，維持原生輕量實作與離線友善方向。
+
+## 2026-12-01｜OKINAWA TRAVEL JOURNAL 完整重建
+
+- 建立 redesign/okinawa-travel-journal 獨立分支，未修改 main，未更新公開 Pages。
+- 重建網站為七大入口：HOME、ITINERARY、TRANSPORT、FOOD、BOOKINGS、BUDGET、PREPARATION；手機採 Home／行程／交通／美食／更多底部導覽。
+- 新增 docs/app.css Design System：Paper / Ink / Coral / Ocean Teal、Noto Serif TC、Noto Sans TC、Cormorant Garamond 與響應式型式。
+- 新增輕量 Canvas 2D Ink Dot Sea 封面動畫、靜態背景備援與 prefers-reduced-motion 支援；不使用 WebGL，避免旅途中手機 GPU 負擔。
+- 新增 docs/app.js，以原生 JavaScript 載入結構化 JSON，渲染七大頁面、日期切換、地區篩選、預約與旅費狀態、可持續儲存的待辦。
+- 新增 docs/trip-data.json 瀏覽器資料副本，並擴充主要 trip_data.json：交通路線參考、天氣、行李／入境／付款／網路／藥品、免稅與緊急聯絡資訊的缺漏標示。
+- 保留四日行程、13 間美食、航班、住宿、預約狀態、原幣別支出、11 項待辦及來源連結；未提供資料不補猜。
+- 升級 PWA Service Worker 快取，包含頁面 CSS、JavaScript 與資料 JSON。
+- README 與專案結構文件改為說明新架構、資料同步與本機預覽方式。
+
+## 2026-12-01｜最終互動驗收
+
+- 修正第三天晚間行程的資料路徑，使用原始 day.evening_plan 層級。
+- 修正多元素選取器，讓日期切換、美食篩選與導覽能正確更新。
+- 將手機 More 面板設為預設隱藏，桌面完全不顯示；增加切頁後面板關閉的瀏覽器斷言。
+- GitHub Actions Playwright／Chromium 驗收通過：390×844、430×932、768×1024、1440×900。
+- 驗證無水平溢出、七個入口、四日行程、美食篩選、預約、幣別、待辦儲存、More 面板與 reduced-motion。
+- 產生 HOME／PREPARATION 與 reduced-motion 截圖，保存為 workflow artifact。
+- 未合併至 main，未變更 GitHub Pages 公開部署。
