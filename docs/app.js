@@ -101,7 +101,7 @@
     const d=state.data;
     const countdown=dateCountdown();
     const pending=d.to_do.filter(x=>x.status!=="done");
-    const urgent=pending.filter(x=>x.priority==="high").slice(0,4);
+    const urgent=pending.filter(x=>x.priority==="high").slice(0,5);
     const tripDays=d.days||[];
     const out=d.flights.outbound, ret=d.flights.return;
     const hotel=d.hotel;
@@ -133,7 +133,7 @@
           '<div class="rule"></div><div class="small">回程 · '+esc(fmtDate(ret.date))+'</div>'+
           '<div class="flight-row"><div><div class="airport-code">OKA</div><div class="airport-name">那霸機場</div></div><div class="flight-middle"><span>10:30 → 11:20</span><div class="flight-line"></div><small class="micro">RETURN</small></div><div style="text-align:right"><div class="airport-code">KHH</div><div class="airport-name">高雄小港</div></div></div>'+
           '<div class="small">航班號與訂位代碼未存入此專案；起降時間以使用者提供的行程資料為準。</div></section>'+
-        '<section class="card span-5"><div class="card-kicker">ACCOMMODATION · 3 NIGHTS</div><div class="hotel-name">'+esc(hotel.name)+'</div><p class="small">'+esc(hotel.name_zh)+' · '+esc(fmtDate(hotel.check_in))+' 入住至 '+esc(fmtDate(hotel.check_out))+' 退房。</p>'+
+        '<section class="card span-5"><div class="card-kicker">ACCOMMODATION · 3 NIGHTS</div><div class="hotel-name">'+esc(hotel.name)+'</div><p class="small">'+esc(hotel.name_zh)+' · '+esc(fmtDate(hotel.check_in))+' 入住至 '+esc(fmtDate(hotel.check_out))+' 退房。</p><p class="small">'+esc(hotel.address)+'</p><a class="text-link" href="'+mapSearch(hotel.address||hotel.name)+'" target="_blank" rel="noopener">飯店位置 ↗</a>'+
           '<div class="booking-kv"><div><span>最近車站</span><b>旭橋站</b></div><div><span>步行估計</span><b>4–7 分鐘</b></div><div><span>同行人數</span><b>4 人</b></div></div>'+
           '<p class="micro" style="margin-top:11px">訂房憑證與訂房編號未存於此網站。</p></section>'+
       '</div>'+
