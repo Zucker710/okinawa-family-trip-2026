@@ -485,7 +485,7 @@
     $("#desktop-page-label").textContent=PAGE_META[page].en;
     if(updateHash!==false)history.replaceState(null,"","#"+page);
     closeMore();
-    if(page==="home")startSeaCanvas();
+    // The richer particle scene is mounted by ocean-life.js.
     if(page==="itinerary")renderDay();
     window.scrollTo({top:0,behavior:state.reduceMotion?"auto":"smooth"});
   }
