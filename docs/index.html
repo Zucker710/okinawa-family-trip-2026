@@ -29,13 +29,13 @@
       </div>
       <div class="side-label">THE JOURNAL</div>
       <nav class="primary-nav">
-        <button class="nav-link active" type="button" data-nav="home"><span class="nav-num">01</span>HOME · 旅行總覽</button>
-        <button class="nav-link" type="button" data-nav="itinerary"><span class="nav-num">02</span>ITINERARY · 四日行程</button>
-        <button class="nav-link" type="button" data-nav="transport"><span class="nav-num">03</span>TRANSPORT · 交通資訊</button>
-        <button class="nav-link" type="button" data-nav="food"><span class="nav-num">04</span>FOOD · 美食地圖</button>
-        <button class="nav-link" type="button" data-nav="bookings"><span class="nav-num">05</span>BOOKINGS · 預約資訊</button>
-        <button class="nav-link" type="button" data-nav="budget"><span class="nav-num">06</span>BUDGET · 旅費管理</button>
-        <button class="nav-link" type="button" data-nav="preparation"><span class="nav-num">07</span>PREPARATION · 行前準備</button>
+        <button class="nav-link active" type="button" data-nav="home"><span class="nav-icon">${navIcon('home')}</span>HOME · 旅行總覽</button>
+        <button class="nav-link" type="button" data-nav="itinerary"><span class="nav-icon">${navIcon('itinerary')}</span>ITINERARY · 四日行程</button>
+        <button class="nav-link" type="button" data-nav="transport"><span class="nav-icon">${navIcon('transport')}</span>TRANSPORT · 交通資訊</button>
+        <button class="nav-link" type="button" data-nav="food"><span class="nav-icon">${navIcon('food')}</span>FOOD · 美食地圖</button>
+        <button class="nav-link" type="button" data-nav="bookings"><span class="nav-icon">${navIcon('bookings')}</span>BOOKINGS · 預約資訊</button>
+        <button class="nav-link" type="button" data-nav="budget"><span class="nav-icon">${navIcon('budget')}</span>BUDGET · 旅費管理</button>
+        <button class="nav-link" type="button" data-nav="preparation"><span class="nav-icon">${navIcon('preparation')}</span>PREPARATION · 行前準備</button>
       </nav>
       <div class="sidebar-foot">
         <span class="edition">FIELD NOTES / 2026</span>
@@ -79,11 +79,11 @@
   </div>
 
   <nav class="mobile-bottom" aria-label="手機主要導覽">
-    <button type="button" class="active" data-nav="home"><span class="mobile-icon">⌂</span>首頁</button>
-    <button type="button" data-nav="itinerary"><span class="mobile-icon">◷</span>行程</button>
-    <button type="button" data-nav="transport"><span class="mobile-icon">↗</span>交通</button>
-    <button type="button" data-nav="food"><span class="mobile-icon">餐</span>美食</button>
-    <button type="button" data-open-more aria-controls="more-sheet" aria-expanded="false"><span class="mobile-icon">＋</span>更多</button>
+    <button type="button" class="active" data-nav="home"><span class="mobile-icon">${navIcon('home')}</span>首頁</button>
+    <button type="button" data-nav="itinerary"><span class="mobile-icon">${navIcon('itinerary')}</span>行程</button>
+    <button type="button" data-nav="transport"><span class="mobile-icon">${navIcon('transport')}</span>交通</button>
+    <button type="button" data-nav="food"><span class="mobile-icon">${navIcon('food')}</span>美食</button>
+    <button type="button" data-open-more aria-controls="more-sheet" aria-expanded="false><span class="mobile-icon">${navIcon('more')}</span>更多</button>
   </nav>
 
   <div class="more-sheet-backdrop" id="more-backdrop" data-close-more aria-hidden="true"></div>
@@ -91,9 +91,9 @@
     <div class="sheet-handle" aria-hidden="true"></div>
     <h2>更多旅行工具</h2>
     <div class="more-grid">
-      <button type="button" data-nav="bookings"><span>▣</span>預約資訊</button>
-      <button type="button" data-nav="budget"><span>¥</span>旅費管理</button>
-      <button type="button" data-nav="preparation"><span>✓</span>行前準備</button>
+      <button type="button" data-nav="bookings"><span>${navIcon('bookings')}</span>預約資訊</button>
+      <button type="button" data-nav="budget"><span>${navIcon('budget')}</span>旅費管理</button>
+      <button type="button" data-nav="preparation"><span>${navIcon('preparation')}</span>行前準備</button>
     </div>
   </section>
 
