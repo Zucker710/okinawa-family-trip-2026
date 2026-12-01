@@ -1,11 +1,19 @@
-const CACHE_NAME = "okinawa-family-trip-v2";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "okinawa-travel-journal-v3";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./app.css",
+  "./app.js",
+  "./trip-data.json",
+  "./manifest.webmanifest",
+  "./icon.svg"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await Promise.all(APP_SHELL.map(async (path) => {
-      try { await cache.add(path); } catch (_) { /* Keep install resilient if one optional asset is unavailable. */ }
+      try { await cache.add(path); } catch (_) { /* Preserve a working shell if an optional request fails. */ }
     }));
     await self.skipWaiting();
   })());
@@ -15,14 +23,13 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter((key) => key.startsWith("okinawa-family-trip-") && key !== CACHE_NAME)
+      .filter((key) => key.startsWith("okinawa-") && key !== CACHE_NAME)
       .map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
 });
 
-// Network-first: always try the latest GitHub Pages content while online.
-// Keep a local copy only as an offline fallback.
+// Network first while online; the complete journal shell and data remain available offline.
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
@@ -34,9 +41,7 @@ self.addEventListener("fetch", (event) => {
     try {
       const freshRequest = new Request(request, { cache: "no-cache" });
       const response = await fetch(freshRequest);
-      if (response && response.ok) {
-        await cache.put(request, response.clone());
-      }
+      if (response && response.ok) await cache.put(request, response.clone());
       return response;
     } catch (_) {
       const cached = await cache.match(request);
