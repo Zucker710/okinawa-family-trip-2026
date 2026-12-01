@@ -85,8 +85,9 @@
     if(diff>0)return {value:String(diff).padStart(2,"0"),label:"DAYS TO GO"};
     return {value:"DONE",label:"旅程已結束"};
   }
-  function svgWhale(){
-    return '<svg class="hero-animal" viewBox="0 0 220 120" aria-hidden="true"><path d="M22 66c18-25 59-39 103-33 24 3 42 13 59 26l21-15-4 27 5 23-24-14c-19 16-39 24-67 25-42 2-77-10-93-39Z" fill="none" stroke="#14253A" stroke-width="1.6"/><path d="M82 37c8-11 18-16 31-18l7 17M103 107l-5 10m32-11 4 10" fill="none" stroke="#14253A" stroke-width="1.5"/><path d="M43 61c30-13 76-15 113-4" fill="none" stroke="#2C7686" stroke-width="1.2" stroke-dasharray="2 5"/><g fill="#2C7686"><circle cx="66" cy="57" r="1.6"/><circle cx="78" cy="54" r="1.5"/><circle cx="91" cy="52" r="1.4"/><circle cx="105" cy="51" r="1.4"/><circle cx="119" cy="51" r="1.4"/><circle cx="133" cy="53" r="1.4"/><circle cx="146" cy="57" r="1.4"/></g></svg>';
+  function navIcon(name){
+    const paths={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',itinerary:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4h6"/>',transport:'<path d="M5 17h14l-1-9H6Z"/><path d="M7 17v3m10-3v3M8 10h8"/>',food:'<path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3m-3 7v11m10-18v18m0-18c3 2 4 5 4 8h-4"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',bookings:'<path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16"/>',budget:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18m-6 5h3"/>',preparation:'<path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/>'};
+    return '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(paths[name]||paths.more)+'</svg>';
   }
   function animalStamps(){
     return '<div class="animal-stamps" aria-hidden="true">'+
@@ -123,7 +124,7 @@
           '<p class="hero-desc">從那霸街巷到古宇利藍海，四天三夜的琉球散策。行程、交通、餐廳與預約，集中在這本隨身旅行手冊。</p>'+
           '<div class="hero-meta"><span>12.15 — 12.18</span><span>4 DAYS / 3 NIGHTS</span><span>4 TRAVELERS</span></div>'+
           '<div class="hero-stats"><div class="hero-stat"><strong>'+esc(countdown.value)+'</strong><span>'+esc(countdown.label)+'</span></div><div class="hero-stat"><strong>04</strong><span>TRAVEL DAYS</span></div></div>'+
-        '</div><div class="hero-visual"><canvas id="ink-sea-canvas" aria-hidden="true"></canvas>'+svgWhale()+'<div class="hero-stamp">島嶼<br>紀行<br>2026</div><div class="sea-caption">INK DOT SEA · OKINAWA</div></div>'+
+        '</div><div class="hero-visual"><canvas id="ink-sea-canvas" aria-hidden="true"></canvas><div class="sea-caption">RYUKYU ISLANDS · 2026</div></div>'+
       '</section>'+
       '<div class="section-head"><div><div class="eyebrow">FLIGHT & STAY</div><h2>旅程基本資料</h2><p>出發、抵達與住宿一頁掌握。</p></div></div>'+
       '<div class="grid">'+
@@ -524,71 +525,33 @@
   }
 
   function startSeaCanvas(){
-    const canvas=$("#ink-sea-canvas");
-    if(!canvas)return;
-    if(canvas.dataset.ready==="true"){if(typeof canvas._seaRun==="function")canvas._seaRun();return;}
-    canvas.dataset.ready="true";
-    const ctx=canvas.getContext("2d",{alpha:true});
-    if(!ctx)return;
-    const media=window.matchMedia("(prefers-reduced-motion: reduce)");
-    state.reduceMotion=media.matches;
-    let width=0,height=0,dpr=1,points=[],raf=0,last=0;
+    const canvas=$("#ink-sea-canvas");if(!canvas)return;
+    if(canvas.dataset.ready==="true"){if(canvas._seaRun)canvas._seaRun();return;}
+    canvas.dataset.ready="true";const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
+    const media=window.matchMedia("(prefers-reduced-motion: reduce)");state.reduceMotion=media.matches;
+    let width=0,height=0,dpr=1,points=[],fish=[],raf=0,last=0;
     function makePoints(){
-      points=[];
-      const cols=Math.max(32,Math.min(72,Math.round(width/9)));
-      const rows=Math.max(15,Math.min(34,Math.round(height/8)));
-      for(let y=0;y<rows;y++){
-        for(let x=0;x<cols;x++){
-          const jitter=(Math.sin(x*12.9898+y*78.233)*43758.5453)%1;
-          points.push({x:(x+(jitter*.28))*width/cols,y:(y+(((x*7+y*3)%11)/11)*.25)*height/rows,r:.55+((x*3+y*5)%6)*.13,phase:x*.17+y*.11});
-        }
+      points=[];fish=[];const cols=Math.max(28,Math.min(64,Math.round(width/10))),rows=Math.max(13,Math.min(30,Math.round(height/9)));
+      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const z=(Math.sin(x*12.9898+y*78.233)*43758.5453)%1;points.push({x:(x+z*.28)*width/cols,y:y*height/rows,r:.55+((x*3+y*5)%5)*.12,p:x*.17+y*.11});}
+      const step=width<360?8:7;
+      for(let gy=-30;gy<=30;gy+=step)for(let gx=-76;gx<=65;gx+=step){
+        const body=gx*gx/3721+gy*gy/625<=1,tail=gx>48&&gx<78&&Math.abs(gy)<(gx-48)*.72,fin=gx>0&&gx<28&&gy>19&&gy<37-gx*.25;
+        if(body||tail||fin){const z=Math.sin(gx*12.9898+gy*78.233)*43758.5453;fish.push({x:gx,y:gy,p:Math.abs(z%6),r:.8+Math.abs(z%8)*.1,tail:gx>48});}
       }
     }
-    function resize(){
-      const rect=canvas.getBoundingClientRect();
-      width=Math.max(1,rect.width);height=Math.max(1,rect.height);
-      dpr=Math.min(window.devicePixelRatio||1,1.4);
-      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);makePoints();draw(0);
-    }
+    function resize(){const r=canvas.getBoundingClientRect();width=Math.max(1,r.width);height=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.35);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);makePoints();draw(0);}
     function draw(t){
-      ctx.clearRect(0,0,width,height);
-      const time=t*.00022;
-      for(const p of points){
-        const wave=Math.sin(p.x*.018+time+p.phase)*9+Math.cos(p.x*.009-time*.7+p.phase)*6;
-        const y=p.y+wave;
-        const depth=(Math.sin(p.x*.012+time*1.2+p.phase)+1)/2;
-        const alpha=.18+depth*.34;
-        ctx.beginPath();
-        ctx.arc(p.x,y,p.r*(.8+depth*.45),0,Math.PI*2);
-        ctx.fillStyle=depth>.78?"rgba(208,67,42,"+(alpha*.55)+")":"rgba(20,37,58,"+alpha+")";
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.moveTo(0,height*.68);
-      for(let x=0;x<=width;x+=5){
-        const y=height*.68+Math.sin(x*.012+time*1.4)*11+Math.sin(x*.026-time)*4;
-        ctx.lineTo(x,y);
-      }
-      ctx.strokeStyle="rgba(44,118,134,.18)";ctx.lineWidth=1;ctx.stroke();
+      ctx.clearRect(0,0,width,height);const time=t*.00022;
+      for(const p of points){const wave=Math.sin(p.x*.018+time+p.p)*7+Math.cos(p.x*.009-time*.7+p.p)*5,depth=(Math.sin(p.x*.012+time*1.2+p.p)+1)/2;ctx.beginPath();ctx.arc(p.x,p.y+wave,p.r,0,Math.PI*2);ctx.fillStyle="rgba(20,37,58,"+(.12+depth*.25)+")";ctx.fill();}
+      const scale=Math.min(width*.0035,height*.0032,1.08),cx=width*.53,cy=height*.51;
+      for(const p of fish){const tail=p.tail?Math.sin(time*4.2+p.p)*8:0,x=cx+p.x*scale*1.8+tail*scale,y=cy+p.y*scale*1.8+Math.sin(time*2.1)*4+Math.sin(time*1.4)*3;ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fillStyle=p.tail?"rgba(44,118,134,.72)":"rgba(20,37,58,.76)";ctx.fill();}
+      ctx.beginPath();ctx.moveTo(0,height*.76);for(let x=0;x<=width;x+=5)ctx.lineTo(x,height*.76+Math.sin(x*.012+time*1.4)*8+Math.sin(x*.026-time)*3);ctx.strokeStyle="rgba(44,118,134,.15)";ctx.stroke();
     }
-    function tick(now){
-      if(document.hidden||state.page!=="home"){raf=0;return;}
-      if(now-last>48){draw(now);last=now;}
-      raf=requestAnimationFrame(tick);
-    }
-    function run(){
-      if(media.matches){draw(0);return;}
-      if(!raf&&!document.hidden&&state.page==="home")raf=requestAnimationFrame(tick);
-    }
-    canvas._seaRun=run;
-    resize();
-    if(!media.matches)run();
-    document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else run();});
-    if(media.addEventListener)media.addEventListener("change",()=>{if(media.matches){if(raf)cancelAnimationFrame(raf);raf=0;draw(0);}else run();});
-    window.addEventListener("resize",()=>{resize();if(!media.matches)run();},{passive:true});
+    function tick(now){if(document.hidden||state.page!=="home"){raf=0;return;}if(now-last>48){draw(now);last=now;}raf=requestAnimationFrame(tick);}
+    function run(){if(media.matches){draw(0);return;}if(!raf&&!document.hidden&&state.page==="home")raf=requestAnimationFrame(tick);}
+    canvas._seaRun=run;resize();if(!media.matches)run();document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else run();});
+    if(media.addEventListener)media.addEventListener("change",()=>{if(media.matches){if(raf)cancelAnimationFrame(raf);raf=0;draw(0);}else run();});window.addEventListener("resize",()=>{resize();if(!media.matches)run();},{passive:true});
   }
-
   async function init(){
     try{
       const response=await fetch("./trip-data.json",{cache:"no-cache"});
