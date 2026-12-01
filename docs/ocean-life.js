@@ -144,7 +144,7 @@
       ...makeCoral(10, h - (smallScreen() ? 136 : 86), 1, 7),
       ...makeCoral(w - 12, h - (smallScreen() ? 135 : 88), -1, 13)
     ];
-    state.animal = makeAnimal(state.page === "transport" || state.page === "budget" ? "ray" : state.page === "home" ? "whale" : "turtle");
+    state.animal = state.page === "home" ? [] : makeAnimal(state.page === "transport" || state.page === "budget" ? "ray" : "turtle");
     draw(0, true);
   }
 
@@ -157,8 +157,8 @@
     const next = currentPage();
     if (next === state.page) return;
     state.page = next;
-    const kind = next === "transport" || next === "budget" ? "ray" : next === "home" ? "whale" : "turtle";
-    state.animal = makeAnimal(kind);
+    const kind = next === "transport" || next === "budget" ? "ray" : "turtle";
+    state.animal = next === "home" ? [] : makeAnimal(kind);
     state.textPoints = makeTextPoints(next === "preparation" ? "海風" : next === "food" ? "珊瑚" : "琉球");
     state.textUntil = performance.now() + 1550;
   }
