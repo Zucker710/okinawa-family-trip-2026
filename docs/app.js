@@ -168,7 +168,7 @@
       tour.tour_stops.forEach(stop=>{
         const isKouri=stop.place.includes("古宇利島");
         list.push({
-          time:"其後",title:stop.place,location:stop.place,
+          time:"其後",title:isKouri?"古宇利島海灘＋KOURI SHRIMP 蝦蝦飯":stop.place,location:stop.place,
           description:"停留約 "+stop.stay_minutes+" 分鐘。"+(stop.admission_included===true?"行程資料列為包含入場。":stop.admission_included===false?"門票未包含。":"")+(stop.notes?" "+stop.notes:""),
           type:"visit",important:isKouri,
           details:isKouri&&tour.kouri_shrimp?tour.kouri_shrimp.critical_notes.join(" "):"",
@@ -442,7 +442,9 @@
     if(!PAGE_META[page])return;
     state.page=page;
     $$(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));
-    $$("[data-nav]").forEach(el=>el.classList.toggle("active",el.dataset.nav===page));
+    $("[data-nav]").forEach(el=>el.classList.toggle("active",el.dataset.nav===page));
+    const moreButton=$("[data-open-more]");
+    if(moreButton)moreButton.classList.toggle("active",["bookings","budget","preparation"].includes(page));
     $("#mobile-page-label").textContent=PAGE_META[page].zh;
     $("#desktop-page-label").textContent=PAGE_META[page].en;
     if(updateHash!==false)history.replaceState(null,"","#"+page);
@@ -463,7 +465,7 @@
       const nav=e.target.closest("[data-nav]");
       if(nav){setPage(nav.dataset.nav);return;}
       const day=e.target.closest("[data-day]");
-      if(day){state.day=Number(day.dataset.day);renderDay();return;}
+      if(day){state.day=Number(day.dataset.day);if(day.closest("#page-home"))setPage("itinerary");else renderDay();return;}
       const filter=e.target.closest("[data-food-filter]");
       if(filter){state.foodFilter=filter.dataset.foodFilter;applyFoodFilter();return;}
       if(e.target.closest("[data-open-more]")){openMore();return;}
@@ -489,7 +491,8 @@
 
   function startSeaCanvas(){
     const canvas=$("#ink-sea-canvas");
-    if(!canvas||canvas.dataset.ready==="true")return;
+    if(!canvas)return;
+    if(canvas.dataset.ready==="true"){if(typeof canvas._seaRun==="function")canvas._seaRun();return;}
     canvas.dataset.ready="true";
     const ctx=canvas.getContext("2d",{alpha:true});
     if(!ctx)return;
@@ -544,6 +547,7 @@
       if(media.matches){draw(0);return;}
       if(!raf&&!document.hidden&&state.page==="home")raf=requestAnimationFrame(tick);
     }
+    canvas._seaRun=run;
     resize();
     if(!media.matches)run();
     document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else run();});
