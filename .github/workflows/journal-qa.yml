@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - redesign/okinawa-travel-journal
+      - feature/ocean-particle-world
   workflow_dispatch:
 
 permissions:
@@ -17,7 +18,7 @@ jobs:
       - name: Check out redesign branch
         uses: actions/checkout@v4
         with:
-          ref: redesign/okinawa-travel-journal
+          ref: ${{ github.ref }}
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -74,6 +75,7 @@ jobs:
 
             await page.goto("http://127.0.0.1:8000/", { waitUntil: "domcontentloaded" });
             await page.waitForSelector("#page-home .hero", { timeout: 15000 });
+            await page.waitForFunction(() => !!document.querySelector("#hero-life-canvas"), null, { timeout: 12000 });
             await page.screenshot({ path: "qa-artifacts/" + size.name + "-home.png", fullPage: true });
 
             const home = await page.evaluate(() => ({
@@ -83,12 +85,16 @@ jobs:
               dayCards: document.querySelectorAll("#page-home .day-preview").length,
               foodCards: document.querySelectorAll("#page-food .food-card").length,
               canvas: !!document.querySelector("#ink-sea-canvas"),
+              oceanLayer: !!document.querySelector("#ocean-atmosphere"),
+              heroLife: !!document.querySelector("#hero-life-canvas"),
               appHeight: document.body.scrollHeight
             }));
             check(home.width <= home.innerWidth + 1, size.name + ": horizontal overflow on home (" + home.width + " > " + home.innerWidth + ")");
             check(home.dayCards === 4, size.name + ": not all four day preview cards are present");
             check(home.foodCards === 13, size.name + ": food directory count is not 13");
-            check(home.canvas, size.name + ": Ink Dot Sea canvas is missing");
+            check(home.canvas, size.name + ": legacy home canvas hook is missing");
+            check(home.oceanLayer, size.name + ": ambient particle ocean layer is missing");
+            check(home.heroLife, size.name + ": particle whale-shark/turtle hero canvas is missing");
 
             if (size.width <= 820) {
               const mobileNav = await page.locator(".mobile-bottom").evaluate(el => getComputedStyle(el).display !== "none");
@@ -110,7 +116,10 @@ jobs:
                 const opened = await page.locator("#more-sheet").evaluate(el => el.classList.contains("open"));
                 check(opened, size.name + ": More sheet failed to open for " + key);
                 await page.locator("#more-sheet [data-nav='" + key + "']").click();
-                await page.waitForTimeout(280);
+                await page.waitForFunction(() => {
+                  const el = document.querySelector("#more-sheet");
+                  return !el.classList.contains("open") && getComputedStyle(el).visibility === "hidden";
+                }, null, { timeout: 1500 });
                 const closed = await page.locator("#more-sheet").evaluate(el => !el.classList.contains("open") && getComputedStyle(el).visibility === "hidden");
                 check(closed, size.name + ": More sheet did not close after navigating to " + key);
               } else {
@@ -189,7 +198,14 @@ jobs:
           await reducedPage.goto("http://127.0.0.1:8000/", { waitUntil: "domcontentloaded" });
           await reducedPage.waitForSelector("#page-home .hero");
           const reducePreference = await reducedPage.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          await reducedPage.waitForFunction(() => !!document.querySelector("#hero-life-canvas"), null, { timeout: 12000 });
           const reducedMoreClosed = await reducedPage.locator("#more-sheet").evaluate(el => !el.classList.contains("open") && getComputedStyle(el).visibility === "hidden");
+          const reducedCanvasStyles = await reducedPage.evaluate(() => ({
+            ambientDisplay: getComputedStyle(document.querySelector("#ocean-atmosphere")).display,
+            heroPointer: getComputedStyle(document.querySelector("#hero-life-canvas")).pointerEvents
+          }));
+          check(reducedCanvasStyles.ambientDisplay === "none", "ambient particle layer should be hidden with reduced motion");
+          check(reducedCanvasStyles.heroPointer === "none", "hero canvas should not capture gestures with reduced motion");
           check(reducePreference, "reduced-motion preference was not respected by the browser context");
           check(reducedMoreClosed, "More sheet should be hidden on initial load with reduced motion");
           await reducedPage.screenshot({ path: "qa-artifacts/iphone-reduced-motion.png", fullPage: true });

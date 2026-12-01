@@ -35,9 +35,11 @@
       "to": "OKA",
       "departure_local": "17:30",
       "arrival_local": "19:55",
-      "flight_number": null,
+      "flight_number": "IT728",
       "booking_code": null,
-      "status": "schedule_provided_by_user"
+      "status": "schedule_provided_by_user",
+      "aircraft": "Airbus A320",
+      "cabin_class": "經濟艙"
     },
     "return": {
       "date": "2026-12-18",
@@ -45,9 +47,11 @@
       "to": "KHH",
       "departure_local": "10:30",
       "arrival_local": "11:20",
-      "flight_number": null,
+      "flight_number": "IT729",
       "booking_code": null,
-      "status": "schedule_provided_by_user"
+      "status": "schedule_provided_by_user",
+      "aircraft": "Airbus A320",
+      "cabin_class": "經濟艙"
     }
   },
   "hotel": {
