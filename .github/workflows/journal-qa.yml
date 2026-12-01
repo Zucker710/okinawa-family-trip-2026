@@ -100,7 +100,8 @@ jobs:
 
             async function navTo(key) {
               if (size.width <= 820 && ["bookings", "budget", "preparation"].includes(key)) {
-                await page.locator("[data-open-more]").click();
+                const moreIsOpen = await page.locator("#more-sheet").evaluate(el => el.classList.contains("open"));
+                if (!moreIsOpen) await page.locator("[data-open-more]").click();
                 await page.locator("#more-sheet [data-nav='" + key + "']").click();
               } else {
                 await page.locator("[data-nav='" + key + "']:visible").first().click();
