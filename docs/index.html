@@ -72,6 +72,7 @@ body{background:#f2f0e8;color:var(--ink);font-size:16px;line-height:1.65}
 .status{font-size:11px;padding:6px 10px}
 .status.done{background:#e4f1e7;color:#216344}
 .status.pending{background:#faefd9;color:#835315}
+.status.warn{background:#faefd9;color:#835315}
 .status.info{background:#e4eef1;color:#315f6a}
 .button-link{background:#17665d;border-radius:12px;font-size:13px;padding:11px 15px;transition:background .16s ease,transform .16s ease}
 .button-link:hover{background:#104c46;transform:translateY(-1px)}
@@ -218,7 +219,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
    padding:6px 5px;border-radius:17px;scrollbar-width:none;
  }
  .mobile-nav::-webkit-scrollbar{display:none}
- .mobile-nav button{flex:1 0 44px;min-width:44px;max-width:58px;padding:5px 2px;font-size:10.5px;min-height:52px;gap:3px}
+ .mobile-nav button{flex:1 0 44px;min-width:44px;max-width:58px;padding:5px 2px;font-size:11.5px;min-height:52px;gap:3px}
  .mobile-nav button span:first-child{font-size:19px}
  .footer{font-size:11.5px}
 }
@@ -417,7 +418,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
       <div class="food-head"><div><p class="food-category">古宇利島 · 蒜香蝦料理</p><h3>KOURI SHRIMP｜古宇利島蝦蝦飯</h3></div><span class="status pending">取餐動線待確認</span></div>
       <p class="food-lede">Day 3 必吃重點。已安裝官方 App，可於當日 11:00 起 mobile order；選餐、選取餐時間並付款後，到店舖 2F 取餐。</p>
       <div class="food-facts"><span>參考 11:00–16:00</span><span>官方 App 預點</span><span>古宇利島</span></div>
-      <details class="food-details" open><summary>取餐流程與重要提醒</summary><div class="food-details-body"><p><b>地址：</b>沖繩縣國頭郡今歸仁村古宇利 314</p><p><b>電話：</b>+81-980-56-1242</p><p><b>App 流程：</b>12/17 日本時間 11:00 起選餐 → 選取餐時間 → App 付款 → 指定時間到店舖 2F 取餐。</p><p><b>最重要：</b>原團遊古宇利島海灘僅停留約 20 分鐘，尚未確認巴士是否停在店附近。請先向供應商確認停靠點、步行往返時間及是否能準時回集合點；不要自行離隊或延誤巴士。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=KOURI+SHRIMP+314+Kouri+Nakijin+Okinawa" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://lovesokinawa.co.jp/archives/374.html" target="_blank" rel="noopener">官方 App 點餐說明 ↗</a><a class="map-link" href="https://lovesokinawa.co.jp/" target="_blank" rel="noopener">官方網站 ↗</a></div></div></details>
+      <details class="food-details"><summary>取餐流程與重要提醒</summary><div class="food-details-body"><p><b>地址：</b>沖繩縣國頭郡今歸仁村古宇利 314</p><p><b>電話：</b>+81-980-56-1242</p><p><b>App 流程：</b>12/17 日本時間 11:00 起選餐 → 選取餐時間 → App 付款 → 指定時間到店舖 2F 取餐。</p><p><b>最重要：</b>原團遊古宇利島海灘僅停留約 20 分鐘，尚未確認巴士是否停在店附近。請先向供應商確認停靠點、步行往返時間及是否能準時回集合點；不要自行離隊或延誤巴士。</p><div class="food-links"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=KOURI+SHRIMP+314+Kouri+Nakijin+Okinawa" target="_blank" rel="noopener">Google Maps ↗</a><a class="map-link" href="https://lovesokinawa.co.jp/archives/374.html" target="_blank" rel="noopener">官方 App 點餐說明 ↗</a><a class="map-link" href="https://lovesokinawa.co.jp/" target="_blank" rel="noopener">官方網站 ↗</a></div></div></details>
     </article>
   </div>
 
@@ -661,7 +662,7 @@ function openTab(tab){
 }
 document.addEventListener("click",function(e){
  const tab=e.target.closest("[data-tab]"); if(tab){openTab(tab.dataset.tab);return}
- const day=e.target.closest("[data-day]"); if(day){renderDay(Number(day.dataset.day));return}
+ const day=e.target.closest("[data-day]"); if(day){renderDay(Number(day.dataset.day)); if(day.closest("#view-home"))openTab("itinerary");return}
 });
 function loadTasks(){
  let saved={}; try{saved=JSON.parse(localStorage.getItem("okinawa-trip-checks")||"{}")}catch(e){}
