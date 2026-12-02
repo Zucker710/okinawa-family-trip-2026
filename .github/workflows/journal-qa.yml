@@ -5,6 +5,7 @@ on:
     branches:
       - redesign/okinawa-travel-journal
       - feature/ocean-particle-world
+      - feature/post-meeting-trip-updates
   workflow_dispatch:
 
 permissions:
@@ -149,6 +150,7 @@ jobs:
             await page.locator(".day-switch[data-day='2']").click();
             const day2 = await page.locator("#itinerary-detail").innerText();
             check(day2.includes("首里城"), size.name + ": Day 2 Shurijo information is missing");
+            check(day2.includes("15:30–15:59") && day2.includes("4 張成人電子票") && day2.includes("JPY 4,000"), size.name + ": confirmed Shurijo slot/tickets/total are missing");
 
             await navTo("transport");
             check(await page.locator("#page-transport .route-card").count() === 3, size.name + ": transport route cards should be 3");
@@ -161,17 +163,25 @@ jobs:
             await navTo("bookings");
             const bookingsText = await page.locator("#page-bookings").innerText();
             check(bookingsText.includes("吉伊卡哇餐廳") && bookingsText.includes("首里城"), size.name + ": booking items are missing");
+            check(bookingsText.includes("TWD 6,892") && bookingsText.includes("08:35") && bookingsText.includes("2026/12/12"), size.name + ": confirmed bus tour price/meeting/cancellation details are missing");
+            check(bookingsText.includes("JPY 4,000") && bookingsText.includes("15:30–15:59"), size.name + ": confirmed Shurijo booking details are missing");
+            check(bookingsText.includes("已確認可從古宇利島海灘停留區步行前往"), size.name + ": confirmed KOURI SHRIMP walking access is missing");
 
             await navTo("budget");
             check(await page.locator("#page-budget .currency-heading").count() === 3, size.name + ": TWD / JPY / USD sections are incomplete");
+            const budgetText = await page.locator("#page-budget").innerText();
+            check(budgetText.includes("6,892") && budgetText.includes("4,000"), size.name + ": updated bus and Shurijo expenses are missing");
 
             await navTo("preparation");
             const taskInputs = page.locator("#page-preparation input[data-task]");
             check(await taskInputs.count() === 11, size.name + ": expected 11 checklist items");
-            await taskInputs.first().check();
+            check(await page.locator("#page-preparation input[data-task='tour']").isChecked(), size.name + ": purchased bus tour should be pre-completed");
+            check(await page.locator("#page-preparation input[data-task='shuri']").isChecked(), size.name + ": booked Shurijo tickets should be pre-completed");
+            check(await page.locator("#page-preparation input[data-task='kouriSupplier']").isChecked(), size.name + ": confirmed Kouri walking access should be pre-completed");
+            await page.locator("#page-preparation input[data-task='buchi']").check();
             await page.reload({ waitUntil: "domcontentloaded" });
             await navTo("preparation");
-            const firstTaskRetained = await page.locator("#page-preparation input[data-task]").first().isChecked();
+            const firstTaskRetained = await page.locator("#page-preparation input[data-task='buchi']").isChecked();
             check(firstTaskRetained, size.name + ": checklist state did not persist after reload");
 
             // Reset this isolated test context before disposal.
