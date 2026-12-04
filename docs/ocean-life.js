@@ -678,7 +678,14 @@
     state.textUntil = performance.now() + 1500;
   }, { passive: true });
 
-  window.addEventListener("resize", resize, { passive: true });
+  let lastW = window.innerWidth, resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth; resize();
+    }, 200);
+  }, { passive: true });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && state.frame) {
       cancelAnimationFrame(state.frame);
