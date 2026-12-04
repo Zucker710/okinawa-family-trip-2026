@@ -5,7 +5,7 @@
     "trip_end": "2026-12-18",
     "traveler_count": 4,
     "timezone": "Asia/Tokyo",
-    "last_updated": "2026-11-30",
+    "last_updated": "2026-12-03",
     "language": "zh-TW",
     "privacy": "private_repository_recommended",
     "status_legend": {
@@ -138,7 +138,7 @@
         },
         {
           "time": "14:15-16:10",
-          "activity": "首里城；正殿參觀預約尚未完成"
+          "activity": "首里城；正殿內部已預約 15:30–15:59"
         },
         {
           "time": "16:10-16:50",
@@ -194,7 +194,7 @@
       "tour": {
         "title": "沖繩中北部巴士一日遊：美麗海水族館＋古宇利島＋萬座毛＋美國村",
         "product_id": "54136374",
-        "status": "not_purchased",
+        "status": "purchased_and_reserved",
         "price_per_person_from": {
           "amount": 1719,
           "currency": "TWD"
@@ -235,7 +235,7 @@
             "place": "古宇利島海灘",
             "stay_minutes": 20,
             "admission_included": true,
-            "notes": "停留約 20 分鐘；本次必吃 KOURI SHRIMP 蒜香蝦蝦飯。12/17 當日 11:00 起用官方 App 下單並選擇取餐時間，至店舖 2F 指定位置取餐。App 可免現場櫃檯排隊點餐，但仍須配合巴士停靠位置、步行時間及現場取餐通知；需事先向一日遊供應商確認是否可在店附近下車／步行往返。"
+            "notes": "停留約 20 分鐘；行前會議已確認可步行前往 KOURI SHRIMP 店舖取餐。12/17 當日 11:00 起使用官方 App mobile order，選擇取餐時間並於店舖 2F 取餐；請預留步行往返與取餐時間，並依導遊指示準時返回巴士集合點。"
           },
           {
             "place": "御果子御殿（恩納店）",
@@ -259,9 +259,11 @@
           }
         ],
         "listing_notes": [
-          "商品提醒需提前 10 分鐘抵達集合點，遲到不支持退改。",
-          "當日交通可能造成時間及停留調整；實際以供應商通知為準。",
-          "商品起價不是確認結帳金額；購買前確認日期、四人價格、集合點及取消規則。"
+          "已完成四人訂購；確認總價 TWD 6,892。",
+          "集合地點已確認為 Palette Kumoji／久茂地百貨，08:35 集合、08:45 出發；請準時抵達。",
+          "取消政策：2026/12/12 00:00（當地時間，含）以前免費取消；該時點之後不可退款，亦不可部分退款。",
+          "如已套用折扣，取消手續費以折扣前原價格計算，但不超過已付款金額。",
+          "當日交通可能造成時間及停留調整；實際以供應商通知為準。"
         ],
         "kouri_shrimp": {
           "priority": "must_eat",
@@ -281,12 +283,12 @@
             "完成後依導遊指示返回巴士集合點"
           ],
           "planned_stop": "古宇利島海灘，原行程停留約 20 分鐘",
-          "status": "app_installed_order_not_yet_placed",
+          "status": "walk_access_confirmed",
           "critical_notes": [
-            "App 當日 11:00 才開始接受 mobile order；不能提前幾天完成 12/17 訂單。",
-            "手機 App 可免現場櫃檯排隊點餐，但不是免除取餐流程；須按指定時間到店舖 2F 取餐，若到時間仍未收到通知可詢問店員。",
-            "目前一日遊商品僅列古宇利島海灘停留約 20 分鐘，未明確承諾停靠 KOURI SHRIMP 店門口。必須先向供應商確認步行往返是否可行，避免錯過集合。",
-            "若巴士停靠點離店較遠或實際停留不足，優先請導遊確認可否協助；不要自行離隊或延誤全車。"
+            "12/17 當日 11:00 起才開放 mobile order；無法提前幾天完成 12/17 訂單。",
+            "手機 App 可免現場櫃檯排隊點餐，但仍須按指定時間到店舖 2F 取餐；若到時間仍未收到通知，可詢問店員。",
+            "行前會議已確認可從古宇利島海灘停留區步行前往 KOURI SHRIMP 取餐。",
+            "請預留步行往返與取餐時間，完成後依導遊指示準時返回集合點，不要延誤巴士。"
           ],
           "source": "https://lovesokinawa.co.jp/archives/374.html"
         },
@@ -294,6 +296,22 @@
           "time": "19:05",
           "place": "Omoromachi Station Pedestrian Deck",
           "status": "商品頁曾列出的另一個解散點；目前仍以 19:25 縣廳前作為行程基準"
+        },
+        "confirmed_total": {
+          "amount": 6892,
+          "currency": "TWD",
+          "group_size": 4,
+          "basis": "四人團體訂購完成，使用者確認總價"
+        },
+        "meeting_status": "confirmed_by_user",
+        "cancellation_policy": {
+          "type": "有條件取消",
+          "free_cancellation_until_local": "2026-12-12T00:00",
+          "free_cancellation_until_inclusive": true,
+          "non_refundable_from_local": "2026-12-12T00:00",
+          "discount_rule": "如已套用折扣，取消手續費將按折扣前原價格計算，且不超過已付款金額。",
+          "partial_refund_available": false,
+          "summary": "2026/12/12 00:00（當地時間）以前（含）可免費取消；自該時間之後不可退款。不可部分退款。"
         }
       },
       "evening_plan": [
@@ -361,13 +379,12 @@
       "payment_status": "paid_and_booked_by_user"
     },
     {
-      "item": "Day 3 中北部巴士一日遊",
-      "amount": 1719,
+      "item": "Day 3 中北部巴士一日遊（四人已訂購）",
+      "amount": 6892,
       "currency": "TWD",
-      "basis": "per person starting price",
-      "group_estimate": 6876,
-      "group_currency": "TWD",
-      "payment_status": "not_purchased"
+      "basis": "四人團體訂購完成；使用者確認總價",
+      "payment_status": "paid_and_booked_by_user",
+      "group_size": 4
     },
     {
       "item": "萬座毛入場費",
@@ -377,6 +394,14 @@
       "group_estimate": 400,
       "group_currency": "JPY",
       "payment_status": "pay_on_site_if_tour_taken"
+    },
+    {
+      "item": "首里城正殿內部參觀（4 張成人電子票）",
+      "amount": 4000,
+      "currency": "JPY",
+      "group_size": 4,
+      "basis": "4 張成人票，每張 JPY 1,000",
+      "payment_status": "paid_and_booked_by_user"
     }
   ],
   "transport": {
@@ -428,15 +453,28 @@
     {
       "item": "首里城正殿參觀時段",
       "date": "2026-12-16",
-      "status": "not_reserved",
-      "note": "正殿內部需 30 分鐘指定時段預約；成人有料區 JPY 1,000，預約不另收費。12/16 時段尚待查詢剩餘名額。",
-      "source": "https://oki-park.jp/shurijo/ticket_guide/"
+      "status": "paid_and_booked_by_user",
+      "note": "已預約 4 張成人電子票（每張 JPY 1,000），總額 JPY 4,000。請於守禮門檢票口及正殿入口各出示電子票 QR code；四張票各有獨立 QR code。票券 QR code 保存在私人附件／裝置，網站不公開票券影像。",
+      "source": "https://oki-park.jp/shurijo/ticket_guide/",
+      "time": "15:30–15:59",
+      "seats": 4,
+      "paid": {
+        "amount": 4000,
+        "currency": "JPY"
+      }
     },
     {
       "item": "中北部巴士一日遊",
       "date": "2026-12-17",
       "product_id": "54136374",
-      "status": "not_purchased"
+      "status": "paid_and_booked_by_user",
+      "time": "08:35 集合／08:45 出發",
+      "seats": 4,
+      "paid": {
+        "amount": 6892,
+        "currency": "TWD"
+      },
+      "note": "四人訂購已完成，確認總價 TWD 6,892。集合地點 Palette Kumoji／久茂地百貨，08:35 集合、08:45 出發。取消政策詳見下方巴士行程資訊。"
     },
     {
       "item": "Buchi 久茂地店晚餐",
@@ -447,14 +485,14 @@
   "to_do": [
     {
       "priority": "high",
-      "task": "購買第三天中北部巴士一日遊；確認四人結帳金額、集合地點、取消條款",
-      "status": "pending",
+      "task": "第三天中北部巴士一日遊已完成訂購；確認總價 TWD 6,892，保留訂購憑證及取消期限",
+      "status": "done",
       "id": "tour"
     },
     {
       "priority": "high",
-      "task": "查詢並預約 12/16 首里城正殿內部指定時段；成人有料區 JPY 1,000，需核對剩餘名額與到站緩衝時間",
-      "status": "pending",
+      "task": "已完成 12/16 首里城正殿 15:30–15:59 時段預約與 4 張成人電子票購買",
+      "status": "done",
       "id": "shuri"
     },
     {
@@ -501,8 +539,8 @@
     },
     {
       "priority": "high",
-      "task": "向 12/17 中北部一日遊供應商確認古宇利島海灘停留 20 分鐘期間，是否能步行往返 KOURI SHRIMP 取餐（店舖 2F）",
-      "status": "pending",
+      "task": "已確認古宇利島海灘停留期間可步行往返 KOURI SHRIMP 取餐（店舖 2F）",
+      "status": "done",
       "id": "kouriSupplier"
     },
     {
@@ -519,28 +557,42 @@
   },
   "shurijo": {
     "date": "2026-12-16",
-    "last_verified": "2026-11-30",
-    "status": "正殿已開放一般參觀；正殿內部時段尚未預約",
+    "last_verified": "2026-12-03",
+    "status": "正殿內部指定時段已預約；4 張成人電子票已購買",
     "summary": [
       "首里城是琉球王國重要的政治與文化中心，能從城門、城郭、正殿建築與展示了解琉球歷史。",
       "復原後的首里城正殿已於 2026-11-23 起開放一般參觀。",
       "正殿內部參觀採每 30 分鐘一梯的指定時段預約；預約不另收費，但需購買包含正殿內部預約的有料區入場券。",
       "成人有料區門票 JPY 1,000；高中生 JPY 760；小／中學生 JPY 370；未滿 6 歲免費。",
       "從單軌首里站步行至守禮門約 15 分鐘；官方建議正殿預約時間比抵達首里站晚 40–50 分鐘。",
-      "從首里杜館出發，含正殿內部及其他有料區參觀約需 90–120 分鐘。"
+      "從首里杜館出發，含正殿內部及其他有料區參觀約需 90–120 分鐘。",
+      "已完成 2026/12/16 15:30–15:59 正殿內部指定時段預約，4 張成人電子票已購買，合計 JPY 4,000。",
+      "請於使用當日出示電子票 QR code，依票券指示於守禮門檢票口及正殿入口各出示一次；每張票有各自的 QR code。"
     ],
     "reservation": {
       "required_for_interior": true,
       "interval_minutes": 30,
       "additional_reservation_fee_jpy": 0,
       "admission_adult_jpy": 1000,
-      "booking_status": "pending",
+      "booking_status": "paid_and_booked_by_user",
       "date": "2026-12-16",
       "sales_started": [
         "2026-09-01",
         "2026-10-01"
       ],
-      "booking_url": "https://oki-park.jp/shurijo/ticket_guide/"
+      "booking_url": "https://oki-park.jp/shurijo/ticket_guide/",
+      "entrance_time": "15:30–15:59",
+      "ticket_count": 4,
+      "ticket_type": "成人電子票",
+      "ticket_price_each": {
+        "amount": 1000,
+        "currency": "JPY"
+      },
+      "total_paid": {
+        "amount": 4000,
+        "currency": "JPY"
+      },
+      "qr_use_note": "請於守禮門檢票口及正殿入口各出示電子票 QR code；四張票各有獨立 QR code。"
     },
     "route_note": "以首里站預計抵達時間加 40–50 分鐘選擇正殿時段；現有 Day 2 首里城安排約 115 分鐘，屬較緊湊的估算，若排隊延誤可縮短金城町石疊道。",
     "sources": [
@@ -550,7 +602,7 @@
     ]
   },
   "food_recommendations": {
-    "updated_at": "2026-11-30",
+    "updated_at": "2026-12-03",
     "planning_constraints": [
       "四人同行、不租車；主要交通為步行、單軌、路線巴士、Uber／計程車與團體一日遊。",
       "Day 3 美國村目前規劃停留約 50 分鐘，建議只挑 1–2 間，並以排隊時間決定內用或外帶。",
@@ -590,8 +642,8 @@
             "category": "蒜香蝦蝦飯／必吃",
             "address": "314 Kouri, Nakijin, Kunigami District, Okinawa 905-0406, Japan",
             "hours": "官方店家資訊及近期店家資料列 11:00–16:00；出發前再確認公告",
-            "fit": "Day 3 必吃，但需先確認巴士停靠動線",
-            "notes": "已安裝官方 App。12/17 當日 11:00 起開放 mobile order，選擇取餐時間並預付，到店舖 2F 取餐。App 可免現場櫃檯排隊點餐，但仍需留取餐及步行緩衝。原團遊古宇利島海灘僅停留約 20 分鐘，請先向供應商確認巴士停靠點與店舖往返時間。",
+            "fit": "Day 3 必吃，已確認可步行前往取餐",
+            "notes": "已安裝官方 App。12/17 當日 11:00 起開放 mobile order，選擇取餐時間並預付，到店舖 2F 取餐。行前會議已確認可從古宇利島海灘步行前往店舖；請預留步行往返與取餐時間，並依導遊指示準時返回巴士集合點。",
             "source": "https://lovesokinawa.co.jp/archives/374.html"
           }
         ]
@@ -706,7 +758,7 @@
       }
     ],
     "trip_fit_summary": [
-      "使用者指定必吃：12/17 古宇利島 KOURI SHRIMP 蝦蝦飯；官方 App 當日 11:00 起可 mobile order，請選取餐時間並至店舖 2F 取餐。需先向一日遊供應商確認古宇利島海灘 20 分鐘停留是否足以往返店舖。",
+      "使用者指定必吃：12/17 古宇利島 KOURI SHRIMP 蝦蝦飯；行前會議已確認可步行往返店舖。官方 App 當日 11:00 起開放 mobile order，選擇取餐時間並至店舖 2F 取餐，請預留步行與取餐緩衝。",
       "最容易安排：12/16 牧志市場的ポーたま、12/17 美國村 Depot Island 內選 1–2 間、12/18 那霸機場採買。",
       "本次較難安排：とんかつ小やじ（12/16 週三公休且其餘時段與現行行程衝突）。",
       "需另外交通或先確認巴士：浜屋そば、Blue Entrance Kitchen、本部町 Hanasaki Marche 的 Potama。"
@@ -864,7 +916,8 @@
         "好走、防滑的鞋。",
         "護照、電子機票、住宿與活動預約資料。",
         "eSIM／SIM、行動電源與日圓現金。",
-        "個人常備藥品。"
+        "個人常備藥品。",
+        "首里城正殿內部參觀電子票：四張獨立 QR code，請各自保存在手機或下載票券，入場時依指示出示。"
       ],
       "tax_free": {
         "status": "原始專案未提供可確認的免稅店家清單或購物條件。",

@@ -167,21 +167,21 @@
     if(day.day===2){
       return day.schedule_estimate.map(x=>({
         time:x.time,title:x.activity,
-        description:x.activity.includes("首里城")? "正殿內部需預約指定時段；成人有料區 JPY 1,000。整體參觀約 90–120 分鐘。":x.activity.includes("吉伊卡哇")?"四人 BOX 沙發座已預約；餐券面額 JPY 6,000。":x.activity.includes("早餐")||x.activity.includes("ぶくぶく")?"營業資訊待最後確認。":"",
+        description:x.activity.includes("首里城")? "正殿內部已預約 15:30–15:59；4 張成人電子票，合計 JPY 4,000。整體參觀約 90–120 分鐘。":x.activity.includes("吉伊卡哇")?"四人 BOX 沙發座已預約；餐券面額 JPY 6,000。":x.activity.includes("早餐")||x.activity.includes("ぶくぶく")?"營業資訊待最後確認。":"",
         location:x.activity.includes("波上宮")?"波上宮":x.activity.includes("牧志")?"牧志公設市場":x.activity.includes("壺屋")?"壺屋通":x.activity.includes("首里")?"首里城／西来院":x.activity.includes("PARCO")?"SAN-A PARCO CITY":x.activity.includes("吉伊")?"PARCO CITY 1F":"那霸市區",
         type:x.time==="19:00"?"reservation":x.activity.includes("交通")?"transport":"visit",
         important:x.time==="19:00"||x.activity.includes("首里城"),
         details:x.activity.includes("PARCO CITY")
           ?"購物樓層：1F 吉伊卡哇餐廳（19:00 四人 BOX 座已預約）；2F niko and...；3F Shisa Okinawa／沖繩風獅爺商品。"
           :x.activity.includes("首里城")
-            ?"正殿於 2026/11/23 起開放一般參觀。成人有料區 JPY 1,000；高中生 JPY 760；小／中學生 JPY 370；未滿 6 歲免費。正殿內部每 30 分鐘一梯，指定時段預約不另收費，但須購買有料區門票。"
+            ?"正殿內部指定時段已完成預約：2026/12/16 15:30–15:59。共 4 張成人電子票，每張 JPY 1,000，總額 JPY 4,000。請準備四張各自的 QR code，於守禮門檢票口及正殿入口各出示一次。整體參觀建議預留約 90–120 分鐘。"
             :""
       }));
     }
     if(day.day===3){
       const tour=day.tour;
       const list=[
-        {time:tour.meeting_time,title:"Palette Kumoji 集合",location:tour.preferred_meeting_point,description:"請提前 10 分鐘抵達；集合點與商品購買狀態仍待確認。",type:"transport",important:true},
+        {time:tour.meeting_time,title:"Palette Kumoji 集合",location:tour.preferred_meeting_point,description:tour.status==="purchased_and_reserved"?"四人訂購已完成。請於 08:35 集合，08:45 準時出發；已確認集合地點為 Palette Kumoji。":"請提前 10 分鐘抵達；集合點與商品購買狀態仍待確認。",type:"transport",important:true},
         {time:tour.departure_time,title:"中北部巴士出發",location:"Palette Kumoji／縣廳前對面",description:"前往美麗海水族館。",type:"transport"},
       ];
       tour.tour_stops.forEach(stop=>{
@@ -345,6 +345,12 @@
     const altMeetings=tour.alternative_meeting_points.map(p=>'<div class="expense-row"><div><b>'+esc(p.place)+'</b><small>集合 '+esc(p.meeting_time)+' · 出發 '+esc(p.departure_time)+'</small></div><div class="expense-amount">備選</div></div>').join("");
     const altReturn=tour.alternative_return_point?'<div class="expense-row"><div><b>'+esc(tour.alternative_return_point.place)+'</b><small>'+esc(tour.alternative_return_point.status)+'</small></div><div class="expense-amount">'+esc(tour.alternative_return_point.time)+'</div></div>':"";
     const tourNotes=tour.listing_notes.map(n=>'<p>• '+esc(n)+'</p>').join("");
+    const confirmedTotal=tour.confirmed_total?money(tour.confirmed_total.amount,tour.confirmed_total.currency):"尚未提供";
+    const cancellation=tour.cancellation_policy;
+    const cancellationMarkup=cancellation
+      ?'<div class="inline-note warning" style="margin-top:12px"><b>取消與更改政策｜'+esc(cancellation.type)+'</b><br>'+esc(cancellation.summary)+'<br>'+esc(cancellation.discount_rule)+'</div>'
+      :"";
+
     $("#page-bookings").innerHTML=
       pageHeader("RESERVATIONS & TICKETS","預約資訊","已完成、尚未完成及仍需確認的預約集中於此。未取得憑證的項目不標示為已付款。")+
       '<div class="section-head"><div><div class="eyebrow">BOOKING STATUS</div><h2>預約與票券</h2><p>'+data.bookings.filter(b=>["purchased_and_reserved","paid_and_booked_by_user"].includes(b.status)).length+' 項已完成；其餘項目需確認。</p></div></div>'+
@@ -352,8 +358,10 @@
       '<details class="accordion"><summary>第三天巴士一日遊｜集合與備選地點</summary><div class="accordion-body">'+
         '<p><b>商品：</b>'+esc(tour.title)+' · ID '+esc(tour.product_id)+'</p>'+
         '<p><b>首選集合：</b>'+esc(tour.preferred_meeting_point)+'；'+esc(tour.meeting_time)+' 集合，'+esc(tour.departure_time)+' 出發。</p>'+
+        '<p><b>訂購狀態：</b>'+esc(statusLabel(tour.status))+'；<b>四人確認總價：</b>'+esc(confirmedTotal)+'</p>'+
         '<p><b>計畫解散：</b>'+esc(tour.estimated_return.time)+' · '+esc(tour.estimated_return.place)+'。</p>'+
-        '<div class="task-group-title">備選集合點</div>'+altMeetings+
+        cancellationMarkup+
+        '<div class="task-group-title">備選集合點（以已確認的 Palette Kumoji 為主）</div>'+altMeetings+
         '<div class="task-group-title">備選解散點</div>'+altReturn+
         '<div class="task-group-title">商品頁注意事項</div>'+tourNotes+
       '</div></details>'+
@@ -363,7 +371,8 @@
         '<div class="booking-kv"><div><span>下單開放</span><b>日本時間 11:00</b></div><div><span>取餐位置</span><b>店舖 2F</b></div><div><span>原行程停留</span><b>約 20 分鐘</b></div></div>'+
         '<p class="small"><b>地址：</b>'+esc(kouri.address)+'<br><b>電話：</b>'+esc(kouri.phone)+'</p>'+
         '<details class="accordion"><summary>App 下單與取餐步驟</summary><div class="accordion-body">'+kouri.pickup_process.map((step,i)=>'<p>'+(i+1)+'. '+esc(step)+'</p>').join("")+'</div></details>'+
-        '<div class="inline-note warning" style="margin-top:13px">'+esc(kouri.critical_notes[2])+'</div>'+
+        '<div class="inline-note" style="margin-top:13px">'+esc(kouri.critical_notes[2])+'</div>'+
+        '<p class="small">'+esc(kouri.critical_notes[3])+'</p>'+
         '<div class="food-actions"><a class="text-link" target="_blank" rel="noopener" href="'+esc(kouri.official_mobile_order_info)+'">官方 App 點餐說明 ↗</a><a class="text-link" target="_blank" rel="noopener" href="'+esc(kouri.official_website)+'">官方網站 ↗</a></div></section>';
   }
 
@@ -425,7 +434,7 @@
   }
   function updateTaskProgress(){
     const all=state.data.to_do||[];
-    const done=all.filter(t=>state.checks[t.id]===true).length;
+    const done=all.filter(t=>Object.prototype.hasOwnProperty.call(state.checks,t.id)?state.checks[t.id]===true:t.status==="done").length;
     const count=$("#task-progress-count");
     const bar=$("#task-progress-fill");
     const text=$("#task-progress-text");
@@ -434,7 +443,7 @@
     if(bar)bar.style.width=(all.length?done/all.length*100:0)+"%";
   }
   function renderTask(t){
-    const checked=state.checks[t.id]===true;
+    const checked=Object.prototype.hasOwnProperty.call(state.checks,t.id)?state.checks[t.id]===true:t.status==="done";
     const desc=t.priority==="high"?"優先處理":t.priority==="medium"?"一般確認":"低優先級";
     return '<label class="task-item '+(checked?"done":"")+'"><input type="checkbox" data-task="'+esc(t.id)+'" '+(checked?"checked":"")+'><span><b>'+esc(t.task)+'</b><small>'+desc+' · '+esc(t.status==="pending"?"尚未完成":"")+'</small></span>'+pill(checked?"已完成":desc,checked?"done":t.priority==="high"?"pending":"estimate")+'</label>';
   }
