@@ -44,6 +44,9 @@
       pending_reservation:"訂位待確認",
       purchased_and_reserved:"已購買／已預約",
       paid_and_booked_by_user:"已付款／已預約",
+      confirmed_by_user:"已確認",
+      booked_and_paid_by_user:"已付款／已預約",
+      booked:"已預約",
       not_reserved:"尚未預約",
       not_purchased:"尚未購買",
       reservation_not_confirmed:"訂位尚未確認",
@@ -55,7 +58,7 @@
     return map[status]||status||"待確認";
   }
   function statusClass(status){
-    if(["purchased_and_reserved","paid_and_booked_by_user","booked","confirmed"].includes(status))return "done";
+    if(["purchased_and_reserved","paid_and_booked_by_user","booked","confirmed","confirmed_by_user","booked_and_paid_by_user"].includes(status))return "done";
     if(["not_reserved","not_purchased","reservation_not_confirmed","pending","app_installed_order_not_yet_placed"].includes(status))return "pending";
     return "estimate";
   }
@@ -102,7 +105,7 @@
   function renderHome(){
     const d=state.data;
     const countdown=dateCountdown();
-    const pending=d.to_do.filter(x=>x.status!=="done");
+    const pending=d.to_do.filter(x=>state.checks[x.id]!==true);
     const urgent=pending.filter(x=>x.priority==="high").slice(0,5);
     const tripDays=d.days||[];
     const out=d.flights.outbound, ret=d.flights.return;
@@ -445,7 +448,7 @@
   function renderTask(t){
     const checked=Object.prototype.hasOwnProperty.call(state.checks,t.id)?state.checks[t.id]===true:t.status==="done";
     const desc=t.priority==="high"?"優先處理":t.priority==="medium"?"一般確認":"低優先級";
-    return '<label class="task-item '+(checked?"done":"")+'"><input type="checkbox" data-task="'+esc(t.id)+'" '+(checked?"checked":"")+'><span><b>'+esc(t.task)+'</b><small>'+desc+' · '+esc(t.status==="pending"?"尚未完成":"")+'</small></span>'+pill(checked?"已完成":desc,checked?"done":t.priority==="high"?"pending":"estimate")+'</label>';
+    return '<label class="task-item '+(checked?"done":"")+'"><input type="checkbox" data-task="'+esc(t.id)+'" '+(checked?"checked":"")+'><span><b>'+esc(t.task)+'</b><small>'+desc+' · '+esc(checked?"已完成":"尚未完成")+'</small></span>'+pill(checked?"已完成":desc,checked?"done":t.priority==="high"?"pending":"estimate")+'</label>';
   }
   function renderPreparation(){
     const d=state.data;
@@ -475,7 +478,6 @@
       categories.slice(1).map((cat,i)=>'<details class="accordion"><summary>'+esc(cat[0])+'</summary><div class="accordion-body">'+cat[1].map(x=>'<p>• '+esc(x)+'</p>').join("")+'</div></details>').join("")+
       '<details class="accordion"><summary>免稅資訊</summary><div class="accordion-body"><p>'+esc(prep.tax_free.status)+'</p><p>'+esc(prep.tax_free.note)+'</p></div></details>'+
       '<details class="accordion"><summary>緊急聯絡資訊</summary><div class="accordion-body"><p>'+esc(prep.emergency_contacts.status)+'</p><p>'+esc(prep.emergency_contacts.note)+'</p></div></details>'+
-      '<details class="accordion"><summary>旅行相關檔案</summary><div class="accordion-body">'+(d.site_support.project_files||[]).map(f=>'<p><b>'+esc(f.label)+'</b> · '+esc(f.description)+'<br><a class="text-link" href="'+esc(f.path)+'" target="_blank" rel="noopener">開啟檔案 ↗</a></p>').join("")+'</div></details>'+
       '<details class="accordion"><summary>資料來源與待確認資訊</summary><div class="accordion-body"><div class="source-list">'+sourceList+'</div><p class="micro">原始專案沒有提供的聯絡電話、免稅店清單與未確認的交通時間，均保留為待補資料。</p></div></details>';
     updateTaskProgress();
   }
@@ -536,6 +538,7 @@
         state.checks[id]=e.target.checked;
         e.target.closest(".task-item").classList.toggle("done",e.target.checked);
         saveChecks();
+        renderHome();
         const task=state.data.to_do.find(t=>t.id===id);
         if(task)showToast(e.target.checked?"已完成："+task.task:"已取消完成狀態");
       }
@@ -585,6 +588,7 @@
       return;
     }
     loadChecks();
+    state.reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pages=["home","itinerary","transport","food","bookings","budget","preparation"];
     renderHome();renderItinerary();renderTransport();renderFood();renderBookings();renderBudget();renderPreparation();
     bindEvents();

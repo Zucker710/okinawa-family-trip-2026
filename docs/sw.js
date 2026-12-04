@@ -1,4 +1,4 @@
-const CACHE_NAME = "okinawa-travel-journal-v4";
+const CACHE_NAME = "okinawa-travel-journal-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
